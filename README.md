@@ -1,7 +1,9 @@
 # LiBchain: experiment code and data
 
 This repository contains the code, test sets and raw results behind the experimental evaluation of
-LiBchain, a Hyperledger Fabric platform for electric-vehicle battery lifecycle records:
+LiBchain, a Hyperledger Fabric platform for electric-vehicle battery lifecycle records, in the manuscript
+"Toward Battery Circularity: A Blockchain-enabled Resource-Event-Agent Semantic Traceability Model with
+Incentive Mechanism Design":
 
 - **Section 6.3** (experimental evaluation) — performance of the full platform chaincode under Hyperledger Caliper.
 - **Section 6.4** (ablation study) — the configurations of the manuscript:
@@ -14,8 +16,8 @@ LiBchain, a Hyperledger Fabric platform for electric-vehicle battery lifecycle r
 Section 6.4.3 (C4, the verification-conditioned incentive) is evaluated with the model of Sections 4 and
 6.2 and has no counterpart in this repository.
 
-Every number in these sections can be traced to a run directory listed below, and every pipeline can be
-rerun with the commands in this file.
+Every number reported in Sections 6.3.2, 6.4.1 and 6.4.2 can be traced to a run directory listed below,
+and every pipeline can be rerun with the commands in this file.
 
 ## Contents
 

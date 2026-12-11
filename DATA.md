@@ -92,7 +92,7 @@ summary of its 18 cells.
 | `host-cpu.csv` | `timestamp, cpu_pct, ncpu`: host CPU busy, 100% = all cores |
 | `gateway.csv` | `timestamp, pid, cpu_pct, rss_bytes`: gateway process |
 | `containers.csv` | `timestamp, name, cpu_pct, mem_bytes, kind`: one row per container per second; `kind` is `storage` (Fabric or MongoDB containers) or `k6` |
-| `procs.tsv` | `epoch, pid, comm, cpu_pct, kind`: every process above 0.5% of a core, classified as part of the experiment or `foreign` (used by the validity check) |
+| `procs.tsv` | `epoch, pid, comm, cpu_pct, kind`: every process using at least 0.5% of a core in that second; `kind` is `container`, `gateway`, `infra` (Docker), `tool` (samplers), `kernel` or `foreign`; only `foreign` counts against the validity check |
 | `host-mpstat.log`, `gateway-pidstat.log`, `docker-stats.log`, `collect.meta`, `procs.err` | raw sampler output |
 
 ### `summary.json` rows (per repetition)
@@ -120,7 +120,7 @@ only if all its cells are within the limit.
 
 | File | Content |
 |---|---|
-| `summary.json`, `summary.md` | one row per round (3 data sources x upload/query x 6 rates = 36): `succ`, `fail`, `sendRate`, `minLat`/`avgLat`/`maxLat` (s), `throughput` (Caliper), `successTps` (successful transactions divided by the round's time window), `successPct`, `fabricCpuPct` (sum over Fabric containers, % of one core), `fabricMemPeakMb`, `hostCpuPct` (% of all cores) |
+| `summary.json`, `summary.md` | one row per round (3 data sources x upload/query x 6 rates = 36): `name`, `source`, `kind` (upload or query), `targetTps`, `succ`, `fail`, `sendRate`, `minLat`/`avgLat`/`maxLat` (s), `throughput` (Caliper), `successTps` (successful transactions divided by the round's time window), `successPct`, `fabricCpuPct` (sum over Fabric containers, % of one core), `fabricMemPeakMb`, `hostCpuPct` (% of all cores) |
 | `caliper.log`, `report.html`, `benchmark.yaml` | Caliper console log (source of the result table), HTML report, generated benchmark configuration |
 | `containers.tsv` | `epoch, name, cpu % of one core, memory MiB`, one line per container per second |
 | `host.tsv` | `epoch, busy % of all cores`, one line per second |

@@ -3,7 +3,9 @@
 Record of the formal runs behind Sections 6.3.2 and 6.4 of the manuscript: what was run, when, with which
 parameters, and where the actual procedure departed from the plan. Configurations are given with the
 manuscript's labels (C1 centralized registry, C2 blockchain only, C3 blockchain + REA); the run files use
-the earlier labels C0, C1, C2 for the same configurations (see `README.md`). Times are UTC. Hardware and
+the earlier labels C0, C1, C2 for the same configurations (see `README.md`). Times are UTC; the dates in
+run IDs and the dates of design decisions are local dates of the host (US Eastern time), so a run ID can
+carry the previous day's date (for example `R632-20261115-01`, started 2026-11-16 03:59 UTC). Hardware and
 software versions are in `ENVIRONMENT.md`; file formats in `DATA.md`.
 
 ## Rules followed for every formal run
@@ -26,7 +28,7 @@ software versions are in `ENVIRONMENT.md`; file formats in `DATA.md`.
 | `B-REP3-20261116-r1` … `-r5` | 2026-11-16 16:51–20:50 | 6.4.1 performance | C1, C2, C3 | `c660953` | 20261115 (configuration order) | k6 2.4.0, write and read at 10, 100, 500 TPS, 60 s per cell, 15 s warm-up at 5 requests/s, 30 s cool-down, 30 s HTTP timeout, 1,000 preloaded batteries; gateway returns after commit on its own organization's peers | 5 of 5 repetitions valid; Figure 9, Table S4 |
 | `A-20261113-03` | 2026-11-13 17:46–17:47 | 6.4.2 E1-E3 | C2, C3 (chaincode 1.0 / 1) | `19f0434` | 20261113 | 2,460 records, 20 sequences in flight, gateway returns after commit on every peer | Table 5 |
 | `A-RND-20261116-01` | 2026-11-16 05:20–05:22 | 6.4.2 random sequences | C2, C3 | `a2c1153` | 20261115 | 1,500 sequences, 7,491 records, 20 in flight, commit on every peer | 7,491/7,491 agree with the specification in both configurations |
-| `A-E4-20261116-01` | 2026-11-16 05:25–05:26 | 6.4.2 E4a, E4b | C2, C3 | `a2c1153` | 20261115 | 100 sequences, 590 records, 20 in flight, commit on every peer | 590/590 agree with the specification in both configurations |
+| `A-E4-20261116-01` | 2026-11-16 05:25 | 6.4.2 E4a, E4b | C2, C3 | `a2c1153` | 20261115 | 100 sequences, 590 records, 20 in flight, commit on every peer | 590/590 agree with the specification in both configurations |
 
 Configuration order of the performance repetitions (drawn from seed 20261115 and the repetition number):
 r1 C3, C1, C2; r2 C1, C2, C3; r3 C2, C1, C3; r4 C2, C1, C3; r5 C1, C3, C2. The system was reset before each
@@ -43,7 +45,7 @@ These runs are not included in this repository. They are listed so that every fo
 | `A-20261113-02` | 6.4.2 E1-E3 | One record in C2 failed with "peer endorsements do not match" (deviation 3). Accept and reject counts were identical to `A-20261113-03`. |
 | `B-20261113-01` | 6.4.1 performance | Single run of C1 and C2 before the design was changed to five randomized repetitions with C3 (deviation 1). Kept by the authors as a preliminary measurement. |
 | `B-REP-20261116-r1` … `-r5` | 6.4.1 performance | In repetitions 2 and 4, load outside the experiment (about 0.5–1 extra core) was observed, which widened the confidence intervals. Set aside on that observation, before the validity rule existed (deviation 2); kept by the authors for comparison. Rerun as `B-REP3-20261116`. |
-| `B-REP2-20261116` | 6.4.1 performance | Stopped by the operator after two cells of the first repetition, when a desktop application was reopened on the host; restarted unchanged as `B-REP3-20261116`. |
+| `B-REP2-20261116` | 6.4.1 performance | Stopped by the operator after two cells of the first repetition; a desktop application had been reopened on the host during the run. Restarted unchanged as `B-REP3-20261116`. |
 
 ## Deviations
 
@@ -67,10 +69,11 @@ These runs are not included in this repository. They are listed so that every fo
    for comparison. All performance results in the manuscript come from `B-REP3-20261116`, whose five
    repetitions all met the rule, so no extra repetition was needed. Load on the physical host outside the
    virtual machine remains invisible to this check.
-3. **Commit scope of the gateway in 6.4.2 (2026-11-13).** In the first two E1-E3 runs, a few C2 records failed
-   with mismatched endorsements: the gateway returned once its own organization's peers had committed, and
-   the next record of the same battery was sometimes endorsed by a peer of the other organization that had
-   not yet committed the previous one. From `A-20261113-03` on, the 6.4.2 runs wait for commit on every peer
+3. **Commit scope of the gateway in 6.4.2 (2026-11-13).** In the first two E1-E3 runs, three and one C2
+   records failed outside the REA checks. The cause of the three failures in the first run was not logged;
+   the failure in the second run, after logging was improved, was a mismatch of endorsements: the gateway
+   returned once its own organization's peers had committed, and the next record of the same battery was
+   sometimes endorsed by a peer of the other organization that had not yet committed the previous one. From `A-20261113-03` on, the 6.4.2 runs wait for commit on every peer
    (`ABLATION_COMMIT_SCOPE=network`). The performance runs keep the default (own organization's peers).
 4. **State database.** Editing a peer's state database (6.4.1, T1-T3 around the ledger) requires CouchDB 3.1;
    all other tests, including all performance runs, use LevelDB.
