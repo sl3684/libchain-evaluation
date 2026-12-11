@@ -11,8 +11,8 @@ fabric/network/libchain/channel-artifacts/
 fabric/chaincode/libchain-reduced/vendor/
 fabric/chaincode/libchain-reduced/libchain-reduced-chaincode
 
-# C0 (MongoDB) credentials generated at runtime
-benchmarks/ablation/c0/.state/
+# C1 (MongoDB) credentials generated at runtime
+benchmarks/ablation/c1/.state/
 
 # Runtime logs of the gateways and of scripts/quick-check.sh
 benchmarks/ablation/.logs/

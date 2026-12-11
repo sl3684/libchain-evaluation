@@ -8,6 +8,7 @@
 // freedom, so it is honest for small n; with n = 1 no interval is given.
 const fs = require('fs');
 const path = require('path');
+const { paperLabel } = require('../naming');
 
 const args = Object.fromEntries(process.argv.slice(2).join(' ').split('--').filter(Boolean).map((a) => a.trim().split(/\s+/)));
 if (!args.prefix) { console.error('usage: node aggregate.js --prefix <run-prefix>'); process.exit(2); }
@@ -50,9 +51,12 @@ const METRICS = [
 const cells = new Map();
 const orders = [];
 for (const run of runs) {
-  const { rows } = JSON.parse(fs.readFileSync(path.join(RESULTS, run, 'summary.json'), 'utf8'));
+  const summary = JSON.parse(fs.readFileSync(path.join(RESULTS, run, 'summary.json'), 'utf8'));
+  // Summaries of formal runs written before the renumbering carry the earlier labels (naming.js).
+  const label = (c) => (summary.labels === 'manuscript' ? c : paperLabel(run, c));
+  const rows = summary.rows.map((r) => ({ ...r, config: label(r.config) }));
   const orderFile = path.join(RESULTS, run, 'order.txt');
-  if (fs.existsSync(orderFile)) orders.push(`${run}: ${(fs.readFileSync(orderFile, 'utf8').match(/order=(.*)/) || [])[1] || '?'}`);
+  if (fs.existsSync(orderFile)) orders.push(`${run}: ${((fs.readFileSync(orderFile, 'utf8').match(/order=(.*)/) || [])[1] || '?').split(' ').map(label).join(' ')}`);
   for (const r of rows.filter((x) => !x.missing)) {
     const key = `${r.config}|${r.op}|${r.targetRate}`;
     if (!cells.has(key)) cells.set(key, { config: r.config, op: r.op, rate: r.targetRate, values: {} });
@@ -74,5 +78,5 @@ const lines = [`# Section 6.4.1 performance: ${runs.length} repetitions (${args.
   `|---|---|---|---|${shown.map(() => '---').join('|')}|`,
   ...out.map((r) => `| ${r.config} | ${r.op} | ${r.rate} | ${r.throughput.n} | ${shown.map((m) => fmt(r[m])).join(' | ')} |`), ''];
 fs.writeFileSync(path.join(RESULTS, `${args.prefix}-aggregate.md`), lines.join('\n'));
-fs.writeFileSync(path.join(RESULTS, `${args.prefix}-aggregate.json`), `${JSON.stringify({ prefix: args.prefix, runs, excluded, cells: out }, null, 1)}\n`);
+fs.writeFileSync(path.join(RESULTS, `${args.prefix}-aggregate.json`), `${JSON.stringify({ prefix: args.prefix, labels: 'manuscript', runs, excluded, cells: out }, null, 1)}\n`);
 console.log(lines.join('\n'));

@@ -8,7 +8,7 @@ step is, with probability --guided, the event the specification would accept nex
 proper role), and otherwise an event and a role drawn uniformly at random. This yields valid paths,
 every REA violation, violations in combination, and basic-validation failures (events on batteries
 that were never registered, repeated registrations). Every record is labelled with the outcome the
-specification predicts under C1 and C2; the run is then compared with check.py."""
+specification predicts under C2 and C3; the run is then compared with check.py."""
 import argparse, json, random, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spec import EVENTS, ROLES, TABLE, Ledger, label, IN_SERVICE, REGISTERED, ASSESSED_RECYCLING
@@ -30,7 +30,7 @@ for i in range(a.sequences):
     seq_id = 'RND-%04d' % (i + 1)
     battery = seq_id
     bodies = Bodies(rng)
-    guide = Ledger(True)  # tracks the state C2 would be in, to pick guided steps
+    guide = Ledger(True)  # tracks the state C3 would be in, to pick guided steps
     records = []
     for index in range(rng.randint(1, 9)):
         state = guide.batteries.get(battery, {}).get('state')

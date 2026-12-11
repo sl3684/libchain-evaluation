@@ -2,10 +2,10 @@
 # Scenario T4 on Fabric: a participant with write access (the recycler's application identity)
 # tries to overwrite a maintenance record created by another organization. A participant holds a
 # certificate, not peer or database credentials, so everything it can do goes through the chaincode.
-#   run-c1-t4.sh [base url, default http://localhost:3101] [chaincode, default libchain-c1]
+#   run-c2-t4.sh [base url, default http://localhost:3102] [chaincode, default libchain-c2]
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
-URL="${1:-http://localhost:3101}"; CC="${2:-libchain-c1}"
+URL="${1:-http://localhost:3102}"; CC="${2:-libchain-c2}"
 batt="tamper-${RUN_ID:-$(date +%s)}-T4"
 seed "$URL" "$batt"
 before="$(view "$URL" "$batt")"; hist_before="$(history_len "$URL" "$batt")"

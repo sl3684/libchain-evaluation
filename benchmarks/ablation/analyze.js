@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Section 6.4.2 (A0) statistics: reads the per-record logs of C1 and C2 for one run and reports, per
+// Section 6.4.2 E1-E3 fault-injection statistics: reads the per-record logs of C2 and C3 for one run and reports, per
 // error type and overall, the rejection rate of injected records, the false rejection rate of
 // valid records, and the interception rate (injected E1 and E2 records rejected).
 //
@@ -9,11 +9,13 @@
 // lost to timeouts and conflicts are listed separately and never counted as rejected.
 const fs = require('fs');
 const path = require('path');
+const { recordedLabel } = require('./naming');
 
 const args = Object.fromEntries(process.argv.slice(2).join(' ').split('--').filter(Boolean).map((a) => a.trim().split(/\s+/)));
 if (!args['run-id']) { console.error('missing --run-id'); process.exit(2); }
 const dir = path.join(__dirname, 'results', args['run-id']);
-const read = (config) => fs.readFileSync(path.join(dir, `${config}.jsonl`), 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+// Formal runs recorded under the earlier labels are read from their original file names (naming.js).
+const read = (config) => fs.readFileSync(path.join(dir, `${recordedLabel(args['run-id'], config)}.jsonl`), 'utf8').trim().split('\n').map((line) => JSON.parse(line));
 
 // Wilson score interval for a proportion, 95%.
 function wilson(k, n) {
@@ -34,7 +36,7 @@ function rate(rows) {
 }
 
 const result = { runId: args['run-id'], configs: {} };
-for (const config of ['C1', 'C2']) {
+for (const config of ['C2', 'C3']) {
   const rows = read(config);
   const injected = (type) => rows.filter((r) => r.label === 'invalid' && (!type || r.errorType === type));
   const groups = { E1: rate(injected('E1')), E2: rate(injected('E2')), E3: rate(injected('E3')), allInjected: rate(injected()), E1andE2: rate(rows.filter((r) => r.errorType === 'E1' || r.errorType === 'E2')), valid: rate(rows.filter((r) => r.label === 'valid')) };
@@ -56,10 +58,10 @@ for (const config of ['C1', 'C2']) {
 
 const lines = [];
 const cell = (g) => `${g.reaRejected}/${g.n} (${pct(g.rate)}; 95% CI ${pct(g.ci95[0])}–${pct(g.ci95[1])})`;
-lines.push(`# Section 6.4.2 (A0) results: run ${args['run-id']}`, '');
+lines.push(`# Section 6.4.2 E1-E3 fault-injection results: run ${args['run-id']}`, '');
 lines.push('Rejection means rejection by an REA check. Intervals are Wilson 95% confidence intervals.', '');
-lines.push('| Records | C1 (REA checks off) | C2 (REA checks on) |', '|---|---|---|');
-const row = (label, key) => lines.push(`| ${label} | ${cell(result.configs.C1.groups[key])} | ${cell(result.configs.C2.groups[key])} |`);
+lines.push('| Records | C2 (REA checks off) | C3 (REA checks on) |', '|---|---|---|');
+const row = (label, key) => lines.push(`| ${label} | ${cell(result.configs.C2.groups[key])} | ${cell(result.configs.C3.groups[key])} |`);
 row('E1 injected: rejected', 'E1');
 row('E2 injected: rejected', 'E2');
 row('E3 injected: rejected', 'E3');
@@ -67,8 +69,8 @@ row('All injected: rejection rate', 'allInjected');
 row('E1 + E2 injected: interception rate', 'E1andE2');
 row('Valid records: false rejection rate', 'valid');
 lines.push('');
-lines.push('| Check | C1 | C2 |', '|---|---|---|');
-const both = (label, f) => lines.push(`| ${label} | ${f(result.configs.C1)} | ${f(result.configs.C2)} |`);
+lines.push('| Check | C2 | C3 |', '|---|---|---|');
+const both = (label, f) => lines.push(`| ${label} | ${f(result.configs.C2)} | ${f(result.configs.C3)} |`);
 both('Records submitted', (c) => c.records);
 both('Valid sequences accepted in full', (c) => `${c.validSequencesFullyAccepted}/${c.validSequences}`);
 both('Rejections whose error code matches the expected check', (c) => `${c.codeMatches}/${c.groups.allInjected.reaRejected}`);
@@ -79,7 +81,7 @@ lines.push('');
 fs.writeFileSync(path.join(dir, 'summary.md'), lines.join('\n'));
 fs.writeFileSync(path.join(dir, 'summary.json'), `${JSON.stringify(result, null, 2)}\n`);
 console.log(lines.join('\n'));
-for (const config of ['C1', 'C2']) {
+for (const config of ['C2', 'C3']) {
   const odd = result.configs[config].notClassified;
   if (odd.length) console.log(`${config}: ${odd.length} record(s) not classified as accepted or REA-rejected, first: ${JSON.stringify(odd[0])}`);
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sample host, gateway, k6 and storage-container resource use once per second until SIGTERM.
 #
-#   collect.sh --out-dir DIR --port PORT --config C0|C1|C2 [--k6-name k6-ablation]
+#   collect.sh --out-dir DIR --port PORT --config C1|C2|C3 [--k6-name k6-ablation]
 #
 # CSVs (timestamped, used by summarize.js):
 #   host-cpu.csv        overall host CPU, 100% = all cores busy
@@ -21,7 +21,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument $1" >&2; exit 2 ;;
   esac
 done
-[ -n "$OUT" ] && [ -n "$PORT" ] && [ -n "$CONFIG" ] || { echo "usage: collect.sh --out-dir DIR --port PORT --config C0|C1|C2" >&2; exit 2; }
+[ -n "$OUT" ] && [ -n "$PORT" ] && [ -n "$CONFIG" ] || { echo "usage: collect.sh --out-dir DIR --port PORT --config C1|C2|C3" >&2; exit 2; }
 mkdir -p "$OUT"
 
 CLK=$(getconf CLK_TCK)
@@ -41,14 +41,14 @@ cgroup_of() {
 
 # Names that belong to the system under test for this configuration.
 sut_names() {
-  if [ "$CONFIG" = C0 ]; then
-    printf '%s\n' c0-mongo
+  if [ "$CONFIG" = C1 ]; then
+    printf '%s\n' c1-mongo
   else
     printf '%s\n' \
       peer0.regulator.libchain.com peer1.regulator.libchain.com \
       peer0.libchaindev.libchain.com peer1.libchaindev.libchain.com \
       orderer.libchain.com
-    # The chaincode containers of this configuration only (libchain-c1 or libchain-c2).
+    # The chaincode containers of this configuration only (libchain-c2 or libchain-c3).
     docker ps --format '{{.Names}}' | grep -F "libchain-$(tr 'C' 'c' <<<"$CONFIG")_" || true
   fi
 }

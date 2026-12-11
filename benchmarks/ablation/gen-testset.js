@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Section 6.4.2 (C1 vs C2): fault-injection test set generator (manuscript Section 6.4, Table 7).
+// Section 6.4.2 (C2 vs C3): E1-E3 fault-injection test set generator (manuscript Section 6.4.2).
 //
 //   node gen-testset.js [--seed 20261113] [--per-group 100] [--out testset.json]
 //

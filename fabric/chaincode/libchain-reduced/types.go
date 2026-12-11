@@ -2,7 +2,7 @@ package main
 
 // Reduced prototype for the ablation study (manuscript Section 6.4).
 // It covers five record types: battery registration, vehicle binding, maintenance,
-// end-of-life assessment and recycling claim. Configurations C1 and C2 deploy this
+// end-of-life assessment and recycling claim. Configurations C2 and C3 deploy this
 // same chaincode; they differ only in whether the REA checks in rea.go are enforced.
 
 // Lifecycle states of a battery.

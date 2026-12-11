@@ -1,4 +1,4 @@
-// Shared k6 script for the C0 vs C1 performance comparison (manuscript Section 6.4).
+// Shared k6 script for the C1 vs C2 performance comparison (manuscript Section 6.4).
 // The same file drives both configurations; only BASE_URL (and the matching bearer token) change.
 //
 // Required environment variables:

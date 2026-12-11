@@ -1,4 +1,4 @@
-# Shared helpers for the tampering scenarios T1-T4 (manuscript Section 6.4, Table 6).
+# Shared helpers for the tampering scenarios T1-T4 (manuscript Section 6.4.1).
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 ORG_DIR="$ROOT_DIR/fabric/network/libchain/organizations"
 TOKENS="$ORG_DIR/ablation-tokens.json"

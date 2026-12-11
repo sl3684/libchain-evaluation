@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 12 of the manuscript (Section 6.4.1): C0, C1 and C2 against send rate.
+"""Performance figure of manuscript Section 6.4.1: C1, C2 and C3 against send rate.
 
     python3 plot.py --prefix B-REP3-20261116
 
@@ -7,26 +7,30 @@ Reads results/<prefix>-aggregate.json (written by aggregate.js) and writes
 results/<prefix>-figure.svg. Three panels: (a) average write latency and (b) average read
 latency, both on a log scale, and (c) successful write throughput. Each point is the mean of
 the valid repetitions and the whiskers are the 95% confidence interval. In panels (a) and (b)
-the points are offset slightly sideways so that C1 and C2 do not hide each other.
+the points are offset slightly sideways so that C2 and C3 do not hide each other.
 
-The region beyond the measured write capacity of C1/C2 (their successful write throughput at
+The region beyond the measured write capacity of C2/C3 (their successful write throughput at
 the highest send rate) is shaded in panels (a) and (c): there the ledger is overloaded and
 latency is dominated by queueing. Standard library only.
 
-Style: matches Figure 11 of the manuscript (bold sans-serif titles and axis labels, dashed
+Style: matches the Section 6.3.2 figure (bold sans-serif titles and axis labels, dashed
 grid, framed legend inside each panel, the same palette), with distinct markers per config.
 """
 import argparse
 import json
 import math
 import os
+import sys
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'spec'))
+from naming import paper_label  # noqa: E402
 
 CONFIGS = [
     # (config, legend label, colour, marker, dashed, x offset in px)
-    ('C0', 'C0 Centralized registry', '#FF9F40', 'square', False, -7),
-    ('C1', 'C1 Blockchain only', '#4A9DED', 'circle', False, 0),
-    ('C2', 'C2 Blockchain + REA', '#9966FF', 'diamond', True, 7),
+    ('C1', 'C1 Centralized registry', '#FF9F40', 'square', False, -7),
+    ('C2', 'C2 Blockchain only', '#4A9DED', 'circle', False, 0),
+    ('C3', 'C3 Blockchain + REA', '#9966FF', 'diamond', True, 7),
 ]
 RATES = [10, 100, 500]
 W, H = 1500, 520
@@ -108,7 +112,7 @@ LEG_W, LEG_ROW = 222, 21
 
 
 def legend_box(x, y):
-    """Framed legend with a soft shadow, as in Figure 11."""
+    """Framed legend with a soft shadow, as in the Section 6.3.2 figure."""
     h = LEG_ROW * len(CONFIGS) + 10
     out = [f'<rect x="{x + 2}" y="{y + 2}" width="{LEG_W}" height="{h}" rx="3" fill="#d9d9d9"/>',
            f'<rect x="{x}" y="{y}" width="{LEG_W}" height="{h}" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>']
@@ -127,7 +131,9 @@ def main():
     args = ap.parse_args()
     results = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results')
     data = json.load(open(os.path.join(results, f'{args.prefix}-aggregate.json')))
-    cells = {(c['config'], c['op'], c['rate']): c for c in data['cells']}
+    # Aggregates of formal runs written before the renumbering carry the earlier labels.
+    relabel = (lambda c: c) if data.get('labels') == 'manuscript' else (lambda c: paper_label(args.prefix, c))
+    cells = {(relabel(c['config']), c['op'], c['rate']): c for c in data['cells']}
 
     def series(op, metric):
         out = []
@@ -139,12 +145,12 @@ def main():
             out.append((cfg, pts))
         return out
 
-    # Write capacity of the ledger: successful write throughput of C1/C2 at the highest rate.
+    # Write capacity of the ledger: successful write throughput of C2/C3 at the highest rate.
     top = RATES[-1]
-    caps = [cells[(c, 'write', top)]['throughput']['mean'] for c in ('C1', 'C2')]
-    succ = [cells[(c, 'write', top)]['successRate']['mean'] for c in ('C1', 'C2')]
+    caps = [cells[(c, 'write', top)]['throughput']['mean'] for c in ('C2', 'C3')]
+    succ = [cells[(c, 'write', top)]['successRate']['mean'] for c in ('C2', 'C3')]
     capacity = min(caps)
-    label = ['C1, C2', 'overloaded', f'({min(succ):.0f}% success)']
+    label = ['C2, C3', 'overloaded', f'({min(succ):.0f}% success)']
 
     parts = []
 
@@ -155,10 +161,10 @@ def main():
     a, sxa, sya = panel(0, oy, pw, ph, '(a) Write Latency', 'Average Latency (ms, log scale)',
                         series('write', 'latencyAvgMs'), 1, 10000, [1, 10, 100, 1000, 10000], True, fmt,
                         overload=(capacity, label, 40))
-    c0 = cells[('C0', 'write', 100)]['latencyAvgMs']['mean']
     c1 = cells[('C1', 'write', 100)]['latencyAvgMs']['mean']
-    a += (f'\n<text x="{sxa(100) + 10:.1f}" y="{sya(c1) + 22:.1f}" font-size="13" fill="#4A9DED">{c1:.0f} ms</text>'
-          f'\n<text x="{sxa(100) + 10:.1f}" y="{sya(c0) + 21:.1f}" font-size="13">{c0:.1f} ms</text>')
+    c2 = cells[('C2', 'write', 100)]['latencyAvgMs']['mean']
+    a += (f'\n<text x="{sxa(100) + 10:.1f}" y="{sya(c2) + 22:.1f}" font-size="13" fill="#4A9DED">{c2:.0f} ms</text>'
+          f'\n<text x="{sxa(100) + 10:.1f}" y="{sya(c1) + 21:.1f}" font-size="13">{c1:.1f} ms</text>')
     b, _, _ = panel(500, oy, pw, ph, '(b) Read Latency', 'Average Latency (ms, log scale)',
                     series('read', 'latencyAvgMs'), 0.5, 20, [0.5, 1, 2, 5, 10, 20], True, fmt, legend='ur')
     c, sxc, syc = panel(1000, oy, pw, ph, '(c) Write Throughput', 'Successful Writes per Second',
@@ -166,7 +172,7 @@ def main():
                         reference=True, dodge=False, overload=(capacity, label, 150))
     c += (f'\n<text x="{sxc(top):.1f}" y="{syc(min(caps)) + 30:.1f}" text-anchor="middle" font-size="13">'
           f'{min(caps):.0f}–{max(caps):.0f}/s</text>'
-          f'\n<text x="{sxc(top) - 12:.1f}" y="{syc(top) + 4:.1f}" text-anchor="end" font-size="13">C0 = target rate</text>')
+          f'\n<text x="{sxc(top) - 12:.1f}" y="{syc(top) + 4:.1f}" text-anchor="end" font-size="13">C1 = target rate</text>')
 
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">\n'
            f'<rect width="{W}" height="{H}" fill="white"/>\n' + '\n'.join(parts) + '\n' + '\n'.join([a, b, c]) + '\n</svg>\n')

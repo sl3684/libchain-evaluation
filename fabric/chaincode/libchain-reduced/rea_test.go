@@ -53,8 +53,8 @@ func TestValidSequenceAcceptedInBothConfigurations(t *testing.T) {
 	}
 }
 
-// Each injected error is rejected with the expected code when the checks are on (C2)
-// and accepted when they are off (C1).
+// Each injected error is rejected with the expected code when the checks are on (C3)
+// and accepted when they are off (C2).
 func TestInjectedErrors(t *testing.T) {
 	cases := []struct {
 		name   string
@@ -90,10 +90,10 @@ func TestInjectedErrors(t *testing.T) {
 			b = battery(c.status)
 		}
 		if got := codeOf(validateREA(on, c.event, b, as(c.role))); got != c.want {
-			t.Errorf("C2 %s: got %q, want %q", c.name, got, c.want)
+			t.Errorf("C3 %s: got %q, want %q", c.name, got, c.want)
 		}
 		if err := validateREA(off, c.event, b, as(c.role)); err != nil {
-			t.Errorf("C1 %s: expected acceptance, got %v", c.name, err)
+			t.Errorf("C2 %s: expected acceptance, got %v", c.name, err)
 		}
 	}
 }

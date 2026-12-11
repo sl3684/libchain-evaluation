@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the six performance cells of one configuration (write/read × 10/100/500).
 #
-#   run.sh <C0|C1|C2> <run-id> [duration-seconds]
+#   run.sh <C1|C2|C3> <run-id> [duration-seconds]
 #
 # Duration defaults to 60. A 15 s low-rate warmup precedes every cell and is not summarised.
 # Cells are separated by a 30 s cooldown. Configurations must be invoked separately.
@@ -9,8 +9,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 PERF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG="${1:?usage: $0 C0|C1|C2 <run-id> [duration-seconds]}"
-RUN_ID="${2:?usage: $0 C0|C1|C2 <run-id> [duration-seconds]}"
+CONFIG="${1:?usage: $0 C1|C2|C3 <run-id> [duration-seconds]}"
+RUN_ID="${2:?usage: $0 C1|C2|C3 <run-id> [duration-seconds]}"
 DURATION="${3:-60}"
 WARMUP_SEC="${WARMUP_SEC:-15}"
 WARMUP_RATE="${WARMUP_RATE:-5}"
@@ -20,9 +20,9 @@ GRACEFUL_STOP="${GRACEFUL_STOP:-30s}"
 K6_IMAGE="${K6_IMAGE:-grafana/k6:2.4.0}"
 K6_NAME="k6-ablation"
 
-declare -A PORTS=([C0]=3100 [C1]=3101 [C2]=3102)
+declare -A PORTS=([C1]=3101 [C2]=3102 [C3]=3103)
 PORT="${PORTS[$CONFIG]:-}"
-[ -n "$PORT" ] || { echo "configuration must be C0, C1 or C2" >&2; exit 2; }
+[ -n "$PORT" ] || { echo "configuration must be C1, C2 or C3" >&2; exit 2; }
 BASE_URL="http://localhost:$PORT"
 TOKENS="$ROOT_DIR/fabric/network/libchain/organizations/ablation-tokens.json"
 RESULTS="$PERF_DIR/results/$RUN_ID"

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Same acceptance check as smoke-test.sh, but through the REST gateways (C1 on 3101, C2 on 3102):
+# Same acceptance check as smoke-test.sh, but through the REST gateways (C2 on 3102, C3 on 3103):
 # each request carries the bearer token of the submitting role. Start both gateways first
 # with scripts/ablation/start-gateway.sh.
 set -uo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 TOKENS="$ROOT_DIR/fabric/network/libchain/organizations/ablation-tokens.json"
-C1_URL="${C1_URL:-http://localhost:3101}"
 C2_URL="${C2_URL:-http://localhost:3102}"
+C3_URL="${C3_URL:-http://localhost:3103}"
 RUN="${RUN_ID:-$(date +%s)}"
 FAILED=0
 
@@ -19,7 +19,7 @@ call() {
   if [ "$status" = 201 ]; then echo 201; else echo "$status $(head -n1 <<<"$out" | jq -r '.code // "?"')"; fi
 }
 
-# step <label> <expected C1> <expected C2> <role> <battery suffix> <path after the battery id, or NEW> <record json>
+# step <label> <expected C2> <expected C3> <role> <battery suffix> <path after the battery id, or NEW> <record json>
 step() {
   local label="$1" want1="$2" want2="$3" role="$4" id="rest-$RUN-$5" path="$6" rec="$7" got1 got2 mark=ok
   if [ "$path" = NEW ]; then
@@ -27,13 +27,13 @@ step() {
   else
     path="/$id/$path"
   fi
-  got1="$(call "$C1_URL" "$role" "$path" "$rec")"
-  got2="$(call "$C2_URL" "$role" "$path" "$rec")"
+  got1="$(call "$C2_URL" "$role" "$path" "$rec")"
+  got2="$(call "$C3_URL" "$role" "$path" "$rec")"
   if [ "$got1" != "$want1" ] || [ "$got2" != "$want2" ]; then mark=MISMATCH; FAILED=$((FAILED + 1)); fi
   printf '%-40s %-21s %-16s %-16s %s\n' "$label" "$role" "$got1" "$got2" "$mark"
 }
 
-printf '%-40s %-21s %-16s %-16s %s\n' "step" "token of" "C1 (off)" "C2 (on)" "check"
+printf '%-40s %-21s %-16s %-16s %s\n' "step" "token of" "C2 (off)" "C3 (on)" "check"
 echo "--- valid sequence"
 step "register"                           201 201               battery-manufacturer valid NEW             '{"recordId":"r1","chemicalSystem":"NMC"}'
 step "bind vehicle"                       201 201               ev-manufacturer      valid vehicle-binding '{"recordId":"v1","vin":"VIN-VALID"}'

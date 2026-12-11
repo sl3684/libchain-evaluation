@@ -1,0 +1,5 @@
+{
+  "note": "The formal runs listed here were recorded before the configurations were renumbered to match the manuscript. Their file names and contents use the earlier labels; the analysis scripts translate them with this table. Manuscript labels: C1 centralized registry (MongoDB), C2 blockchain only (Fabric, REA checks off), C3 blockchain + REA (Fabric, REA checks on).",
+  "recordedToManuscript": { "C0": "C1", "C1": "C2", "C2": "C3" },
+  "runs": ["B-20261113-02", "B-REP3-20261116", "A-20261113-03", "A-RND-20261116-01", "A-E4-20261116-01"]
+}

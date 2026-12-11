@@ -1,0 +1,24 @@
+LiBchain experiment code and data
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes third-party material:
+
+1. Hyperledger Fabric configuration files
+   Copyright IBM Corp. All Rights Reserved. Licensed under the Apache License, Version 2.0.
+   - fabric/network/config/configtx.yaml, core.yaml, orderer.yaml:
+     unmodified copies of the config/ directory of the Hyperledger Fabric 2.5 binary release.
+   - fabric/network/libchain/peercfg/core.yaml:
+     the Hyperledger Fabric peer configuration as distributed with the fabric-samples test network,
+     used by the peer containers of the LiBchain network.
+   Source: https://github.com/hyperledger/fabric and https://github.com/hyperledger/fabric-samples
+
+2. Go modules vendored with the full platform chaincode
+   fabric/chaincode/ev-lifecycle/vendor/ contains third-party Go modules, each under its own license;
+   the license files are included in the respective module directories and the module list with
+   versions is in fabric/chaincode/ev-lifecycle/vendor/modules.txt.
+
+3. Dependencies installed at setup time (not included in this repository)
+   Node.js packages (exact versions in backend/api-gateway/package-lock.json and
+   benchmarks/caliper/package-lock.json), the Go modules of the reduced chaincode (go.sum), the
+   Hyperledger Fabric command-line tools, and the container images listed in scripts/setup.sh are
+   obtained from their original sources under their own licenses.

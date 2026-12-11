@@ -1,4 +1,4 @@
-// Storage backend for configuration C0: a standalone MongoDB registry.
+// Storage backend for configuration C1: a standalone MongoDB registry.
 // It stores the same battery document as the reduced chaincode and applies the same basic
 // validation (existence, duplicates, malformed input). It has no lifecycle checks, no endorsement
 // and no history: a document holds only its current content.
@@ -49,7 +49,7 @@ async function createMongoStore({ url }) {
     async write(role, event, batteryId, record) {
       validate(event, record);
       const now = new Date().toISOString();
-      const stamped = { ...record, submittedBy: role, submitterMsp: 'C0', submitterRole: role, txId: crypto.randomUUID(), txTimestamp: now };
+      const stamped = { ...record, submittedBy: role, submitterMsp: 'C1', submitterRole: role, txId: crypto.randomUUID(), txTimestamp: now };
 
       if (event === 'REGISTRATION') {
         const doc = {

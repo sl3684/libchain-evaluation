@@ -1,7 +1,7 @@
 // REST gateway of the reduced prototype used in the ablation study (manuscript Section 6.4).
 // The routes, request bodies and responses are the same for every configuration; only the storage
 // backend differs. Start one process per configuration:
-//   ABLATION_CONFIG=C0|C1|C2  PORT=...  node src/ablation/server.js
+//   ABLATION_CONFIG=C1|C2|C3  PORT=...  node src/ablation/server.js
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
@@ -10,7 +10,7 @@ const { createFabricStore } = require('./fabricStore');
 const { createMongoStore } = require('./mongoStore');
 
 const ROLES = ['battery-manufacturer', 'ev-manufacturer', 'maintainer', 'recycler'];
-const CHAINCODES = { C1: 'libchain-c1', C2: 'libchain-c2' };
+const CHAINCODES = { C2: 'libchain-c2', C3: 'libchain-c3' };
 // Fields the storage backend sets itself; a client cannot supply them.
 const SERVER_FIELDS = ['submittedBy', 'submitterMsp', 'submitterRole', 'txId', 'txTimestamp'];
 
@@ -20,7 +20,7 @@ function requireEnv(name) {
 }
 
 async function createStore(config) {
-  if (config === 'C0') return createMongoStore({ url: requireEnv('MONGO_URL') });
+  if (config === 'C1') return createMongoStore({ url: requireEnv('MONGO_URL') });
   if (CHAINCODES[config]) {
     const adminMsp = requireEnv('FABRIC_MSP_PATH'); // .../users/Admin@<domain>/msp
     const usersDir = path.dirname(path.dirname(adminMsp));
@@ -36,7 +36,7 @@ async function createStore(config) {
       commitScope: process.env.ABLATION_COMMIT_SCOPE || 'org',
     });
   }
-  throw new Error(`ABLATION_CONFIG must be one of C0, ${Object.keys(CHAINCODES).join(', ')}`);
+  throw new Error(`ABLATION_CONFIG must be one of C1, ${Object.keys(CHAINCODES).join(', ')}`);
 }
 
 // Every request must carry "Authorization: Bearer <token>"; the token decides the submitter's role.
@@ -91,7 +91,7 @@ async function main() {
     res.status(apiError.status).json({ code: apiError.code, message: apiError.message });
   });
 
-  const port = Number(process.env.PORT || 3101);
+  const port = Number(process.env.PORT || 3102);
   const server = app.listen(port, () => console.log(`ablation gateway ${config} (${store.name}) listening on http://localhost:${port}`));
   const stop = () => { server.close(); store.close(); process.exit(0); };
   process.on('SIGINT', stop);

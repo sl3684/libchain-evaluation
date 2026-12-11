@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Write a fixed set of batteries used as the read-load working set. C0 and C1 receive the same IDs.
+// Write a fixed set of batteries used as the read-load working set. C1 and C2 receive the same IDs.
 // Already-present batteries (HTTP 409 DUPLICATE) count as seeded.
 //
-//   node seed.js --config C0 --url http://localhost:3100 [--count 1000] [--concurrency 16]
-//   node seed.js --config C1 --url http://localhost:3101
+//   node seed.js --config C1 --url http://localhost:3101 [--count 1000] [--concurrency 16]
+//   node seed.js --config C2 --url http://localhost:3102
 const fs = require('fs');
 const path = require('path');
 
 const args = Object.fromEntries(process.argv.slice(2).join(' ').split('--').filter(Boolean).map((a) => a.trim().split(/\s+/)));
-if (!args.config || !args.url) { console.error('usage: node seed.js --config C0|C1|C2 --url http://localhost:PORT [--count 1000] [--concurrency 16]'); process.exit(2); }
+if (!args.config || !args.url) { console.error('usage: node seed.js --config C1|C2|C3 --url http://localhost:PORT [--count 1000] [--concurrency 16]'); process.exit(2); }
 
 const ROOT = path.resolve(__dirname, '../../..');
 const tokens = JSON.parse(fs.readFileSync(args.tokens || path.join(ROOT, 'fabric/network/libchain/organizations/ablation-tokens.json'), 'utf8'));
@@ -16,7 +16,7 @@ const token = tokens['battery-manufacturer'];
 if (!token) { console.error('battery-manufacturer token missing'); process.exit(2); }
 
 const count = Number(args.count || 1000);
-const concurrency = Number(args.concurrency || (args.config === 'C0' ? 16 : 8));
+const concurrency = Number(args.concurrency || (args.config === 'C1' ? 16 : 8));
 const baseUrl = args.url.replace(/\/$/, '');
 const ids = Array.from({ length: count }, (_, i) => `perf-seed-${String(i + 1).padStart(4, '0')}`);
 const outFile = args.out || path.join(__dirname, 'seed-ids.json');

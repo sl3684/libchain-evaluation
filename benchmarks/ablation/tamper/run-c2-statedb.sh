@@ -4,11 +4,11 @@
 # network to run with CouchDB state databases (STATE_DB=couchdb network.sh up).
 # For each scenario the script reports what the tampered peer and the other peers return, what the
 # ledger history says, and what happens when the tampered peer endorses the next transaction.
-#   run-c1-statedb.sh [chaincode name, default libchain-c1]
+#   run-c2-statedb.sh [chaincode name, default libchain-c2]
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
-CC="${1:-libchain-c1}"
-C1_URL="${C1_URL:-http://localhost:3101}"
+CC="${1:-libchain-c2}"
+C2_URL="${C2_URL:-http://localhost:3102}"
 COUCH="http://admin:adminpw@localhost:7984/mychannel_${CC}"   # state database of peer0.libchaindev
 RUN="${RUN_ID:-$(date +%s)}"
 HERE="$(dirname "${BASH_SOURCE[0]}")"
@@ -20,7 +20,7 @@ summary() { jq -c '{status, soh: .maintenance[0].stateOfHealthPct, maintDate: .m
 attempt() { # attempt <scenario> <description> <jq filter applied to the stored document>
   local id="$1" what="$2" filter="$3" batt="tamper-$RUN-$1" key doc put next
   key="BATTERY_tamper-$RUN-$1"
-  seed "$C1_URL" "$batt"
+  seed "$C2_URL" "$batt"
   echo "== $id: $what"
   doc="$(curl -s "$COUCH/$key")"
   put="$(jq -c "$filter" <<<"$doc" | curl -s -X PUT "$COUCH/$key" -H 'Content-Type: application/json' -d @-)"

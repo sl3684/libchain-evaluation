@@ -36,18 +36,18 @@ def record(sequence, index, battery, event, role, body, category=None):
 
 
 def finish(testset):
-    """Fills the fields run-testset.js logs from the specification's C2 prediction, and the summary."""
+    """Fills the fields run-testset.js logs from the specification's C3 prediction, and the summary."""
     import collections
     records = [r for s in testset['sequences'] for r in s['records']]
     for r in records:
-        r['label'] = 'valid' if r['expected']['C2'] == 'ACCEPT' else 'invalid'
-        r['expectedCode'] = None if r['expected']['C2'] == 'ACCEPT' else r['expected']['C2']
-        r['category'] = r['category'] or r['expected']['C2']
+        r['label'] = 'valid' if r['expected']['C3'] == 'ACCEPT' else 'invalid'
+        r['expectedCode'] = None if r['expected']['C3'] == 'ACCEPT' else r['expected']['C3']
+        r['category'] = r['category'] or r['expected']['C3']
     testset['summary'] = {
         'sequences': len(testset['sequences']),
         'records': len(records),
-        'expectedC1': dict(collections.Counter(r['expected']['C1'] for r in records)),
         'expectedC2': dict(collections.Counter(r['expected']['C2'] for r in records)),
+        'expectedC3': dict(collections.Counter(r['expected']['C3'] for r in records)),
         'categories': dict(collections.Counter(r['category'] for r in records)),
     }
     return testset

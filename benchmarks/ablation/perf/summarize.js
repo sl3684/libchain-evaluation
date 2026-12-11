@@ -4,6 +4,7 @@
 //   node summarize.js --run-id dry-20261113-020000
 const fs = require('fs');
 const path = require('path');
+const { recordedLabel } = require('../naming');
 
 const args = Object.fromEntries(process.argv.slice(2).join(' ').split('--').filter(Boolean).map((a) => a.trim().split(/\s+/)));
 if (!args['run-id']) { console.error('usage: node summarize.js --run-id <id>'); process.exit(2); }
@@ -14,7 +15,10 @@ if (!fs.existsSync(dir)) { console.error(`no results directory ${dir}`); process
 const OPS = ['write', 'read'];
 const RATES = [10, 100, 500];
 // Every configuration that has at least one cell in this run, in a fixed order.
-const CONFIGS = ['C0', 'C1', 'C2'].filter((c) => fs.readdirSync(dir).some((d) => d.startsWith(`${c}-`)));
+// Formal runs recorded under the earlier labels keep their cell directory names; rows use the
+// manuscript's labels (naming.js).
+const cellLabel = (config) => recordedLabel(args['run-id'], config);
+const CONFIGS = ['C1', 'C2', 'C3'].filter((c) => fs.readdirSync(dir).some((d) => d.startsWith(`${cellLabel(c)}-`)));
 
 function readCsv(file) {
   if (!fs.existsSync(file)) return [];
@@ -57,7 +61,7 @@ function pct(x) {
 }
 
 function loadCell(config, op, rate) {
-  const cell = path.join(dir, `${config}-${op}-${rate}`);
+  const cell = path.join(dir, `${cellLabel(config)}-${op}-${rate}`);
   const metaPath = path.join(cell, 'meta.json');
   const k6Path = path.join(cell, 'k6-summary.json');
   if (!fs.existsSync(metaPath) || !fs.existsSync(k6Path)) return { missing: true, config, op, rate, cell };
@@ -166,7 +170,7 @@ const header = [
 ];
 const lines = [];
 lines.push(`# Section 6.4.1 performance: ${args['run-id']}`, '');
-lines.push('Latency is k6 `http_req_duration` in milliseconds (all completed requests). CPU is the mean over 1-second samples: host CPU is 0–100% of all cores; gateway and storage CPU use Docker’s scale (100% = one core). Storage CPU is MongoDB for C0, or the four peers, the orderer and the chaincode containers of that configuration (`libchain-c1` or `libchain-c2`) for C1 and C2. p99 is blank for runs made before 2026-11-15, when k6 did not yet record it. Memory peak is gateway RSS plus those storage containers. `dropped_iterations` are requests k6 could not start for lack of VUs.', '');
+lines.push('Latency is k6 `http_req_duration` in milliseconds (all completed requests). CPU is the mean over 1-second samples: host CPU is 0–100% of all cores; gateway and storage CPU use Docker’s scale (100% = one core). Storage CPU is MongoDB for C1, or the four peers, the orderer and the chaincode containers of that configuration (`libchain-c2` or `libchain-c3`) for C2 and C3. p99 is blank for runs made before 2026-11-15, when k6 did not yet record it. Memory peak is gateway RSS plus those storage containers. `dropped_iterations` are requests k6 could not start for lack of VUs.', '');
 lines.push(`| ${header.join(' | ')} |`);
 lines.push(`| ${header.map(() => '---').join(' | ')} |`);
 for (const r of rows) {
@@ -181,6 +185,6 @@ lines.push('');
 const outMd = path.join(dir, 'summary.md');
 const outJson = path.join(dir, 'summary.json');
 fs.writeFileSync(outMd, `${lines.join('\n')}\n`);
-fs.writeFileSync(outJson, `${JSON.stringify({ runId: args['run-id'], rows }, null, 2)}\n`);
+fs.writeFileSync(outJson, `${JSON.stringify({ runId: args['run-id'], labels: 'manuscript', rows }, null, 2)}\n`);
 console.log(lines.join('\n'));
 console.log(`\nwrote ${outMd}`);

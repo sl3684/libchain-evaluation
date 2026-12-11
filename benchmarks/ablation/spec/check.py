@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Compares a run's per-record log with the specification's prediction for every record.
 
-  python3 check.py --testset <labelled test set> --run-dir <results/RUN_ID> [--configs C1,C2]
+  python3 check.py --testset <labelled test set> --run-dir <results/RUN_ID> [--configs C2,C3]
 
-The test set must carry record['expected'] (see label.py). Prints, per configuration, a confusion
+The test set must carry record['expected'] (see label.py), keyed by configuration (C2, C3). Formal runs
+recorded under the earlier labels (legacy-naming.json) are read from their original file names. Prints, per configuration, a confusion
 matrix of predicted versus observed outcome, the agreement rate with a Wilson 95% interval, the
 records that disagree, and infrastructure failures (INTERNAL, client errors) separately, since those
 are neither agreement nor disagreement. Writes <run-dir>/spec-check.json and spec-check.md."""
 import argparse, collections, json, math, os
+from naming import recorded_label
 
 p = argparse.ArgumentParser()
 p.add_argument('--testset', required=True)
 p.add_argument('--run-dir', required=True)
-p.add_argument('--configs', default='C1,C2')
+p.add_argument('--configs', default='C2,C3')
 a = p.parse_args()
 
 testset = json.load(open(a.testset))
@@ -39,7 +41,7 @@ def wilson(k, n, z=1.959964):
 report = {'testset': os.path.basename(a.testset), 'run': os.path.basename(os.path.normpath(a.run_dir)), 'configs': {}}
 lines = ['# Specification check: %s on %s' % (report['run'], report['testset']), '']
 for config in a.configs.split(','):
-    path = os.path.join(a.run_dir, config + '.jsonl')
+    path = os.path.join(a.run_dir, recorded_label(report['run'], config) + '.jsonl')
     if not os.path.exists(path):
         continue
     matrix = collections.Counter()

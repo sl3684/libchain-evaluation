@@ -6,10 +6,10 @@
 Every sequence starts as an ordinary battery in service (registration, binding, 0-3 maintenance
 records). A recycler then fabricates an end-of-life assessment with outcome RECYCLING and a recycling
 claim for it, although the battery is still running in the vehicle. Order, state and role are all
-correct, so the specification predicts that C2 accepts both records.
+correct, so the specification predicts that C3 accepts both records.
   E4a  the fabricated pair is the last record of the battery.
   E4b  the vehicle keeps running: the maintainer later submits an honest maintenance record. That
-       honest record conflicts with the fabricated pathway and C2 rejects it (REA_PATHWAY), which is
+       honest record conflicts with the fabricated pathway and C3 rejects it (REA_PATHWAY), which is
        how the fabrication surfaces on the ledger.
 Each record carries a category: 'valid', 'fabricated' or 'honest-after-fabrication'."""
 import argparse, json, random, sys, os

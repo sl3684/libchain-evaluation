@@ -22,7 +22,7 @@ type SmartContract struct {
 // Configuration: the REA switch
 // ---------------------------------------------------------------------------
 
-// InitConfig sets whether the REA checks are enforced ("true" for C2, "false" for C1).
+// InitConfig sets whether the REA checks are enforced ("true" for C3, "false" for C2).
 // It must be called once after deployment and refuses to overwrite an existing value,
 // so a deployed chaincode cannot be switched between configurations.
 func (s *SmartContract) InitConfig(ctx contractapi.TransactionContextInterface, reaEnabled string) error {

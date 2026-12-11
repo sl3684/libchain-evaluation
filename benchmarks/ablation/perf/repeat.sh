@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Repeated performance runs with randomised configuration order.
 #
-#   repeat.sh <run-prefix> [repetitions, default 5] [seed, default 20261115] [seconds per cell, default 60] [configs, default C0,C1,C2]
+#   repeat.sh <run-prefix> [repetitions, default 5] [seed, default 20261115] [seconds per cell, default 60] [configs, default C1,C2,C3]
 #
 # After each repetition, validity.js checks the CPU used by processes outside the test. Runs
 # continue until <repetitions> valid repetitions exist or MAX_REPS (default 8) have been made;
@@ -19,7 +19,7 @@ PREFIX="${1:?usage: $0 <run-prefix> [repetitions] [seed] [seconds] [configs]}"
 REPS="${2:-5}"
 SEED="${3:-20261115}"
 DURATION="${4:-60}"
-CONFIGS="${5:-C0,C1,C2}"
+CONFIGS="${5:-C1,C2,C3}"
 
 [ -z "$(git -C "$ROOT_DIR" status --porcelain -- . ':!benchmarks/ablation/perf/results' ':!benchmarks/caliper/section632/results')" ] \
   || [[ "$PREFIX" == dry-* ]] || { echo "commit your changes before a formal run (or use a dry- prefix)" >&2; exit 1; }

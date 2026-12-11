@@ -18,7 +18,7 @@ OUT="$HERE/results/$RUN_ID"
 mkdir -p "$OUT"
 
 echo "== recreating the Fabric network and deploying ev-lifecycle"
-for port in 3000 3100 3101 3102; do
+for port in 3000 3101 3102 3103; do  # any gateway still bound to the network being recreated
   pid="$(ss -ltnp 2>/dev/null | grep ":$port " | sed -E 's/.*pid=([0-9]+).*/\1/' | head -n1 || true)"
   [ -n "$pid" ] && kill "$pid" || true
 done

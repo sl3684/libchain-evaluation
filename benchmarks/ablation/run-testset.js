@@ -2,7 +2,7 @@
 // Section 6.4.2 runner: submits the test set to one configuration through its REST gateway and
 // logs every record as accepted, rejected by an REA check, rejected by basic validation, or failed.
 //
-//   node run-testset.js --config C1 --url http://localhost:3101 --run-id A-20261113-01 [--testset testset.json] [--concurrency 20]
+//   node run-testset.js --config C2 --url http://localhost:3102 --run-id <run-id> [--testset testset.json] [--concurrency 20]
 //
 // Records of one sequence are submitted strictly in order, each after the previous one is committed.
 // Different sequences use different batteries, so several sequences may run at the same time.

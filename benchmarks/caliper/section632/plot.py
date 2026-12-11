@@ -5,7 +5,7 @@
 
 Reads results/<run-id>/summary.json (written by summarize.js) and writes
 results/<run-id>/figure.svg. Standard library only (this host has no matplotlib).
-The layout and look follow Figure 11 of the original manuscript: four panels, six operations
+The layout and look follow the Section 6.3.2 figure of the original manuscript: four panels, six operations
 with the same colours and markers, uploads as solid lines and queries as dashed lines, bold
 sans-serif titles and axis labels, dashed grid, and a framed legend inside each panel. Unlike
 the original, latency is on a log scale because the values span four decades.
@@ -18,7 +18,7 @@ from xml.sax.saxutils import escape
 
 OPS = [
     # (source, kind, legend label, colour, marker, dashed)
-    # Colours and markers as in the original Figure 11; uploads solid, queries dashed.
+    # Colours and markers as in the original Section 6.3.2 figure; uploads solid, queries dashed.
     ('Human operator', 'upload', 'HumanAgentUploading', '#4A9DED', 'circle', False),
     ('Assessment service', 'upload', 'AIAgentUploading', '#9966FF', 'square', False),
     ('IoT device', 'upload', 'IoTDeviceUploading', '#FF9F40', 'triangle', False),

@@ -2,19 +2,15 @@
   "name": "ev-lifecycle-api-gateway",
   "version": "1.0.0",
   "private": true,
+  "description": "REST gateway of the Section 6.4 ablation study (C1: MongoDB, C2/C3: Fabric). Start it with scripts/ablation/start-gateway.sh.",
   "type": "commonjs",
-  "main": "src/index.js",
+  "main": "src/ablation/server.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "backfill:installations": "node src/backfillInstallations.js"
+    "start": "node src/ablation/server.js"
   },
   "dependencies": {
-    "cors": "^2.8.5",
     "express": "^5.1.0",
-    "fabric-ca-client": "^2.2.20",
     "fabric-network": "^2.2.20",
-    "mongodb": "^6.22.0",
-    "pg": "^8.16.3"
+    "mongodb": "^6.22.0"
   }
 }

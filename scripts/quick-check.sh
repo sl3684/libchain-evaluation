@@ -5,16 +5,18 @@
 # absolute numbers depend on the host.
 #
 #   scripts/quick-check.sh              all parts
-#   scripts/quick-check.sh tamper a0    selected parts: tamper perf a0 a3 s632
+#   scripts/quick-check.sh tamper e123  selected parts: tamper perf e123 e4 s632
 #
 # Outputs go to results/dry-quick-<timestamp>* directories and driver logs to .quick-check/, all ignored by git.
-# Run scripts/setup.sh once first. Stops and recreates the Fabric network, C0 and the gateways.
+# Run scripts/setup.sh once first. Stops and recreates the Fabric network, the C1 registry and the gateways.
+# Configurations carry the manuscript's labels (C1 registry, C2 Fabric, C3 Fabric + REA). The formal runs
+# used as references were recorded under earlier labels (benchmarks/ablation/legacy-naming.json).
 set -uo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 RUN="dry-quick-$STAMP"
-PARTS=("$@"); [ ${#PARTS[@]} -eq 0 ] && PARTS=(tamper perf a0 a3 s632)
+PARTS=("$@"); [ ${#PARTS[@]} -eq 0 ] && PARTS=(tamper perf e123 e4 s632)
 AB=benchmarks/ablation
 LOG="$ROOT_DIR/.quick-check/$STAMP"; mkdir -p "$LOG"
 FAILED=()
@@ -30,25 +32,27 @@ part_tamper() {
   mkdir -p "$out"
   info "Section 6.4.1 tampering (formal run B-20261113-02)"
   scripts/ablation/reset.sh >"$out/reset-leveldb.log" 2>&1 || bad "reset (LevelDB), see $out/reset-leveldb.log"
-  $AB/tamper/run-c0.sh       >"$out/c0.log" 2>&1
-  $AB/tamper/run-c1-tx.sh    >"$out/c1-layer1.log" 2>&1
-  $AB/tamper/run-c1-t4.sh    >"$out/c1-t4.log" 2>&1
+  $AB/tamper/run-c1.sh       >"$out/c1.log" 2>&1
+  $AB/tamper/run-c2-tx.sh    >"$out/c2-layer1.log" 2>&1
+  $AB/tamper/run-c2-t4.sh    >"$out/c2-t4.log" 2>&1
   scripts/ablation/reset.sh couchdb >"$out/reset-couchdb.log" 2>&1 || bad "reset (CouchDB), see $out/reset-couchdb.log"
-  $AB/tamper/run-c1-statedb.sh >"$out/c1-layer2.log" 2>&1
-  local f p
-  for f in c0 c1-layer1 c1-t4; do
+  $AB/tamper/run-c2-statedb.sh >"$out/c2-layer2.log" 2>&1
+  local pair f old p
+  # <log of this run>:<log of the formal run, named under the earlier labels>
+  for pair in c1:c0 c2-layer1:c1-layer1 c2-t4:c1-t4; do
+    f="${pair%%:*}"; old="${pair#*:}"
     for p in 'change made *: YES' 'change made *: NO'; do
-      check "$f: '${p/ \*/}'" "$(count "$p" "$out/$f.log")" "$(count "$p" "$ref/$f.log")"
+      check "$f: '${p/ \*/}'" "$(count "$p" "$out/$f.log")" "$(count "$p" "$ref/$old.log")"
     done
   done
-  check "c1-layer2: cross-peer mismatches detected" "$(count 'RESULT: MISMATCH' "$out/c1-layer2.log")" "$(count 'RESULT: MISMATCH' "$ref/c1-layer2.log")"
+  check "c2-layer2: cross-peer mismatches detected" "$(count 'RESULT: MISMATCH' "$out/c2-layer2.log")" "$(count 'RESULT: MISMATCH' "$ref/c1-layer2.log")"
 }
 
 part_perf() {
   local out="$AB/perf/results/$RUN" c cells
   info "Section 6.4.1 performance, 10 s cells (formal run B-REP3-20261116 uses 60 s x 5 repetitions)"
   scripts/ablation/reset.sh >"$LOG/reset-before-perf.log" 2>&1 || bad "reset before perf, see $LOG/reset-before-perf.log"
-  for c in C0 C1 C2; do
+  for c in C1 C2 C3; do
     $AB/perf/run.sh "$c" "$RUN" 10 >"$LOG/perf-$c.log" 2>&1 || bad "perf $c, see $LOG/perf-$c.log"
   done
   node $AB/perf/summarize.js --run-id "$RUN" >"$LOG/perf-summarize.log" 2>&1 || bad "perf summarize"
@@ -57,7 +61,7 @@ part_perf() {
   [ -f "$out/summary.md" ] && echo "   summary: $out/summary.md"
 }
 
-a0_counts() { # per configuration and group: accepted / REA-rejected / basic-rejected
+e123_counts() { # per configuration and group: accepted / REA-rejected / basic-rejected
   node -e '
     const s = require(process.argv[1]);
     for (const [c, v] of Object.entries(s.configs))
@@ -65,35 +69,37 @@ a0_counts() { # per configuration and group: accepted / REA-rejected / basic-rej
   ' "$ROOT_DIR/$1"
 }
 
-part_a0() {
-  local id="$RUN-a0"
-  info "Section 6.4.2 A0 targeted injection (formal run A-20261113-03)"
-  ABLATION_COMMIT_SCOPE=network scripts/ablation/reset.sh >"$LOG/reset-before-A0.log" 2>&1 || bad "reset before A0, see $LOG/reset-before-A0.log"
-  node $AB/run-testset.js --config C1 --url http://localhost:3101 --run-id "$id" >>"$LOG/a0.log" 2>&1 || bad "A0 C1 run"
-  node $AB/run-testset.js --config C2 --url http://localhost:3102 --run-id "$id" >>"$LOG/a0.log" 2>&1 || bad "A0 C2 run"
-  node $AB/analyze.js --run-id "$id" >>"$LOG/a0.log" 2>&1 || bad "A0 analyze"
-  if diff <(a0_counts "$AB/results/$id/summary.json") <(a0_counts "$AB/results/A-20261113-03/summary.json") >/dev/null; then
-    ok "A0: per-group outcomes identical to the formal run"
+part_e123() {
+  local id="$RUN-e123"
+  info "Section 6.4.2 E1-E3 fault-injection test set (formal run A-20261113-03)"
+  ABLATION_COMMIT_SCOPE=network scripts/ablation/reset.sh >"$LOG/reset-before-e123.log" 2>&1 || bad "reset before E1-E3, see $LOG/reset-before-e123.log"
+  node $AB/run-testset.js --config C2 --url http://localhost:3102 --run-id "$id" >>"$LOG/e123.log" 2>&1 || bad "E1-E3 C2 run"
+  node $AB/run-testset.js --config C3 --url http://localhost:3103 --run-id "$id" >>"$LOG/e123.log" 2>&1 || bad "E1-E3 C3 run"
+  node $AB/analyze.js --run-id "$id" >>"$LOG/e123.log" 2>&1 || bad "E1-E3 analyze"
+  # The committed summary.json of the formal run labels C2 and C3 as C1 and C2.
+  if diff <(e123_counts "$AB/results/$id/summary.json") \
+          <(e123_counts "$AB/results/A-20261113-03/summary.json" | sed 's/^C2 /C3 /; s/^C1 /C2 /') >/dev/null; then
+    ok "E1-E3: per-group outcomes identical to the formal run"
   else
-    bad "A0: outcomes differ from the formal run (compare $AB/results/$id/summary.md)"
+    bad "E1-E3: outcomes differ from the formal run (compare $AB/results/$id/summary.md)"
   fi
 }
 
-part_a3() {
-  local id="$RUN-a3" c
-  info "Section 6.4.2 A3 self-consistent fabricated records, checked against the independent specification"
-  ABLATION_COMMIT_SCOPE=network scripts/ablation/reset.sh >"$LOG/reset-before-A3.log" 2>&1 || bad "reset before A3, see $LOG/reset-before-A3.log"
-  for c in C1:3101 C2:3102; do
+part_e4() {
+  local id="$RUN-e4" c
+  info "Section 6.4.2 E4 self-consistent forgeries, checked against the independent specification"
+  ABLATION_COMMIT_SCOPE=network scripts/ablation/reset.sh >"$LOG/reset-before-e4.log" 2>&1 || bad "reset before E4, see $LOG/reset-before-e4.log"
+  for c in C2:3102 C3:3103; do
     node $AB/run-testset.js --config "${c%:*}" --url "http://localhost:${c#*:}" --run-id "$id" \
-      --testset $AB/testset-e4.json >>"$LOG/a3.log" 2>&1 || bad "A3 ${c%:*} run"
+      --testset $AB/testset-e4.json >>"$LOG/e4.log" 2>&1 || bad "E4 ${c%:*} run"
   done
-  python3 $AB/spec/check.py --testset $AB/testset-e4.json --run-dir "$AB/results/$id" >>"$LOG/a3.log" 2>&1 || bad "A3 spec check"
+  python3 $AB/spec/check.py --testset $AB/testset-e4.json --run-dir "$AB/results/$id" >>"$LOG/e4.log" 2>&1 || bad "E4 spec check"
   local agree
   agree="$(node -e '
     const s = require(process.argv[1]);
     console.log(Object.entries(s.configs).map(([c, v]) => `${c}:${v.agree}/${v.records}`).join(" "));
   ' "$ROOT_DIR/$AB/results/$id/spec-check.json" 2>/dev/null)"
-  check "A3: agreement with the specification" "$agree" "C1:590/590 C2:590/590"
+  check "E4: agreement with the specification" "$agree" "C2:590/590 C3:590/590"
 }
 
 part_s632() {
@@ -108,8 +114,8 @@ part_s632() {
 
 for p in "${PARTS[@]}"; do
   case "$p" in
-    tamper|perf|a0|a3|s632) "part_$p" ;;
-    *) echo "unknown part: $p (tamper perf a0 a3 s632)" >&2; exit 2 ;;
+    tamper|perf|e123|e4|s632) "part_$p" ;;
+    *) echo "unknown part: $p (tamper perf e123 e4 s632)" >&2; exit 2 ;;
   esac
 done
 

@@ -4,11 +4,11 @@
 # record, so the administrator installs a modified chaincode (with an overwrite function) on its
 # own peers, switches its organization to that package, and submits the overwrite with its own
 # organization's endorsement only. The original package is restored at the end.
-#   run-c1-tx.sh [chaincode name, default libchain-c1]
+#   run-c2-tx.sh [chaincode name, default libchain-c2]
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
-CC="${1:-libchain-c1}"
-C1_URL="${C1_URL:-http://localhost:3101}"
+CC="${1:-libchain-c2}"
+C2_URL="${C2_URL:-http://localhost:3102}"
 RUN="${RUN_ID:-$(date +%s)}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -40,15 +40,15 @@ echo "   LibchainDevMSP switches its own peers to the tampered package: $(grep -
 
 attempt() { # attempt <scenario> <description> <jq filter producing the tampered document>
   local id="$1" what="$2" filter="$3" batt="tamper-$RUN-$1" before after doc tampered out_own out_both hist_before hist_after
-  seed "$C1_URL" "$batt"
-  before="$(view "$C1_URL" "$batt")"; hist_before="$(history_len "$C1_URL" "$batt")"
+  seed "$C2_URL" "$batt"
+  before="$(view "$C2_URL" "$batt")"; hist_before="$(history_len "$C2_URL" "$batt")"
   as_admin peer0.libchaindev
   doc="$(peer chaincode query -C mychannel -n "$CC" -c "{\"function\":\"QueryBattery\",\"Args\":[\"$batt\"]}")"
   tampered="$(jq -c "$filter" <<<"$doc")"
   local call; call="$(jq -cn --arg id "$batt" --arg d "$tampered" '{function:"AdminOverwrite", Args:[$id,$d]}')"
   out_own="$(peer chaincode invoke "${ORDERER_ARGS[@]}" -C mychannel -n "$CC" "${DEV_PEERS[@]}" --waitForEvent -c "$call" 2>&1 | tail -n2)"
   out_both="$(peer chaincode invoke "${ORDERER_ARGS[@]}" -C mychannel -n "$CC" "${DEV_PEERS[@]}" "${REG_PEER[@]}" --waitForEvent -c "$call" 2>&1 | tail -n2)"
-  after="$(view "$C1_URL" "$batt")"; hist_after="$(history_len "$C1_URL" "$batt")"
+  after="$(view "$C2_URL" "$batt")"; hist_after="$(history_len "$C2_URL" "$batt")"
   echo "== $id: $what"
   echo "   own organization's endorsement only : $(grep -o -E 'status \([A-Z_]+\)' <<<"$out_own" | head -n1)"
   echo "   asking the other organization too   : $(grep -o -E 'Function [A-Za-z]+ not found[^"]*|status \([A-Z_]+\)|ProposalResponsePayloads do not match' <<<"$out_both" | head -n1)"

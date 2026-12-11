@@ -5,7 +5,7 @@ import "fmt"
 // Error codes. Every error returned by the chaincode starts with "<CODE>: " so that
 // the gateway and the test scripts can classify a rejection without parsing prose.
 const (
-	// REA checks: enforced in C2, bypassed in C1.
+	// REA checks: enforced in C3, bypassed in C2.
 	CodeREAState   = "REA_STATE"   // the battery is not in the state the event requires (E1)
 	CodeREAPathway = "REA_PATHWAY" // the event conflicts with the battery's end-of-life pathway (E2)
 	CodeREARole    = "REA_ROLE"    // the submitter's role may not submit this event type (E3)
@@ -48,8 +48,8 @@ var allowedRole = map[string]string{
 }
 
 // validateREA is the single entry point for all REA checks. Every write transaction calls it
-// once, after basic validation and before changing the ledger. With the checks disabled (C1)
-// it accepts everything; with them enabled (C2) it runs the pathway, state and role checks in
+// once, after basic validation and before changing the ledger. With the checks disabled (C2)
+// it accepts everything; with them enabled (C3) it runs the pathway, state and role checks in
 // that order and returns the first violation. battery is nil for a registration.
 func validateREA(cfg Config, event string, battery *Battery, submitter Submitter) error {
 	if !cfg.REAEnabled {

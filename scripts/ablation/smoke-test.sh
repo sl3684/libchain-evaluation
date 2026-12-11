@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Acceptance check for the reduced chaincode: submits one valid sequence and one sample of each
-# injected error (E1, E2, E3) to libchain-c1 (REA checks off) and libchain-c2 (REA checks on),
+# injected error (E1, E2, E3) to libchain-c2 (REA checks off) and libchain-c3 (REA checks on),
 # each transaction signed by the application identity of the given role, and compares the
-# outcome with what the manuscript's Table 7 expects. Uses the peer CLI directly (no gateway).
+# outcome with the expected outcome of each error type (manuscript Section 6.4.2). Uses the peer CLI directly (no gateway).
 set -uo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -34,18 +34,18 @@ submit() {
   fi
 }
 
-# step <label> <expected on C1> <expected on C2> <role> <function> <battery suffix> [record json]
+# step <label> <expected on C2> <expected on C3> <role> <function> <battery suffix> [record json]
 step() {
   local label="$1" want1="$2" want2="$3" role="$4" fn="$5" batt="$6" rec="${7:-}" got1 got2 mark=ok
   local id="smoke-$RUN-$batt"
   [ -z "$rec" ] && rec="{\"recordId\":\"$fn-$RANDOM$RANDOM\"}"
-  got1="$(submit libchain-c1 "$role" "$fn" "$id" "$rec")"
-  got2="$(submit libchain-c2 "$role" "$fn" "$id" "$rec")"
+  got1="$(submit libchain-c2 "$role" "$fn" "$id" "$rec")"
+  got2="$(submit libchain-c3 "$role" "$fn" "$id" "$rec")"
   if [ "$got1" != "$want1" ] || [ "$got2" != "$want2" ]; then mark=MISMATCH; FAILED=$((FAILED + 1)); fi
   printf '%-44s %-22s %-12s %-12s %s\n' "$label" "$role" "$got1" "$got2" "$mark"
 }
 
-printf '%-44s %-22s %-12s %-12s %s\n' "step" "submitted by" "C1 (off)" "C2 (on)" "check"
+printf '%-44s %-22s %-12s %-12s %s\n' "step" "submitted by" "C2 (off)" "C3 (on)" "check"
 echo "--- valid sequence"
 step "register"                              ACCEPT ACCEPT       battery-manufacturer RegisterBattery   valid
 step "bind vehicle"                          ACCEPT ACCEPT       ev-manufacturer      BindVehicle       valid '{"recordId":"v1","vin":"VIN-VALID"}'

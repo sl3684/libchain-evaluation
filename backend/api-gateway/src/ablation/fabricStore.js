@@ -1,4 +1,4 @@
-// Storage backend for configurations C1 and C2: the reduced chaincode on Fabric.
+// Storage backend for configurations C2 and C3: the reduced chaincode on Fabric.
 // One Gateway connection per agent role is opened at startup and reused for every request;
 // each transaction is signed with the certificate of the role that submitted it.
 const fs = require('fs');

@@ -27,7 +27,7 @@ same container images (pinned by digest).
 | Hyperledger Caliper | 0.6.0 | Section 6.3.2; exact versions in `benchmarks/caliper/package-lock.json` |
 | Python | 3.12 | Plots and the independent specification; standard library only |
 | Docker Engine / Compose | 28.0.4 / 2.34.0 | |
-| MongoDB (container `mongo:7`) | 7.0.48 | Configuration C0: single-node replica set, authentication on, write concern `w: majority, j: true` |
+| MongoDB (container `mongo:7`) | 7.0.48 | Configuration C1: single-node replica set, authentication on, write concern `w: majority, j: true` |
 | k6 (container `grafana/k6`) | 2.4.0 | Load generator, Section 6.4.1 |
 
 ## Network
@@ -55,5 +55,5 @@ Defined in `fabric/network/libchain/`.
 | `ca.regulator.libchain.com` | 7054 |
 | `ca.libchaindev.libchain.com` | 8054 |
 | `ca.orderer.libchain.com` | 9054 |
-| REST gateways C0 / C1 / C2 | 3100 / 3101 / 3102 |
-| MongoDB (C0) | 127.0.0.1:27017 |
+| REST gateways C1 / C2 / C3 | 3101 / 3102 / 3103 |
+| MongoDB (C1) | 127.0.0.1:27017 |

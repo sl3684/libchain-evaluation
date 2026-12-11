@@ -2,7 +2,7 @@
 
 Transcribed from the state and role table registered in the experiment record (Section 5.3),
 NOT derived from the chaincode source. Given the records submitted for each battery, in order, it
-predicts the outcome of every record under C1 (REA checks off) and C2 (REA checks on):
+predicts the outcome of every record under C2 (REA checks off) and C3 (REA checks on):
 ACCEPT, one of the REA codes, or one of the basic-validation codes.
 
 Rules, in the order the specification applies them:
@@ -10,7 +10,7 @@ Rules, in the order the specification applies them:
      - registration of a battery that already exists           -> DUPLICATE
      - any other event on a battery that does not exist         -> NOT_FOUND
      - a record ID already used on that battery                 -> DUPLICATE
-  2. REA checks (C2 only), first violation wins
+  2. REA checks (C3 only), first violation wins
      - pathway: battery RECYCLED (any event); second assessment;
                 recycling claim on a battery assessed for second life -> REA_PATHWAY
      - state:   event's required prior state not met             -> REA_STATE
@@ -97,10 +97,10 @@ class Ledger:
 
 
 def label(testset):
-    """Adds record['expected'] = {'C1': ..., 'C2': ...} to every record of a test set (in place).
+    """Adds record['expected'] = {'C2': ..., 'C3': ...} to every record of a test set (in place).
     Sequences touch disjoint batteries, so each sequence is evaluated on its own."""
     for sequence in testset['sequences']:
-        ledgers = {'C1': Ledger(False), 'C2': Ledger(True)}
+        ledgers = {'C2': Ledger(False), 'C3': Ledger(True)}
         for record in sequence['records']:
             outcome = record['body'].get('outcome')
             record['expected'] = {

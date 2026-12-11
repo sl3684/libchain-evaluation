@@ -1,4 +1,4 @@
-# Channel configuration for the LiBchain ablation network (manuscript Section 5.2, Table 2).
+# Channel configuration for the LiBchain ablation network (manuscript Section 5.2).
 ---
 Organizations:
   - &OrdererOrg
