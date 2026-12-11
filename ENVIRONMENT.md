@@ -26,9 +26,20 @@ same container images (pinned by digest).
 | Gateway dependencies | Express 5, fabric-network 2.2, MongoDB driver 6 | Exact versions in `backend/api-gateway/package-lock.json` |
 | Hyperledger Caliper | 0.6.0 | Section 6.3.2; exact versions in `benchmarks/caliper/package-lock.json` |
 | Python | 3.12 | Plots and the independent specification; standard library only |
-| Docker Engine / Compose | 28.0.4 / 2.34.0 | |
+| Docker Engine / Compose | 28.0.4 / 2.34.0 | Use Engine 28.x; Engine 29 is incompatible (see below) |
 | MongoDB (container `mongo:7`) | 7.0.48 | Configuration C1: single-node replica set, authentication on, write concern `w: majority, j: true` |
 | k6 (container `grafana/k6`) | 2.4.0 | Load generator, Section 6.4.1 |
+
+### Docker Engine 29
+
+Docker Engine 29 cannot deploy the chaincode. A Fabric 2.5 peer builds each chaincode image through the
+Docker API at version 1.25 (legacy builder). Engine 29 rejects that version (`client version 1.25 is too
+old`), and `peer lifecycle chaincode install` fails with `docker build failed: ... broken pipe`. Lowering the
+daemon's minimum with `DOCKER_MIN_API_VERSION=1.24` gets the request accepted. Engine 29.10.2 then fails while
+building the image (a nil-pointer panic in `emitImageID`), and the peer reports `unexpected EOF`. Both were
+observed on 2026-12-11 with Engine 29.10.2. Install Engine 28.x instead (`docker-ce` and `docker-ce-cli`
+`5:28.0.4-1~ubuntu.24.04~noble` with `containerd.io` 1.7.27 on Ubuntu 24.04), and hold the packages to stop
+automatic upgrades. With Engine 28.0.4 every part of `scripts/quick-check.sh` passes.
 
 ## Network
 

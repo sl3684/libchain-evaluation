@@ -47,7 +47,10 @@ NOTICE                             third-party material and its licenses
 ## Requirements
 
 - Linux x86-64 with at least 4 CPU cores and 16 GB RAM (formal runs: 4 vCPUs, 15 GiB; see `ENVIRONMENT.md`)
-- Docker Engine with the Compose plugin
+- Docker Engine 28.x with the Compose plugin (formal runs: 28.0.4). Docker Engine 29 cannot build the chaincode
+  images: Fabric 2.5 peers request the legacy image builder through Docker API v1.25, which Engine 29 rejects.
+  Raising the daemon's minimum API version with `DOCKER_MIN_API_VERSION` does not help: on Engine 29.10.2
+  the daemon then fails while building the image. See `ENVIRONMENT.md`.
 - Go 1.22 or later, Node.js 20, Python 3.10 or later (standard library only)
 - `curl`, `jq`, `git`, and `sysstat` (`mpstat`, `pidstat`) for the performance sampling
 - Free ports 3101-3103, 7050-7054, 8051-8054, 9051-9054, 10051, 27017
