@@ -1,0 +1,26 @@
+{
+  "runId": "A-E4-20261116-01",
+  "config": "C2",
+  "url": "http://localhost:3102",
+  "gateway": {
+    "config": "C2",
+    "store": "fabric:libchain-c2",
+    "settings": {
+      "reaEnabled": true,
+      "initialisedAt": "2026-11-16T05:25:10.579365664Z",
+      "initialisedBy": "orgadmin",
+      "commitScope": "network"
+    }
+  },
+  "seed": 20261115,
+  "records": 590,
+  "concurrency": 20,
+  "startedAt": "2026-11-16T05:25:31.638Z",
+  "durationSec": 12,
+  "counts": {
+    "accepted": 540,
+    "rea_rejected": 50,
+    "basic_rejected": 0,
+    "failed": 0
+  }
+}

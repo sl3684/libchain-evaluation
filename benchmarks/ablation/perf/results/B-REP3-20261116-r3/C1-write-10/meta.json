@@ -1,0 +1,32 @@
+{
+  "runId": "B-REP3-20261116-r3",
+  "config": "C1",
+  "operation": "write",
+  "targetRate": 10,
+  "durationSec": 60,
+  "warmupSec": 15,
+  "warmupRate": 5,
+  "cooldownSec": 30,
+  "url": "http://localhost:3101",
+  "git": "c660953",
+  "startedAt": "2026-11-16T18:34:03Z",
+  "endedAt": "2026-11-16T18:35:07Z",
+  "healthz": {
+    "config": "C1",
+    "store": "fabric:libchain-c1",
+    "settings": {
+      "reaEnabled": false,
+      "initialisedAt": "2026-11-16T18:29:20.685695334Z",
+      "initialisedBy": "orgadmin",
+      "commitScope": "org"
+    }
+  },
+  "k6": {
+    "timeout": "30s",
+    "gracefulStop": "30s",
+    "preAllocatedVUs": 40,
+    "maxVUs": 80,
+    "exitCode": 0
+  },
+  "kind": "run"
+}

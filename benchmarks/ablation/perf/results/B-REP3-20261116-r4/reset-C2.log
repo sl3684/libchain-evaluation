@@ -1,0 +1,9 @@
+== stopping gateways
+== recreating the Fabric network (leveldb)
+{"reaEnabled":false,"initialisedAt":"2026-11-16T19:47:15.851831383Z","initialisedBy":"orgadmin"}
+{"reaEnabled":true,"initialisedAt":"2026-11-16T19:47:17.957133097Z","initialisedBy":"orgadmin"}
+== recreating MongoDB (C0)
+== starting gateways
+{"config":"C0","store":"mongodb:libchain","settings":{"reaEnabled":false,"mongodbVersion":"7.0.48","writeConcern":{"w":"majority","journal":true},"history":false}}
+{"config":"C1","store":"fabric:libchain-c1","settings":{"reaEnabled":false,"initialisedAt":"2026-11-16T19:47:15.851831383Z","initialisedBy":"orgadmin","commitScope":"org"}}
+{"config":"C2","store":"fabric:libchain-c2","settings":{"reaEnabled":true,"initialisedAt":"2026-11-16T19:47:17.957133097Z","initialisedBy":"orgadmin","commitScope":"org"}}

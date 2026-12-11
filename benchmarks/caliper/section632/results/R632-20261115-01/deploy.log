@@ -1,0 +1,30 @@
+
+[0;34m== Packaging ev-lifecycle 1.0 from <repo>/fabric/chaincode/ev-lifecycle[0m
+
+[0;34m== Installing on peer0.regulator.libchain.com[0m
+[34m2026-11-15 22:58:30.174 EST 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f\022\020ev-lifecycle_1.0" > 
+[34m2026-11-15 22:58:30.175 EST 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: ev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f
+
+[0;34m== Installing on peer1.regulator.libchain.com[0m
+[34m2026-11-15 22:58:41.707 EST 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f\022\020ev-lifecycle_1.0" > 
+[34m2026-11-15 22:58:41.707 EST 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: ev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f
+
+[0;34m== Installing on peer0.libchaindev.libchain.com[0m
+[34m2026-11-15 22:58:55.117 EST 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f\022\020ev-lifecycle_1.0" > 
+[34m2026-11-15 22:58:55.117 EST 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: ev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f
+
+[0;34m== Installing on peer1.libchaindev.libchain.com[0m
+[34m2026-11-15 22:59:07.151 EST 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f\022\020ev-lifecycle_1.0" > 
+[34m2026-11-15 22:59:07.151 EST 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: ev-lifecycle_1.0:7d111d423ae7ff16ea730f371fdd2c5e4f342ab6be0cb9229492ade6f7e6b57f
+
+[0;34m== Approving for RegulatorMSP[0m
+[34m2026-11-15 22:59:09.206 EST 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [f1abd9ce8d30c2cda972b5bf697b2d9ff24ee32702ef7b30720ca0c5d951e8e1] committed with status (VALID) at localhost:7051
+
+[0;34m== Approving for LibchainDevMSP[0m
+[34m2026-11-15 22:59:11.274 EST 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [09a863b3501e5521429839c74309aaebb0bff3987d72d686f0e73fdaec5b0211] committed with status (VALID) at localhost:9051
+
+[0;34m== Committing ev-lifecycle[0m
+[34m2026-11-15 22:59:13.435 EST 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d7a125002dd571217f059f4f8252385c7b0ed7375f990a3f3fa52b29262fc138] committed with status (VALID) at localhost:9051
+[34m2026-11-15 22:59:13.476 EST 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d7a125002dd571217f059f4f8252385c7b0ed7375f990a3f3fa52b29262fc138] committed with status (VALID) at localhost:7051
+Committed chaincode definition for chaincode 'ev-lifecycle' on channel 'mychannel':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [LibchainDevMSP: true, RegulatorMSP: true]

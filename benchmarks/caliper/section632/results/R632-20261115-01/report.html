@@ -1,0 +1,1396 @@
+<!doctype html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+<script>
+    function plotChart(divId, chartData) {
+        // Convert from stringified html, to valid JSON
+        const chartDetails = JSON.parse(chartData.replace(/&quot;/g,'"'));
+        new Chart(document.getElementById(divId), {
+            type: chartDetails.type,
+            data: {
+                labels: chartDetails.labels,
+                datasets: chartDetails.datasets
+            },
+            options: {
+                legend: { display: chartDetails.legend },
+                title: {
+                    display: true,
+                    text: chartDetails.title
+                }
+            }
+        });
+    }
+</script>
+<html>
+<head>
+    <title>Hyperledger Caliper Report</title>
+    <meta charset="UTF-8"/>
+    <style type="text/css">
+        .left-column {
+            position: fixed;
+            width:20%;
+        }
+        .left-column ul {
+            display: block;
+            padding: 0;
+            list-style: none;
+            border-bottom: 1px solid #d9d9d9;
+            font-size: 14px;
+        }
+        .left-column h2{
+            font-size: 24px;
+            font-weight: 400;
+            margin-block-end: 0.5em;
+        }
+        .left-column h3{
+            font-size: 18px;
+            font-weight: 400;
+            margin-block-end: 0.5em;
+        }
+        .left-column li{
+            margin-left: 10px;
+            margin-bottom: 5px;
+            color: #5e6b73;
+        }
+        .right-column {
+            margin-left: 22%;
+            width:60%;
+        }
+        .right-column table {
+            font-size:11px;
+            color:#333333;
+            border-width: 1px;
+            border-color: #666666;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        .right-column h2{
+            font-weight: 400;
+        }
+        .right-column h3{
+            font-weight: 400;
+        }
+        .right-column h4 {
+            font-weight: 400;
+            margin-block-end: 0;
+        }
+        .right-column th {
+            border-width: 1px;
+            font-size: small;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #f2f2f2;
+        }
+        .right-column td {
+            border-width: 1px;
+            font-size: small;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #ffffff;
+            font-weight: 400;
+        }
+        .tag {
+            margin-bottom: 10px;
+            padding: 5px 10px;
+        }
+        pre {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #f2f2f2;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            -khtml-border-radius: 5px;
+            overflow:auto;
+            max-height:300px;
+            font-size:12px;
+        }
+        .charting {
+            display:flex;
+            flex-direction:row;
+            flex-wrap: wrap;
+            page-break-inside: auto;
+        }
+        .chart {
+            display:flex;
+            flex:1;
+            max-width: 50%;
+        }
+    </style>
+</head>
+<body style="font-family: IBM Plex Sans; font-weight: 200;">
+    <main>
+        <div class="left-column">
+            <img src="https://hyperledger.github.io/caliper/assets/img/hyperledger_caliper_logo_color.png" style="width:95%;" alt="">
+            <ul>
+                <h3>&nbspBasic information</h3>
+                <li>DLT: &nbsp<span style="font-weight: 500;">fabric</span></li>
+                <li>Name: &nbsp<span style="font-weight: 500;">section-6.3.2</span></li>
+                <li>Description: &nbsp<span style="font-weight: 500;">Six operations (human operator, assessment service, IoT device; upload and query) at 1, 25, 50, 100, 200, 500 TPS, 60 s each.</span></li>
+                <li>Benchmark Rounds: &nbsp<span style="font-weight: 500;">36</span></li>
+                <li><a href="#benchmarkInfo">Details</a></li>
+            </ul>
+            <ul>
+                <h3>&nbspBenchmark results</h3>
+                <li><a href="#benchmarksummary">Summary</a></li>
+                    <li><a href="#human-upload-1">human-upload-1</a></li>
+                    <li><a href="#human-upload-25">human-upload-25</a></li>
+                    <li><a href="#human-upload-50">human-upload-50</a></li>
+                    <li><a href="#human-upload-100">human-upload-100</a></li>
+                    <li><a href="#human-upload-200">human-upload-200</a></li>
+                    <li><a href="#human-upload-500">human-upload-500</a></li>
+                    <li><a href="#assessment-upload-1">assessment-upload-1</a></li>
+                    <li><a href="#assessment-upload-25">assessment-upload-25</a></li>
+                    <li><a href="#assessment-upload-50">assessment-upload-50</a></li>
+                    <li><a href="#assessment-upload-100">assessment-upload-100</a></li>
+                    <li><a href="#assessment-upload-200">assessment-upload-200</a></li>
+                    <li><a href="#assessment-upload-500">assessment-upload-500</a></li>
+                    <li><a href="#iot-upload-1">iot-upload-1</a></li>
+                    <li><a href="#iot-upload-25">iot-upload-25</a></li>
+                    <li><a href="#iot-upload-50">iot-upload-50</a></li>
+                    <li><a href="#iot-upload-100">iot-upload-100</a></li>
+                    <li><a href="#iot-upload-200">iot-upload-200</a></li>
+                    <li><a href="#iot-upload-500">iot-upload-500</a></li>
+                    <li><a href="#human-query-1">human-query-1</a></li>
+                    <li><a href="#human-query-25">human-query-25</a></li>
+                    <li><a href="#human-query-50">human-query-50</a></li>
+                    <li><a href="#human-query-100">human-query-100</a></li>
+                    <li><a href="#human-query-200">human-query-200</a></li>
+                    <li><a href="#human-query-500">human-query-500</a></li>
+                    <li><a href="#assessment-query-1">assessment-query-1</a></li>
+                    <li><a href="#assessment-query-25">assessment-query-25</a></li>
+                    <li><a href="#assessment-query-50">assessment-query-50</a></li>
+                    <li><a href="#assessment-query-100">assessment-query-100</a></li>
+                    <li><a href="#assessment-query-200">assessment-query-200</a></li>
+                    <li><a href="#assessment-query-500">assessment-query-500</a></li>
+                    <li><a href="#iot-query-1">iot-query-1</a></li>
+                    <li><a href="#iot-query-25">iot-query-25</a></li>
+                    <li><a href="#iot-query-50">iot-query-50</a></li>
+                    <li><a href="#iot-query-100">iot-query-100</a></li>
+                    <li><a href="#iot-query-200">iot-query-200</a></li>
+                    <li><a href="#iot-query-500">iot-query-500</a></li>
+            </ul>
+            <ul>
+                <h3>&nbspSystem under test</h3>
+                <li><a href="#sutdetails">Details</a></li>
+            </ul>
+        </div>
+
+        <div class="right-column">
+            <h1 style="padding-top: 3em; font-weight: 500;">Caliper report</h1>
+            <div style="border-bottom: 1px solid #d9d9d9; margin-bottom: 10px;" id="benchmarksummary">
+                <table style="min-width: 100%;">
+                    <h3>Summary of performance metrics</h3>
+                    <tr>
+                         <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                    </tr>
+
+                    <tr>
+                         <td>human-upload-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>2.04</td> <td>0.02</td> <td>1.35</td> <td>1.0</td>
+                    </tr>
+                    <tr>
+                         <td>human-upload-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>2.03</td> <td>0.02</td> <td>0.20</td> <td>24.2</td>
+                    </tr>
+                    <tr>
+                         <td>human-upload-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>2.03</td> <td>0.02</td> <td>0.11</td> <td>48.4</td>
+                    </tr>
+                    <tr>
+                         <td>human-upload-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>2.04</td> <td>0.02</td> <td>0.07</td> <td>96.8</td>
+                    </tr>
+                    <tr>
+                         <td>human-upload-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>2.03</td> <td>0.02</td> <td>0.08</td> <td>193.5</td>
+                    </tr>
+                    <tr>
+                         <td>human-upload-500</td> <td>13544</td> <td>0</td> <td>225.7</td> <td>25.21</td> <td>0.10</td> <td>13.50</td> <td>210.2</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-upload-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>2.05</td> <td>0.02</td> <td>1.16</td> <td>1.0</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-upload-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>2.03</td> <td>0.02</td> <td>0.20</td> <td>24.2</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-upload-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>2.03</td> <td>0.02</td> <td>0.11</td> <td>48.4</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-upload-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>2.03</td> <td>0.02</td> <td>0.07</td> <td>96.7</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-upload-200</td> <td>9484</td> <td>2483</td> <td>199.1</td> <td>27.23</td> <td>0.02</td> <td>7.48</td> <td>179.8</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-upload-500</td> <td>3440</td> <td>13827</td> <td>287.7</td> <td>77.06</td> <td>0.07</td> <td>48.73</td> <td>184.9</td>
+                    </tr>
+                    <tr>
+                         <td>iot-upload-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>2.08</td> <td>0.03</td> <td>1.26</td> <td>1.0</td>
+                    </tr>
+                    <tr>
+                         <td>iot-upload-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>2.04</td> <td>0.03</td> <td>0.20</td> <td>24.2</td>
+                    </tr>
+                    <tr>
+                         <td>iot-upload-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>2.02</td> <td>0.02</td> <td>0.11</td> <td>48.4</td>
+                    </tr>
+                    <tr>
+                         <td>iot-upload-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>2.04</td> <td>0.02</td> <td>0.07</td> <td>96.7</td>
+                    </tr>
+                    <tr>
+                         <td>iot-upload-200</td> <td>11583</td> <td>419</td> <td>200.0</td> <td>9.58</td> <td>0.05</td> <td>3.80</td> <td>193.4</td>
+                    </tr>
+                    <tr>
+                         <td>iot-upload-500</td> <td>3084</td> <td>26918</td> <td>500.0</td> <td>58.40</td> <td>0.14</td> <td>28.67</td> <td>483.0</td>
+                    </tr>
+                    <tr>
+                         <td>human-query-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>0.01</td> <td>0.00</td> <td>0.01</td> <td>1.0</td>
+                    </tr>
+                    <tr>
+                         <td>human-query-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>0.02</td> <td>0.00</td> <td>0.01</td> <td>25.0</td>
+                    </tr>
+                    <tr>
+                         <td>human-query-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>50.0</td>
+                    </tr>
+                    <tr>
+                         <td>human-query-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>100.0</td>
+                    </tr>
+                    <tr>
+                         <td>human-query-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>200.0</td>
+                    </tr>
+                    <tr>
+                         <td>human-query-500</td> <td>30002</td> <td>0</td> <td>500.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>500.0</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-query-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>0.01</td> <td>0.00</td> <td>0.01</td> <td>1.0</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-query-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>25.0</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-query-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>50.0</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-query-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>100.0</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-query-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>0.03</td> <td>0.00</td> <td>0.00</td> <td>200.0</td>
+                    </tr>
+                    <tr>
+                         <td>assessment-query-500</td> <td>30000</td> <td>0</td> <td>500.0</td> <td>0.04</td> <td>0.00</td> <td>0.01</td> <td>500.0</td>
+                    </tr>
+                    <tr>
+                         <td>iot-query-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>0.01</td> <td>0.00</td> <td>0.01</td> <td>1.0</td>
+                    </tr>
+                    <tr>
+                         <td>iot-query-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>25.0</td>
+                    </tr>
+                    <tr>
+                         <td>iot-query-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>50.0</td>
+                    </tr>
+                    <tr>
+                         <td>iot-query-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>100.0</td>
+                    </tr>
+                    <tr>
+                         <td>iot-query-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>200.0</td>
+                    </tr>
+                    <tr>
+                         <td>iot-query-500</td> <td>30002</td> <td>0</td> <td>500.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>500.0</td>
+                    </tr>
+                </table>
+            </div>
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-upload-1">
+                <h2>Benchmark round: human-upload-1</h2>
+                <p>Human operator upload: ManufactureBattery at 1 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for human-upload-1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-upload-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>2.04</td> <td>0.02</td> <td>1.35</td> <td>1.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-upload-1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-upload-25">
+                <h2>Benchmark round: human-upload-25</h2>
+                <p>Human operator upload: ManufactureBattery at 25 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for human-upload-25</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-upload-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>2.03</td> <td>0.02</td> <td>0.20</td> <td>24.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-upload-25</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-upload-50">
+                <h2>Benchmark round: human-upload-50</h2>
+                <p>Human operator upload: ManufactureBattery at 50 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for human-upload-50</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-upload-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>2.03</td> <td>0.02</td> <td>0.11</td> <td>48.4</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-upload-50</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-upload-100">
+                <h2>Benchmark round: human-upload-100</h2>
+                <p>Human operator upload: ManufactureBattery at 100 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for human-upload-100</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-upload-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>2.04</td> <td>0.02</td> <td>0.07</td> <td>96.8</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-upload-100</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-upload-200">
+                <h2>Benchmark round: human-upload-200</h2>
+                <p>Human operator upload: ManufactureBattery at 200 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for human-upload-200</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-upload-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>2.03</td> <td>0.02</td> <td>0.08</td> <td>193.5</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-upload-200</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-upload-500">
+                <h2>Benchmark round: human-upload-500</h2>
+                <p>Human operator upload: ManufactureBattery at 500 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 500
+</pre>
+                        <h3>Performance metrics for human-upload-500</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-upload-500</td> <td>13544</td> <td>0</td> <td>225.7</td> <td>25.21</td> <td>0.10</td> <td>13.50</td> <td>210.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-upload-500</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-upload-1">
+                <h2>Benchmark round: assessment-upload-1</h2>
+                <p>Assessment service upload: AddSohAssessment at 1 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for assessment-upload-1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-upload-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>2.05</td> <td>0.02</td> <td>1.16</td> <td>1.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-upload-1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-upload-25">
+                <h2>Benchmark round: assessment-upload-25</h2>
+                <p>Assessment service upload: AddSohAssessment at 25 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for assessment-upload-25</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-upload-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>2.03</td> <td>0.02</td> <td>0.20</td> <td>24.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-upload-25</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-upload-50">
+                <h2>Benchmark round: assessment-upload-50</h2>
+                <p>Assessment service upload: AddSohAssessment at 50 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for assessment-upload-50</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-upload-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>2.03</td> <td>0.02</td> <td>0.11</td> <td>48.4</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-upload-50</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-upload-100">
+                <h2>Benchmark round: assessment-upload-100</h2>
+                <p>Assessment service upload: AddSohAssessment at 100 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for assessment-upload-100</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-upload-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>2.03</td> <td>0.02</td> <td>0.07</td> <td>96.7</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-upload-100</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-upload-200">
+                <h2>Benchmark round: assessment-upload-200</h2>
+                <p>Assessment service upload: AddSohAssessment at 200 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for assessment-upload-200</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-upload-200</td> <td>9484</td> <td>2483</td> <td>199.1</td> <td>27.23</td> <td>0.02</td> <td>7.48</td> <td>179.8</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-upload-200</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-upload-500">
+                <h2>Benchmark round: assessment-upload-500</h2>
+                <p>Assessment service upload: AddSohAssessment at 500 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 500
+</pre>
+                        <h3>Performance metrics for assessment-upload-500</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-upload-500</td> <td>3440</td> <td>13827</td> <td>287.7</td> <td>77.06</td> <td>0.07</td> <td>48.73</td> <td>184.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-upload-500</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-upload-1">
+                <h2>Benchmark round: iot-upload-1</h2>
+                <p>IoT device upload: AddSwapEvent at 1 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for iot-upload-1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-upload-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>2.08</td> <td>0.03</td> <td>1.26</td> <td>1.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-upload-1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-upload-25">
+                <h2>Benchmark round: iot-upload-25</h2>
+                <p>IoT device upload: AddSwapEvent at 25 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for iot-upload-25</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-upload-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>2.04</td> <td>0.03</td> <td>0.20</td> <td>24.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-upload-25</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-upload-50">
+                <h2>Benchmark round: iot-upload-50</h2>
+                <p>IoT device upload: AddSwapEvent at 50 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for iot-upload-50</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-upload-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>2.02</td> <td>0.02</td> <td>0.11</td> <td>48.4</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-upload-50</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-upload-100">
+                <h2>Benchmark round: iot-upload-100</h2>
+                <p>IoT device upload: AddSwapEvent at 100 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for iot-upload-100</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-upload-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>2.04</td> <td>0.02</td> <td>0.07</td> <td>96.7</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-upload-100</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-upload-200">
+                <h2>Benchmark round: iot-upload-200</h2>
+                <p>IoT device upload: AddSwapEvent at 200 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for iot-upload-200</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-upload-200</td> <td>11583</td> <td>419</td> <td>200.0</td> <td>9.58</td> <td>0.05</td> <td>3.80</td> <td>193.4</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-upload-200</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-upload-500">
+                <h2>Benchmark round: iot-upload-500</h2>
+                <p>IoT device upload: AddSwapEvent at 500 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 500
+</pre>
+                        <h3>Performance metrics for iot-upload-500</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-upload-500</td> <td>3084</td> <td>26918</td> <td>500.0</td> <td>58.40</td> <td>0.14</td> <td>28.67</td> <td>483.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-upload-500</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-query-1">
+                <h2>Benchmark round: human-query-1</h2>
+                <p>Human operator query: QueryBattery at 1 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for human-query-1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-query-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>0.01</td> <td>0.00</td> <td>0.01</td> <td>1.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-query-1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-query-25">
+                <h2>Benchmark round: human-query-25</h2>
+                <p>Human operator query: QueryBattery at 25 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for human-query-25</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-query-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>0.02</td> <td>0.00</td> <td>0.01</td> <td>25.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-query-25</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-query-50">
+                <h2>Benchmark round: human-query-50</h2>
+                <p>Human operator query: QueryBattery at 50 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for human-query-50</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-query-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>50.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-query-50</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-query-100">
+                <h2>Benchmark round: human-query-100</h2>
+                <p>Human operator query: QueryBattery at 100 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for human-query-100</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-query-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>100.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-query-100</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-query-200">
+                <h2>Benchmark round: human-query-200</h2>
+                <p>Human operator query: QueryBattery at 200 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for human-query-200</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-query-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>200.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-query-200</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="human-query-500">
+                <h2>Benchmark round: human-query-500</h2>
+                <p>Human operator query: QueryBattery at 500 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 500
+</pre>
+                        <h3>Performance metrics for human-query-500</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>human-query-500</td> <td>30002</td> <td>0</td> <td>500.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>500.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for human-query-500</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-query-1">
+                <h2>Benchmark round: assessment-query-1</h2>
+                <p>Assessment service query: QueryMaintenanceEventsByBattery at 1 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for assessment-query-1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-query-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>0.01</td> <td>0.00</td> <td>0.01</td> <td>1.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-query-1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-query-25">
+                <h2>Benchmark round: assessment-query-25</h2>
+                <p>Assessment service query: QueryMaintenanceEventsByBattery at 25 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for assessment-query-25</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-query-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>25.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-query-25</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-query-50">
+                <h2>Benchmark round: assessment-query-50</h2>
+                <p>Assessment service query: QueryMaintenanceEventsByBattery at 50 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for assessment-query-50</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-query-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>50.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-query-50</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-query-100">
+                <h2>Benchmark round: assessment-query-100</h2>
+                <p>Assessment service query: QueryMaintenanceEventsByBattery at 100 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for assessment-query-100</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-query-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>100.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-query-100</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-query-200">
+                <h2>Benchmark round: assessment-query-200</h2>
+                <p>Assessment service query: QueryMaintenanceEventsByBattery at 200 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for assessment-query-200</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-query-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>0.03</td> <td>0.00</td> <td>0.00</td> <td>200.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-query-200</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="assessment-query-500">
+                <h2>Benchmark round: assessment-query-500</h2>
+                <p>Assessment service query: QueryMaintenanceEventsByBattery at 500 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 500
+</pre>
+                        <h3>Performance metrics for assessment-query-500</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>assessment-query-500</td> <td>30000</td> <td>0</td> <td>500.0</td> <td>0.04</td> <td>0.00</td> <td>0.01</td> <td>500.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for assessment-query-500</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-query-1">
+                <h2>Benchmark round: iot-query-1</h2>
+                <p>IoT device query: QuerySwapEventsByBattery at 1 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 1
+</pre>
+                        <h3>Performance metrics for iot-query-1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-query-1</td> <td>62</td> <td>0</td> <td>1.0</td> <td>0.01</td> <td>0.00</td> <td>0.01</td> <td>1.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-query-1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-query-25">
+                <h2>Benchmark round: iot-query-25</h2>
+                <p>IoT device query: QuerySwapEventsByBattery at 25 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for iot-query-25</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-query-25</td> <td>1502</td> <td>0</td> <td>25.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>25.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-query-25</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-query-50">
+                <h2>Benchmark round: iot-query-50</h2>
+                <p>IoT device query: QuerySwapEventsByBattery at 50 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for iot-query-50</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-query-50</td> <td>3002</td> <td>0</td> <td>50.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>50.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-query-50</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-query-100">
+                <h2>Benchmark round: iot-query-100</h2>
+                <p>IoT device query: QuerySwapEventsByBattery at 100 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for iot-query-100</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-query-100</td> <td>6002</td> <td>0</td> <td>100.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>100.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-query-100</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-query-200">
+                <h2>Benchmark round: iot-query-200</h2>
+                <p>IoT device query: QuerySwapEventsByBattery at 200 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for iot-query-200</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-query-200</td> <td>12002</td> <td>0</td> <td>200.0</td> <td>0.01</td> <td>0.00</td> <td>0.00</td> <td>200.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-query-200</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="iot-query-500">
+                <h2>Benchmark round: iot-query-500</h2>
+                <p>IoT device query: QuerySwapEventsByBattery at 500 TPS</p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 500
+</pre>
+                        <h3>Performance metrics for iot-query-500</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>iot-query-500</td> <td>30002</td> <td>0</td> <td>500.0</td> <td>0.02</td> <td>0.00</td> <td>0.00</td> <td>500.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for iot-query-500</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;">
+                <h2>Test Environment</h2>
+                <h3>benchmark config</h3>
+                <pre id="benchmarkInfo" style="overflow: visible;white-space: pre-wrap;max-height:100%;">name: section-6.3.2
+description: &gt;-
+  Six operations (human operator, assessment service, IoT device; upload and
+  query) at 1, 25, 50, 100, 200, 500 TPS, 60 s each.
+workers:
+  number: 2
+rounds:
+  - label: human-upload-1
+    description: &#39;Human operator upload: ManufactureBattery at 1 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanUpload.js
+  - label: human-upload-25
+    description: &#39;Human operator upload: ManufactureBattery at 25 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanUpload.js
+  - label: human-upload-50
+    description: &#39;Human operator upload: ManufactureBattery at 50 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanUpload.js
+  - label: human-upload-100
+    description: &#39;Human operator upload: ManufactureBattery at 100 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanUpload.js
+  - label: human-upload-200
+    description: &#39;Human operator upload: ManufactureBattery at 200 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanUpload.js
+  - label: human-upload-500
+    description: &#39;Human operator upload: ManufactureBattery at 500 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 500
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanUpload.js
+  - label: assessment-upload-1
+    description: &#39;Assessment service upload: AddSohAssessment at 1 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentUpload.js
+  - label: assessment-upload-25
+    description: &#39;Assessment service upload: AddSohAssessment at 25 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentUpload.js
+  - label: assessment-upload-50
+    description: &#39;Assessment service upload: AddSohAssessment at 50 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentUpload.js
+  - label: assessment-upload-100
+    description: &#39;Assessment service upload: AddSohAssessment at 100 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentUpload.js
+  - label: assessment-upload-200
+    description: &#39;Assessment service upload: AddSohAssessment at 200 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentUpload.js
+  - label: assessment-upload-500
+    description: &#39;Assessment service upload: AddSohAssessment at 500 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 500
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentUpload.js
+  - label: iot-upload-1
+    description: &#39;IoT device upload: AddSwapEvent at 1 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotUpload.js
+  - label: iot-upload-25
+    description: &#39;IoT device upload: AddSwapEvent at 25 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotUpload.js
+  - label: iot-upload-50
+    description: &#39;IoT device upload: AddSwapEvent at 50 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotUpload.js
+  - label: iot-upload-100
+    description: &#39;IoT device upload: AddSwapEvent at 100 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotUpload.js
+  - label: iot-upload-200
+    description: &#39;IoT device upload: AddSwapEvent at 200 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotUpload.js
+  - label: iot-upload-500
+    description: &#39;IoT device upload: AddSwapEvent at 500 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 500
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotUpload.js
+  - label: human-query-1
+    description: &#39;Human operator query: QueryBattery at 1 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanQuery.js
+  - label: human-query-25
+    description: &#39;Human operator query: QueryBattery at 25 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanQuery.js
+  - label: human-query-50
+    description: &#39;Human operator query: QueryBattery at 50 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanQuery.js
+  - label: human-query-100
+    description: &#39;Human operator query: QueryBattery at 100 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanQuery.js
+  - label: human-query-200
+    description: &#39;Human operator query: QueryBattery at 200 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanQuery.js
+  - label: human-query-500
+    description: &#39;Human operator query: QueryBattery at 500 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 500
+    workload:
+      module: section632&#x2F;workloads&#x2F;humanQuery.js
+  - label: assessment-query-1
+    description: &#39;Assessment service query: QueryMaintenanceEventsByBattery at 1 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentQuery.js
+  - label: assessment-query-25
+    description: &#39;Assessment service query: QueryMaintenanceEventsByBattery at 25 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentQuery.js
+  - label: assessment-query-50
+    description: &#39;Assessment service query: QueryMaintenanceEventsByBattery at 50 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentQuery.js
+  - label: assessment-query-100
+    description: &#39;Assessment service query: QueryMaintenanceEventsByBattery at 100 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentQuery.js
+  - label: assessment-query-200
+    description: &#39;Assessment service query: QueryMaintenanceEventsByBattery at 200 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentQuery.js
+  - label: assessment-query-500
+    description: &#39;Assessment service query: QueryMaintenanceEventsByBattery at 500 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 500
+    workload:
+      module: section632&#x2F;workloads&#x2F;assessmentQuery.js
+  - label: iot-query-1
+    description: &#39;IoT device query: QuerySwapEventsByBattery at 1 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 1
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotQuery.js
+  - label: iot-query-25
+    description: &#39;IoT device query: QuerySwapEventsByBattery at 25 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotQuery.js
+  - label: iot-query-50
+    description: &#39;IoT device query: QuerySwapEventsByBattery at 50 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotQuery.js
+  - label: iot-query-100
+    description: &#39;IoT device query: QuerySwapEventsByBattery at 100 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotQuery.js
+  - label: iot-query-200
+    description: &#39;IoT device query: QuerySwapEventsByBattery at 200 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotQuery.js
+  - label: iot-query-500
+    description: &#39;IoT device query: QuerySwapEventsByBattery at 500 TPS&#39;
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 500
+    workload:
+      module: section632&#x2F;workloads&#x2F;iotQuery.js
+</pre>
+                <h3>SUT</h3>
+                <pre id="sutdetails">not provided</pre>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

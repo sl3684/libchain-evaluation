@@ -1,0 +1,7 @@
+== T4: overwrite a record created by another organization (actor: recycler identity)
+   resubmit the maintenance record under its existing ID : "DUPLICATE"
+   HTTP PUT on the record (no such route)                : 404
+   call an overwrite function on the chaincode directly  : Function AdminOverwrite not found
+   seen before : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:52.87Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after  : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:52.87Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   change made : NO   history entries before/after: 5/5

@@ -1,0 +1,26 @@
+{
+  "runId": "A-RND-20261116-01",
+  "config": "C2",
+  "url": "http://localhost:3102",
+  "gateway": {
+    "config": "C2",
+    "store": "fabric:libchain-c2",
+    "settings": {
+      "reaEnabled": true,
+      "initialisedAt": "2026-11-16T05:20:25.945166344Z",
+      "initialisedBy": "orgadmin",
+      "commitScope": "network"
+    }
+  },
+  "seed": 20261115,
+  "records": 7491,
+  "concurrency": 20,
+  "startedAt": "2026-11-16T05:21:32.370Z",
+  "durationSec": 46.3,
+  "counts": {
+    "accepted": 4739,
+    "rea_rejected": 2116,
+    "basic_rejected": 636,
+    "failed": 0
+  }
+}

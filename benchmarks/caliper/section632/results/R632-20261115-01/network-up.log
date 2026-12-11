@@ -1,0 +1,296 @@
+
+[0;34m== Starting certificate authorities (fabric-ca 1.5.13)[0m
+ Network libchain_net  Creating
+ Network libchain_net  Created
+ Container ca.regulator.libchain.com  Creating
+ Container ca.orderer.libchain.com  Creating
+ Container ca.libchaindev.libchain.com  Creating
+ Container ca.orderer.libchain.com  Created
+ Container ca.libchaindev.libchain.com  Created
+ Container ca.regulator.libchain.com  Created
+ Container ca.regulator.libchain.com  Starting
+ Container ca.libchaindev.libchain.com  Starting
+ Container ca.orderer.libchain.com  Starting
+ Container ca.orderer.libchain.com  Started
+ Container ca.libchaindev.libchain.com  Started
+ Container ca.regulator.libchain.com  Started
+
+[0;34m== Enrolling regulator.libchain.com[0m
+2026/11/15 22:58:12 [INFO] Created a default configuration file at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:12 [INFO] TLS Enabled
+2026/11/15 22:58:12 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:12 [INFO] encoded CSR
+2026/11/15 22:58:12 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:12 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/msp/cacerts/localhost-7054-ca-regulator.pem
+2026/11/15 22:58:12 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:12 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:12 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:12 [INFO] TLS Enabled
+2026/11/15 22:58:12 [INFO] TLS Enabled
+Password: peer0pw
+2026/11/15 22:58:12 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:12 [INFO] TLS Enabled
+2026/11/15 22:58:12 [INFO] TLS Enabled
+Password: peer1pw
+2026/11/15 22:58:12 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:12 [INFO] TLS Enabled
+2026/11/15 22:58:12 [INFO] TLS Enabled
+Password: orgadminpw
+2026/11/15 22:58:12 [INFO] TLS Enabled
+2026/11/15 22:58:12 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:12 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/msp/cacerts/localhost-7054-ca-regulator.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/tls/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored TLS root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/tls/tlscacerts/tls-localhost-7054-ca-regulator.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/tls/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com/tls/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/msp/cacerts/localhost-7054-ca-regulator.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/tls/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored TLS root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/tls/tlscacerts/tls-localhost-7054-ca-regulator.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/tls/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com/tls/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/users/Admin@regulator.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/users/Admin@regulator.libchain.com/msp/cacerts/localhost-7054-ca-regulator.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/users/Admin@regulator.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/regulator.libchain.com/users/Admin@regulator.libchain.com/msp/IssuerRevocationPublicKey
+
+[0;34m== Enrolling libchaindev.libchain.com[0m
+2026/11/15 22:58:13 [INFO] Created a default configuration file at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] TLS Enabled
+Password: peer0pw
+2026/11/15 22:58:13 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] TLS Enabled
+Password: peer1pw
+2026/11/15 22:58:13 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] TLS Enabled
+Password: orgadminpw
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/tls/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored TLS root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/tls/tlscacerts/tls-localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/tls/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com/tls/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:13 [INFO] TLS Enabled
+2026/11/15 22:58:13 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:13 [INFO] encoded CSR
+2026/11/15 22:58:13 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/tls/signcerts/cert.pem
+2026/11/15 22:58:13 [INFO] Stored TLS root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/tls/tlscacerts/tls-localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:13 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/tls/IssuerPublicKey
+2026/11/15 22:58:13 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com/tls/IssuerRevocationPublicKey
+2026/11/15 22:58:14 [INFO] TLS Enabled
+2026/11/15 22:58:14 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:14 [INFO] encoded CSR
+2026/11/15 22:58:14 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/Admin@libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:14 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/Admin@libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:14 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/Admin@libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:14 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/Admin@libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+
+[0;34m== Enrolling orderer organization[0m
+2026/11/15 22:58:14 [INFO] Created a default configuration file at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:14 [INFO] TLS Enabled
+2026/11/15 22:58:14 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:14 [INFO] encoded CSR
+2026/11/15 22:58:14 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:14 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/11/15 22:58:14 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:14 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:14 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:14 [INFO] TLS Enabled
+2026/11/15 22:58:14 [INFO] TLS Enabled
+Password: ordererpw
+2026/11/15 22:58:14 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:14 [INFO] TLS Enabled
+2026/11/15 22:58:14 [INFO] TLS Enabled
+Password: ordererAdminpw
+2026/11/15 22:58:14 [INFO] TLS Enabled
+2026/11/15 22:58:14 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:14 [INFO] encoded CSR
+2026/11/15 22:58:14 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:14 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/11/15 22:58:14 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:14 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/msp/IssuerRevocationPublicKey
+2026/11/15 22:58:14 [INFO] TLS Enabled
+2026/11/15 22:58:14 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:14 [INFO] encoded CSR
+2026/11/15 22:58:14 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/tls/signcerts/cert.pem
+2026/11/15 22:58:14 [INFO] Stored TLS root CA certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/11/15 22:58:14 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/tls/IssuerPublicKey
+2026/11/15 22:58:14 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/tls/IssuerRevocationPublicKey
+2026/11/15 22:58:14 [INFO] TLS Enabled
+2026/11/15 22:58:14 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:14 [INFO] encoded CSR
+2026/11/15 22:58:14 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/users/Admin@libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:14 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/users/Admin@libchain.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/11/15 22:58:14 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/users/Admin@libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:14 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/ordererOrganizations/libchain.com/users/Admin@libchain.com/msp/IssuerRevocationPublicKey
+
+[0;34m== Generating the genesis block for mychannel[0m
+[34m2026-11-15 22:58:14.608 EST 0001 INFO[0m [common.tools.configtxgen] [34;1mmain[0m -> Loading configuration
+[34m2026-11-15 22:58:14.610 EST 0002 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> orderer type: etcdraft
+[34m2026-11-15 22:58:14.610 EST 0003 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> Orderer.EtcdRaft.Options unset, setting to tick_interval:"500ms" election_tick:10 heartbeat_tick:1 max_inflight_blocks:5 snapshot_interval_size:16777216 
+[34m2026-11-15 22:58:14.610 EST 0004 INFO[0m [common.tools.configtxgen.localconfig] [34;1mLoad[0m -> Loaded configuration: <repo>/fabric/network/libchain/configtx.yaml
+[34m2026-11-15 22:58:14.612 EST 0005 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Generating genesis block
+[34m2026-11-15 22:58:14.612 EST 0006 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Creating application channel genesis block
+[34m2026-11-15 22:58:14.613 EST 0007 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Writing genesis block
+
+[0;34m== Starting orderer and peers (fabric 2.5.14, state database leveldb)[0m
+ Volume "libchain_peer0.libchaindev.libchain.com"  Creating
+ Volume "libchain_peer0.libchaindev.libchain.com"  Created
+ Volume "libchain_peer1.libchaindev.libchain.com"  Creating
+ Volume "libchain_peer1.libchaindev.libchain.com"  Created
+ Volume "libchain_orderer.libchain.com"  Creating
+ Volume "libchain_orderer.libchain.com"  Created
+ Volume "libchain_peer0.regulator.libchain.com"  Creating
+ Volume "libchain_peer0.regulator.libchain.com"  Created
+ Volume "libchain_peer1.regulator.libchain.com"  Creating
+ Volume "libchain_peer1.regulator.libchain.com"  Created
+ Container ca.orderer.libchain.com  Running
+ Container orderer.libchain.com  Creating
+ Container peer1.regulator.libchain.com  Creating
+ Container peer1.libchaindev.libchain.com  Creating
+ Container peer0.libchaindev.libchain.com  Creating
+ Container ca.regulator.libchain.com  Running
+ Container ca.libchaindev.libchain.com  Running
+ Container peer0.regulator.libchain.com  Creating
+ Container peer0.regulator.libchain.com  Created
+ Container peer1.libchaindev.libchain.com  Created
+ Container peer0.libchaindev.libchain.com  Created
+ Container peer1.regulator.libchain.com  Created
+ Container orderer.libchain.com  Created
+ Container peer0.libchaindev.libchain.com  Starting
+ Container orderer.libchain.com  Starting
+ Container peer0.regulator.libchain.com  Starting
+ Container peer1.libchaindev.libchain.com  Starting
+ Container peer1.regulator.libchain.com  Starting
+ Container peer1.libchaindev.libchain.com  Started
+ Container peer0.libchaindev.libchain.com  Started
+ Container peer0.regulator.libchain.com  Started
+ Container peer1.regulator.libchain.com  Started
+ Container orderer.libchain.com  Started
+
+[0;34m== Joining the orderer to mychannel[0m
+Error: Post "https://localhost:7053/participation/v1/channels": read tcp 127.0.0.1:45180->127.0.0.1:7053: read: connection reset by peer
+
+Status: 201
+{
+	"name": "mychannel",
+	"url": "/participation/v1/channels/mychannel",
+	"consensusRelation": "consenter",
+	"status": "active",
+	"height": 1
+}
+
+
+[0;34m== Joining peer0.regulator.libchain.com[0m
+[34m2026-11-15 22:58:17.085 EST 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-11-15 22:58:17.097 EST 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+
+[0;34m== Joining peer1.regulator.libchain.com[0m
+[34m2026-11-15 22:58:17.131 EST 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-11-15 22:58:17.143 EST 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+
+[0;34m== Joining peer0.libchaindev.libchain.com[0m
+[34m2026-11-15 22:58:17.179 EST 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-11-15 22:58:17.191 EST 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+
+[0;34m== Joining peer1.libchaindev.libchain.com[0m
+[34m2026-11-15 22:58:17.228 EST 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-11-15 22:58:17.241 EST 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+
+[0;34m== Registering application identity for role battery-manufacturer[0m
+2026/11/15 22:58:17 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] TLS Enabled
+Password: battery-manufacturerpw
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:17 [INFO] encoded CSR
+2026/11/15 22:58:17 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/battery-manufacturer@libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:17 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/battery-manufacturer@libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:17 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/battery-manufacturer@libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:17 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/battery-manufacturer@libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+
+[0;34m== Registering application identity for role ev-manufacturer[0m
+2026/11/15 22:58:17 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] TLS Enabled
+Password: ev-manufacturerpw
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:17 [INFO] encoded CSR
+2026/11/15 22:58:17 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/ev-manufacturer@libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:17 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/ev-manufacturer@libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:17 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/ev-manufacturer@libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:17 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/ev-manufacturer@libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+
+[0;34m== Registering application identity for role maintainer[0m
+2026/11/15 22:58:17 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] TLS Enabled
+Password: maintainerpw
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:17 [INFO] encoded CSR
+2026/11/15 22:58:17 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/maintainer@libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:17 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/maintainer@libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:17 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/maintainer@libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:17 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/maintainer@libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+
+[0;34m== Registering application identity for role recycler[0m
+2026/11/15 22:58:17 [INFO] Configuration file location: <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/fabric-ca-client-config.yaml
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] TLS Enabled
+Password: recyclerpw
+2026/11/15 22:58:17 [INFO] TLS Enabled
+2026/11/15 22:58:17 [INFO] generating key: &{A:ecdsa S:256}
+2026/11/15 22:58:17 [INFO] encoded CSR
+2026/11/15 22:58:17 [INFO] Stored client certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/recycler@libchaindev.libchain.com/msp/signcerts/cert.pem
+2026/11/15 22:58:17 [INFO] Stored root CA certificate at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/recycler@libchaindev.libchain.com/msp/cacerts/localhost-8054-ca-libchaindev.pem
+2026/11/15 22:58:17 [INFO] Stored Issuer public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/recycler@libchaindev.libchain.com/msp/IssuerPublicKey
+2026/11/15 22:58:17 [INFO] Stored Issuer revocation public key at <repo>/fabric/network/libchain/organizations/peerOrganizations/libchaindev.libchain.com/users/recycler@libchaindev.libchain.com/msp/IssuerRevocationPublicKey
+
+[0;34m== Network is up. Channel: mychannel[0m

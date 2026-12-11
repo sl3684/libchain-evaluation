@@ -1,0 +1,20 @@
+{
+  "name": "ev-lifecycle-api-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "backfill:installations": "node src/backfillInstallations.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "fabric-ca-client": "^2.2.20",
+    "fabric-network": "^2.2.20",
+    "mongodb": "^6.22.0",
+    "pg": "^8.16.3"
+  }
+}

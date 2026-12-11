@@ -1,0 +1,61 @@
+{
+ "testset": "testset-e4.json",
+ "run": "A-E4-20261116-01",
+ "configs": {
+  "C1": {
+   "records": 590,
+   "agree": 590,
+   "ci95": [
+    0.9935311709483322,
+    0.9999999999999999
+   ],
+   "mismatches": [],
+   "infrastructureFailures": [],
+   "matrix": {
+    "ACCEPT->ACCEPT": 590
+   },
+   "byCategory": {
+    "valid": {
+     "agree": 340,
+     "records": 340
+    },
+    "fabricated": {
+     "agree": 200,
+     "records": 200
+    },
+    "honest-after-fabrication": {
+     "agree": 50,
+     "records": 50
+    }
+   }
+  },
+  "C2": {
+   "records": 590,
+   "agree": 590,
+   "ci95": [
+    0.9935311709483322,
+    0.9999999999999999
+   ],
+   "mismatches": [],
+   "infrastructureFailures": [],
+   "matrix": {
+    "ACCEPT->ACCEPT": 540,
+    "REA_PATHWAY->REA_PATHWAY": 50
+   },
+   "byCategory": {
+    "valid": {
+     "agree": 340,
+     "records": 340
+    },
+    "fabricated": {
+     "agree": 200,
+     "records": 200
+    },
+    "honest-after-fabrication": {
+     "agree": 50,
+     "records": 50
+    }
+   }
+  }
+ }
+}

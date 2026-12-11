@@ -1,0 +1,91 @@
+{
+ "testset": "testset-random.json",
+ "run": "A-RND-20261116-01",
+ "configs": {
+  "C1": {
+   "records": 7491,
+   "agree": 7491,
+   "ci95": [
+    0.9994874529498228,
+    1.0
+   ],
+   "mismatches": [],
+   "infrastructureFailures": [],
+   "matrix": {
+    "ACCEPT->ACCEPT": 6786,
+    "DUPLICATE->DUPLICATE": 680,
+    "NOT_FOUND->NOT_FOUND": 25
+   },
+   "byCategory": {
+    "ACCEPT": {
+     "agree": 4739,
+     "records": 4739
+    },
+    "DUPLICATE": {
+     "agree": 574,
+     "records": 574
+    },
+    "REA_ROLE": {
+     "agree": 410,
+     "records": 410
+    },
+    "REA_STATE": {
+     "agree": 1103,
+     "records": 1103
+    },
+    "REA_PATHWAY": {
+     "agree": 603,
+     "records": 603
+    },
+    "NOT_FOUND": {
+     "agree": 62,
+     "records": 62
+    }
+   }
+  },
+  "C2": {
+   "records": 7491,
+   "agree": 7491,
+   "ci95": [
+    0.9994874529498228,
+    1.0
+   ],
+   "mismatches": [],
+   "infrastructureFailures": [],
+   "matrix": {
+    "REA_ROLE->REA_ROLE": 410,
+    "ACCEPT->ACCEPT": 4739,
+    "REA_STATE->REA_STATE": 1103,
+    "DUPLICATE->DUPLICATE": 574,
+    "NOT_FOUND->NOT_FOUND": 62,
+    "REA_PATHWAY->REA_PATHWAY": 603
+   },
+   "byCategory": {
+    "REA_ROLE": {
+     "agree": 410,
+     "records": 410
+    },
+    "ACCEPT": {
+     "agree": 4739,
+     "records": 4739
+    },
+    "REA_STATE": {
+     "agree": 1103,
+     "records": 1103
+    },
+    "DUPLICATE": {
+     "agree": 574,
+     "records": 574
+    },
+    "NOT_FOUND": {
+     "agree": 62,
+     "records": 62
+    },
+    "REA_PATHWAY": {
+     "agree": 603,
+     "records": 603
+    }
+   }
+  }
+ }
+}

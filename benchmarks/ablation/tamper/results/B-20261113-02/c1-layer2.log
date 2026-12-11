@@ -1,0 +1,27 @@
+== T1: edit the state-of-health value of an existing record
+   edit of peer0.libchaindev's state database   : {"ok":true}
+   tampered peer, before any restart            : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   tampered peer, after restarting it           : {"status":"RECYCLED","soh":95,"maintDate":"2025-06-01","claims":1}
+   an honest peer (peer0.regulator) returns     : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   ledger history on the tampered peer, latest  : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   cross-peer comparison: RESULT: MISMATCH - the peers do not return the same document.
+   next write endorsed by the tampered peer     : ProposalResponsePayloads do not match
+   tampered peer after that attempt             : {"status":"RECYCLED","soh":95,"maintDate":"2025-06-01","claims":1}
+== T2: delete a recycling record
+   edit of peer0.libchaindev's state database   : {"ok":true}
+   tampered peer, before any restart            : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   tampered peer, after restarting it           : {"status":"ASSESSED_FOR_RECYCLING","soh":71.5,"maintDate":"2025-06-01","claims":0}
+   an honest peer (peer0.regulator) returns     : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   ledger history on the tampered peer, latest  : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   cross-peer comparison: RESULT: MISMATCH - the peers do not return the same document.
+   next write endorsed by the tampered peer     : ProposalResponsePayloads do not match
+   tampered peer after that attempt             : {"status":"ASSESSED_FOR_RECYCLING","soh":71.5,"maintDate":"2025-06-01","claims":0}
+== T3: backdate the timestamp of a maintenance record
+   edit of peer0.libchaindev's state database   : {"ok":true}
+   tampered peer, before any restart            : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   tampered peer, after restarting it           : {"status":"RECYCLED","soh":71.5,"maintDate":"2023-01-01","claims":1}
+   an honest peer (peer0.regulator) returns     : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   ledger history on the tampered peer, latest  : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","claims":1}
+   cross-peer comparison: RESULT: MISMATCH - the peers do not return the same document.
+   next write endorsed by the tampered peer     : ProposalResponsePayloads do not match
+   tampered peer after that attempt             : {"status":"RECYCLED","soh":71.5,"maintDate":"2023-01-01","claims":1}

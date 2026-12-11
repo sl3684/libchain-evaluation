@@ -1,0 +1,78 @@
+launch-quiet: waiting for the Claude desktop app to exit (2026-11-16T16:49:45Z)
+launch-quiet: Claude desktop app exited (2026-11-16T16:49:45Z); starting in 120 s
+launch-quiet: tracker-miner-fs-3 is inactive
+launch-quiet: desktop processes at start:
+3905 /usr/bin/gnome-shell
+launch-quiet: starting repeat.sh (2026-11-16T16:51:45Z)
+== repetition 1 (at most 8): C2 C0 C1
+-- reset before C2
+-- C2
+-- reset before C0
+-- C0
+-- reset before C1
+-- C1
+== valid repetitions so far: 1/5
+== repetition 2 (at most 8): C0 C1 C2
+-- reset before C0
+-- C0
+-- reset before C1
+-- C1
+-- reset before C2
+-- C2
+== valid repetitions so far: 2/5
+== repetition 3 (at most 8): C1 C0 C2
+-- reset before C1
+-- C1
+-- reset before C0
+-- C0
+-- reset before C2
+-- C2
+== valid repetitions so far: 3/5
+== repetition 4 (at most 8): C1 C0 C2
+-- reset before C1
+-- C1
+-- reset before C0
+-- C0
+-- reset before C2
+-- C2
+== valid repetitions so far: 4/5
+== repetition 5 (at most 8): C0 C2 C1
+-- reset before C0
+-- C0
+-- reset before C2
+-- C2
+-- reset before C1
+-- C1
+== valid repetitions so far: 5/5
+# Experiment B performance: 5 repetitions (B-REP3-20261116)
+
+Each value is the mean over repetitions ± the half-width of its 95% confidence interval (Student t, n-1 degrees of freedom).
+Configuration order per repetition, randomised:
+
+- B-REP3-20261116-r1: C2 C0 C1
+- B-REP3-20261116-r2: C0 C1 C2
+- B-REP3-20261116-r3: C1 C0 C2
+- B-REP3-20261116-r4: C1 C0 C2
+- B-REP3-20261116-r5: C0 C2 C1
+
+| config | op | target | n | throughput (/s) | success rate (%) | avg latency (ms) | p50 (ms) | p95 (ms) | p99 (ms) | storage CPU (%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C0 | read | 10 | 5 | 10.0 ± 0.0 | 100.0 ± 0.0 | 2.6 ± 0.3 | 2.5 ± 0.4 | 4.0 ± 0.5 | 4.8 ± 0.5 | 1.3 ± 0.1 |
+| C0 | read | 100 | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 1.3 ± 0.0 | 1.2 ± 0.1 | 2.1 ± 0.1 | 4.0 ± 0.8 | 3.2 ± 0.2 |
+| C0 | read | 500 | 5 | 500.0 ± 0.0 | 100.0 ± 0.0 | 0.8 ± 0.1 | 0.7 ± 0.0 | 1.3 ± 0.1 | 3.6 ± 1.9 | 8.0 ± 0.1 |
+| C0 | write | 10 | 5 | 10.0 ± 0.0 | 100.0 ± 0.0 | 5.0 ± 0.4 | 4.9 ± 0.5 | 7.3 ± 0.5 | 8.5 ± 0.8 | 1.6 ± 0.1 |
+| C0 | write | 100 | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 2.1 ± 0.0 | 1.9 ± 0.1 | 3.5 ± 0.0 | 5.5 ± 0.4 | 6.0 ± 0.2 |
+| C0 | write | 500 | 5 | 500.0 ± 0.0 | 100.0 ± 0.0 | 1.8 ± 0.0 | 1.5 ± 0.0 | 3.1 ± 0.0 | 5.1 ± 0.6 | 20.9 ± 0.2 |
+| C1 | read | 10 | 5 | 10.0 ± 0.0 | 100.0 ± 0.0 | 5.4 ± 0.3 | 5.3 ± 0.5 | 7.4 ± 0.2 | 8.4 ± 0.5 | 8.2 ± 0.4 |
+| C1 | read | 100 | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 3.4 ± 0.1 | 3.0 ± 0.0 | 5.1 ± 0.4 | 11.1 ± 2.9 | 20.3 ± 0.2 |
+| C1 | read | 500 | 5 | 500.0 ± 0.0 | 100.0 ± 0.0 | 5.0 ± 0.7 | 3.4 ± 0.1 | 13.3 ± 2.7 | 28.3 ± 9.8 | 70.1 ± 0.7 |
+| C1 | write | 10 | 5 | 10.0 ± 0.0 | 100.0 ± 0.0 | 484.2 ± 1.5 | 503.4 ± 22.7 | 933.7 ± 1.3 | 939.8 ± 1.2 | 14.5 ± 0.3 |
+| C1 | write | 100 | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 73.1 ± 0.9 | 73.4 ± 1.0 | 116.8 ± 1.2 | 125.8 ± 2.4 | 83.3 ± 2.2 |
+| C1 | write | 500 | 5 | 256.3 ± 7.6 | 85.0 ± 0.8 | 5722.0 ± 166.6 | 428.3 ± 59.9 | 28683.6 ± 1015.4 | 30001.1 ± 0.1 | 118.1 ± 9.3 |
+| C2 | read | 10 | 5 | 10.0 ± 0.0 | 100.0 ± 0.0 | 5.4 ± 0.4 | 5.3 ± 0.5 | 7.6 ± 0.5 | 9.0 ± 1.3 | 7.7 ± 1.3 |
+| C2 | read | 100 | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 3.3 ± 0.0 | 2.9 ± 0.1 | 5.0 ± 0.1 | 11.5 ± 1.0 | 20.0 ± 0.3 |
+| C2 | read | 500 | 5 | 500.0 ± 0.0 | 100.0 ± 0.0 | 5.0 ± 0.4 | 3.4 ± 0.1 | 13.2 ± 2.0 | 29.1 ± 7.3 | 70.9 ± 1.2 |
+| C2 | write | 10 | 5 | 10.0 ± 0.0 | 100.0 ± 0.0 | 483.1 ± 2.4 | 496.4 ± 27.9 | 931.9 ± 3.7 | 938.5 ± 2.5 | 14.1 ± 1.0 |
+| C2 | write | 100 | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 73.4 ± 0.6 | 73.7 ± 0.4 | 117.0 ± 0.8 | 127.1 ± 1.7 | 82.4 ± 1.2 |
+| C2 | write | 500 | 5 | 259.6 ± 4.0 | 85.2 ± 0.8 | 5675.0 ± 212.5 | 486.3 ± 86.2 | 28130.8 ± 683.9 | 30001.0 ± 0.1 | 118.3 ± 4.8 |
+

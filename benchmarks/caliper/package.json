@@ -1,0 +1,27 @@
+{
+  "name": "ev-lifecycle-caliper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hyperledger Caliper workspace for Fabric test-network + ev-lifecycle chaincode",
+  "scripts": {
+    "bind": "caliper bind --caliper-bind-sut fabric:fabric-gateway --caliper-bind-cwd .",
+    "generate-net": "bash ../../scripts/generate-caliper-network-config.sh",
+    "seed-fixtures": "bash ../../scripts/seed-caliper-fixtures.sh",
+    "benchmark": "npm run generate-net && caliper launch manager --caliper-workspace . --caliper-networkconfig networks/fabric-generated.yaml --caliper-benchconfig benchmarks/profiles/enhanced.yaml",
+    "benchmark:quick": "npm run generate-net && caliper launch manager --caliper-workspace . --caliper-networkconfig networks/fabric-generated.yaml --caliper-benchconfig benchmarks/profiles/quick.yaml",
+    "benchmark:legacy": "npm run generate-net && caliper launch manager --caliper-workspace . --caliper-networkconfig networks/fabric-generated.yaml --caliper-benchconfig benchmarks/ev-lifecycle.yaml",
+    "aggregate": "node scripts/aggregate-caliper-runs.cjs",
+    "print-charts": "node scripts/render-print-charts.mjs",
+    "export-pdf": "node scripts/export-print-pdf.mjs",
+    "print-pdf": "npm run print-charts && npm run export-pdf"
+  },
+  "devDependencies": {
+    "@hyperledger/caliper-cli": "0.6.0",
+    "@hyperledger/caliper-core": "0.6.0",
+    "puppeteer": "^24.15.0"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.10.3",
+    "@hyperledger/fabric-gateway": "^1.5.0"
+  }
+}

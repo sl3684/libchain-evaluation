@@ -1,0 +1,438 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="830" viewBox="0 0 1500 830" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif">
+<rect width="1500" height="830" fill="white"/>
+
+<text x="398" y="31" text-anchor="middle" font-size="20" font-weight="bold">(a) Latency</text>
+<rect x="80" y="45" width="637" height="283" fill="white" stroke="none"/><rect x="81" y="301.2" width="635" height="25.8" fill="#ececec"/>
+
+<line x1="80.0" y1="328" x2="80.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="80.0" y1="328" x2="80.0" y2="333" stroke="#000" stroke-width="1"/>
+<text x="80.0" y="349" text-anchor="middle" font-size="14">0</text>
+<line x1="202.5" y1="328" x2="202.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="202.5" y1="328" x2="202.5" y2="333" stroke="#000" stroke-width="1"/>
+<text x="202.5" y="349" text-anchor="middle" font-size="14">100</text>
+<line x1="325.0" y1="328" x2="325.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="325.0" y1="328" x2="325.0" y2="333" stroke="#000" stroke-width="1"/>
+<text x="325.0" y="349" text-anchor="middle" font-size="14">200</text>
+<line x1="447.5" y1="328" x2="447.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="447.5" y1="328" x2="447.5" y2="333" stroke="#000" stroke-width="1"/>
+<text x="447.5" y="349" text-anchor="middle" font-size="14">300</text>
+<line x1="570.0" y1="328" x2="570.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="570.0" y1="328" x2="570.0" y2="333" stroke="#000" stroke-width="1"/>
+<text x="570.0" y="349" text-anchor="middle" font-size="14">400</text>
+<line x1="692.5" y1="328" x2="692.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="692.5" y1="328" x2="692.5" y2="333" stroke="#000" stroke-width="1"/>
+<text x="692.5" y="349" text-anchor="middle" font-size="14">500</text>
+<line x1="80" y1="316.6" x2="717" y2="316.6" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="316.6" x2="80" y2="316.6" stroke="#000" stroke-width="1"/>
+<text x="72" y="321.6" text-anchor="end" font-size="14">&lt;0.01</text>
+<line x1="80" y1="301.2" x2="717" y2="301.2" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="301.2" x2="80" y2="301.2" stroke="#000" stroke-width="1"/>
+<text x="72" y="306.2" text-anchor="end" font-size="14">0.01</text>
+<line x1="80" y1="250.0" x2="717" y2="250.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="250.0" x2="80" y2="250.0" stroke="#000" stroke-width="1"/>
+<text x="72" y="255.0" text-anchor="end" font-size="14">0.1</text>
+<line x1="80" y1="198.7" x2="717" y2="198.7" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="198.7" x2="80" y2="198.7" stroke="#000" stroke-width="1"/>
+<text x="72" y="203.7" text-anchor="end" font-size="14">1</text>
+<line x1="80" y1="147.5" x2="717" y2="147.5" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="147.5" x2="80" y2="147.5" stroke="#000" stroke-width="1"/>
+<text x="72" y="152.5" text-anchor="end" font-size="14">10</text>
+<line x1="80" y1="96.2" x2="717" y2="96.2" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="96.2" x2="80" y2="96.2" stroke="#000" stroke-width="1"/>
+<text x="72" y="101.2" text-anchor="end" font-size="14">100</text>
+<line x1="80" y1="45.0" x2="717" y2="45.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="45.0" x2="80" y2="45.0" stroke="#000" stroke-width="1"/>
+<text x="72" y="50.0" text-anchor="end" font-size="14">1000</text>
+<rect x="80" y="45" width="637" height="283" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="398" y="372" text-anchor="middle" font-size="16" font-weight="bold">Send Rate (TPS)</text>
+<text x="20" y="186" text-anchor="middle" font-size="16" font-weight="bold" transform="rotate(-90 20 186)">Latency (s, log scale)</text>
+<path d="M81.2,192.0 L110.6,234.5 L141.2,247.8 L202.5,257.9 L325.0,254.9 L692.5,140.8" fill="none" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="81.2" cy="192.0" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="110.6" cy="234.5" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="141.2" cy="247.8" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="202.5" cy="257.9" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="325.0" cy="254.9" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="692.5" cy="140.8" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,195.4 L110.6,234.5 L141.2,247.8 L202.5,257.9 L325.0,153.9 L692.5,112.2" fill="none" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="75.7" y="189.9" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="105.1" y="229.0" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="135.8" y="242.3" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="197.0" y="252.4" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="319.5" y="148.4" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="687.0" y="106.7" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,193.6 L110.6,234.5 L141.2,247.8 L202.5,257.9 L325.0,169.0 L692.5,124.0" fill="none" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="81.2,187.0 75.2,198.0 87.3,198.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="110.6,227.9 104.6,238.9 116.7,238.9" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="141.2,241.2 135.2,252.2 147.3,252.2" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="202.5,251.3 196.4,262.3 208.6,262.3" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="325.0,162.4 318.9,173.4 331.1,173.4" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="692.5,117.4 686.5,128.4 698.5,128.4" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,301.2 L110.6,301.2 L141.2,316.6 L202.5,316.6 L325.0,316.6 L692.5,316.6" fill="none" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="81.2,294.1 86.7,301.2 81.2,308.4 75.7,301.2" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="110.6,294.1 116.1,301.2 110.6,308.4 105.1,301.2" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="141.2,309.5 146.8,316.6 141.2,323.8 135.8,316.6" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="202.5,309.5 208.0,316.6 202.5,323.8 197.0,316.6" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="325.0,309.5 330.5,316.6 325.0,323.8 319.5,316.6" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="692.5,309.5 698.0,316.6 692.5,323.8 687.0,316.6" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,301.2 L110.6,316.6 L141.2,316.6 L202.5,316.6 L325.0,316.6 L692.5,301.2" fill="none" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="81.2,307.8 75.2,296.8 87.3,296.8" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="110.6,323.2 104.6,312.2 116.7,312.2" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="141.2,323.2 135.2,312.2 147.3,312.2" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="202.5,323.2 196.4,312.2 208.6,312.2" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="325.0,323.2 318.9,312.2 331.1,312.2" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="692.5,307.8 686.5,296.8 698.5,296.8" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,301.2 L110.6,316.6 L141.2,316.6 L202.5,316.6 L325.0,316.6 L692.5,316.6" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="87.5,301.2 84.4,306.7 78.1,306.7 74.9,301.2 78.1,295.7 84.4,295.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="117.0,316.6 113.8,322.1 107.5,322.1 104.3,316.6 107.5,311.2 113.8,311.2" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="147.6,316.6 144.4,322.1 138.1,322.1 134.9,316.6 138.1,311.2 144.4,311.2" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="208.8,316.6 205.7,322.1 199.3,322.1 196.2,316.6 199.3,311.2 205.7,311.2" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="331.3,316.6 328.2,322.1 321.8,322.1 318.7,316.6 321.8,311.2 328.2,311.2" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="698.8,316.6 695.7,322.1 689.3,322.1 686.2,316.6 689.3,311.2 695.7,311.2" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<rect x="92" y="57" width="410" height="73" rx="3" fill="#d9d9d9"/>
+<rect x="90" y="55" width="410" height="73" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>
+<line x1="99" y1="70" x2="127" y2="70" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="113.0" cy="70.0" r="4.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<text x="135" y="74.5" font-size="12.5" font-weight="bold">HumanAgentUploading</text>
+<line x1="99" y1="91" x2="127" y2="91" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="108.5" y="86.5" width="9.0" height="9.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<text x="135" y="95.5" font-size="12.5" font-weight="bold">AIAgentUploading</text>
+<line x1="99" y1="112" x2="127" y2="112" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="113.0,106.6 108.0,115.6 118.0,115.6" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<text x="135" y="116.5" font-size="12.5" font-weight="bold">IoTDeviceUploading</text>
+<line x1="304" y1="70" x2="332" y2="70" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="318.0,64.2 322.5,70.0 318.0,75.8 313.5,70.0" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<text x="340" y="74.5" font-size="12.5" font-weight="bold">HumanAgentQuerying</text>
+<line x1="304" y1="91" x2="332" y2="91" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="318.0,96.4 313.1,87.4 322.9,87.4" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<text x="340" y="95.5" font-size="12.5" font-weight="bold">AIAgentQuerying</text>
+<line x1="304" y1="112" x2="332" y2="112" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="323.2,112.0 320.6,116.5 315.4,116.5 312.8,112.0 315.4,107.5 320.6,107.5" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<text x="340" y="116.5" font-size="12.5" font-weight="bold">IoTDeviceQuerying</text>
+<text x="1164" y="31" text-anchor="middle" font-size="20" font-weight="bold">(b) Throughput</text>
+<rect x="845" y="45" width="637" height="283" fill="white" stroke="none"/>
+
+<line x1="845.0" y1="328" x2="845.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="845.0" y1="328" x2="845.0" y2="333" stroke="#000" stroke-width="1"/>
+<text x="845.0" y="349" text-anchor="middle" font-size="14">0</text>
+<line x1="967.5" y1="328" x2="967.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="967.5" y1="328" x2="967.5" y2="333" stroke="#000" stroke-width="1"/>
+<text x="967.5" y="349" text-anchor="middle" font-size="14">100</text>
+<line x1="1090.0" y1="328" x2="1090.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1090.0" y1="328" x2="1090.0" y2="333" stroke="#000" stroke-width="1"/>
+<text x="1090.0" y="349" text-anchor="middle" font-size="14">200</text>
+<line x1="1212.5" y1="328" x2="1212.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1212.5" y1="328" x2="1212.5" y2="333" stroke="#000" stroke-width="1"/>
+<text x="1212.5" y="349" text-anchor="middle" font-size="14">300</text>
+<line x1="1335.0" y1="328" x2="1335.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1335.0" y1="328" x2="1335.0" y2="333" stroke="#000" stroke-width="1"/>
+<text x="1335.0" y="349" text-anchor="middle" font-size="14">400</text>
+<line x1="1457.5" y1="328" x2="1457.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1457.5" y1="328" x2="1457.5" y2="333" stroke="#000" stroke-width="1"/>
+<text x="1457.5" y="349" text-anchor="middle" font-size="14">500</text>
+<line x1="845" y1="328.0" x2="1482" y2="328.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="328.0" x2="845" y2="328.0" stroke="#000" stroke-width="1"/>
+<text x="837" y="333.0" text-anchor="end" font-size="14">0</text>
+<line x1="845" y1="273.6" x2="1482" y2="273.6" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="273.6" x2="845" y2="273.6" stroke="#000" stroke-width="1"/>
+<text x="837" y="278.6" text-anchor="end" font-size="14">100</text>
+<line x1="845" y1="219.2" x2="1482" y2="219.2" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="219.2" x2="845" y2="219.2" stroke="#000" stroke-width="1"/>
+<text x="837" y="224.2" text-anchor="end" font-size="14">200</text>
+<line x1="845" y1="164.7" x2="1482" y2="164.7" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="164.7" x2="845" y2="164.7" stroke="#000" stroke-width="1"/>
+<text x="837" y="169.7" text-anchor="end" font-size="14">300</text>
+<line x1="845" y1="110.3" x2="1482" y2="110.3" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="110.3" x2="845" y2="110.3" stroke="#000" stroke-width="1"/>
+<text x="837" y="115.3" text-anchor="end" font-size="14">400</text>
+<line x1="845" y1="55.9" x2="1482" y2="55.9" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="55.9" x2="845" y2="55.9" stroke="#000" stroke-width="1"/>
+<text x="837" y="60.9" text-anchor="end" font-size="14">500</text>
+<rect x="845" y="45" width="637" height="283" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="1164" y="372" text-anchor="middle" font-size="16" font-weight="bold">Send Rate (TPS)</text>
+<text x="785" y="186" text-anchor="middle" font-size="16" font-weight="bold" transform="rotate(-90 785 186)">Successful Throughput (TPS)</text>
+<path d="M846.2,327.5 L875.6,314.8 L906.2,301.7 L967.5,275.3 L1090.0,222.7 L1457.5,213.6" fill="none" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="846.2" cy="327.5" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="875.6" cy="314.8" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="906.2" cy="301.7" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="967.5" cy="275.3" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="1090.0" cy="222.7" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="1457.5" cy="213.6" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,327.5 L875.6,314.8 L906.2,301.7 L967.5,275.4 L1090.0,250.5 L1457.5,308.0" fill="none" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="840.7" y="322.0" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="870.1" y="309.3" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="900.8" y="296.2" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="962.0" y="269.9" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="1084.5" y="245.0" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="1452.0" y="302.5" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,327.5 L875.6,314.8 L906.2,301.7 L967.5,275.4 L1090.0,226.4 L1457.5,301.0" fill="none" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="846.2,320.9 840.2,331.9 852.3,331.9" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="875.6,308.2 869.6,319.2 881.7,319.2" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="906.2,295.1 900.2,306.1 912.3,306.1" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="967.5,268.8 961.5,279.8 973.5,279.8" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="1090.0,219.8 1084.0,230.8 1096.0,230.8" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="1457.5,294.4 1451.5,305.4 1463.5,305.4" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,327.5 L875.6,314.4 L906.2,300.8 L967.5,273.6 L1090.0,219.2 L1457.5,55.9" fill="none" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="846.2,320.3 851.7,327.5 846.2,334.6 840.7,327.5" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="875.6,307.2 881.1,314.4 875.6,321.5 870.1,314.4" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="906.2,293.6 911.8,300.8 906.2,307.9 900.8,300.8" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="967.5,266.4 973.0,273.6 967.5,280.7 962.0,273.6" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="1090.0,212.0 1095.5,219.2 1090.0,226.3 1084.5,219.2" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="1457.5,48.7 1463.0,55.9 1457.5,63.0 1452.0,55.9" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,327.5 L875.6,314.4 L906.2,300.8 L967.5,273.6 L1090.0,219.2 L1457.5,55.9" fill="none" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="846.2,334.1 840.2,323.1 852.3,323.1" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="875.6,321.0 869.6,310.0 881.7,310.0" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="906.2,307.4 900.2,296.4 912.3,296.4" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="967.5,280.2 961.5,269.2 973.5,269.2" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="1090.0,225.8 1084.0,214.8 1096.0,214.8" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="1457.5,62.5 1451.5,51.5 1463.5,51.5" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,327.5 L875.6,314.4 L906.2,300.8 L967.5,273.6 L1090.0,219.2 L1457.5,55.9" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="852.6,327.5 849.4,332.9 843.1,332.9 839.9,327.5 843.1,322.0 849.4,322.0" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="882.0,314.4 878.8,319.9 872.5,319.9 869.3,314.4 872.5,308.9 878.8,308.9" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="912.6,300.8 909.4,306.3 903.1,306.3 899.9,300.8 903.1,295.3 909.4,295.3" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="973.8,273.6 970.7,279.1 964.3,279.1 961.2,273.6 964.3,268.1 970.7,268.1" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="1096.3,219.2 1093.2,224.6 1086.8,224.6 1083.7,219.2 1086.8,213.7 1093.2,213.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="1463.8,55.9 1460.7,61.4 1454.3,61.4 1451.2,55.9 1454.3,50.4 1460.7,50.4" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<rect x="857" y="57" width="410" height="73" rx="3" fill="#d9d9d9"/>
+<rect x="855" y="55" width="410" height="73" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>
+<line x1="864" y1="70" x2="892" y2="70" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="878.0" cy="70.0" r="4.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<text x="900" y="74.5" font-size="12.5" font-weight="bold">HumanAgentUploading</text>
+<line x1="864" y1="91" x2="892" y2="91" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="873.5" y="86.5" width="9.0" height="9.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<text x="900" y="95.5" font-size="12.5" font-weight="bold">AIAgentUploading</text>
+<line x1="864" y1="112" x2="892" y2="112" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="878.0,106.6 873.0,115.6 883.0,115.6" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<text x="900" y="116.5" font-size="12.5" font-weight="bold">IoTDeviceUploading</text>
+<line x1="1069" y1="70" x2="1097" y2="70" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="1083.0,64.2 1087.5,70.0 1083.0,75.8 1078.5,70.0" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<text x="1105" y="74.5" font-size="12.5" font-weight="bold">HumanAgentQuerying</text>
+<line x1="1069" y1="91" x2="1097" y2="91" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="1083.0,96.4 1078.0,87.4 1088.0,87.4" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<text x="1105" y="95.5" font-size="12.5" font-weight="bold">AIAgentQuerying</text>
+<line x1="1069" y1="112" x2="1097" y2="112" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="1088.2,112.0 1085.6,116.5 1080.4,116.5 1077.8,112.0 1080.4,107.5 1085.6,107.5" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<text x="1105" y="116.5" font-size="12.5" font-weight="bold">IoTDeviceQuerying</text>
+<text x="398" y="436" text-anchor="middle" font-size="20" font-weight="bold">(c) CPU Usage</text>
+<rect x="80" y="450" width="637" height="283" fill="white" stroke="none"/>
+
+<line x1="80.0" y1="733" x2="80.0" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="80.0" y1="733" x2="80.0" y2="738" stroke="#000" stroke-width="1"/>
+<text x="80.0" y="754" text-anchor="middle" font-size="14">0</text>
+<line x1="202.5" y1="733" x2="202.5" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="202.5" y1="733" x2="202.5" y2="738" stroke="#000" stroke-width="1"/>
+<text x="202.5" y="754" text-anchor="middle" font-size="14">100</text>
+<line x1="325.0" y1="733" x2="325.0" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="325.0" y1="733" x2="325.0" y2="738" stroke="#000" stroke-width="1"/>
+<text x="325.0" y="754" text-anchor="middle" font-size="14">200</text>
+<line x1="447.5" y1="733" x2="447.5" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="447.5" y1="733" x2="447.5" y2="738" stroke="#000" stroke-width="1"/>
+<text x="447.5" y="754" text-anchor="middle" font-size="14">300</text>
+<line x1="570.0" y1="733" x2="570.0" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="570.0" y1="733" x2="570.0" y2="738" stroke="#000" stroke-width="1"/>
+<text x="570.0" y="754" text-anchor="middle" font-size="14">400</text>
+<line x1="692.5" y1="733" x2="692.5" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="692.5" y1="733" x2="692.5" y2="738" stroke="#000" stroke-width="1"/>
+<text x="692.5" y="754" text-anchor="middle" font-size="14">500</text>
+<line x1="80" y1="733.0" x2="717" y2="733.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="733.0" x2="80" y2="733.0" stroke="#000" stroke-width="1"/>
+<text x="72" y="738.0" text-anchor="end" font-size="14">0</text>
+<line x1="80" y1="685.8" x2="717" y2="685.8" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="685.8" x2="80" y2="685.8" stroke="#000" stroke-width="1"/>
+<text x="72" y="690.8" text-anchor="end" font-size="14">100</text>
+<line x1="80" y1="638.7" x2="717" y2="638.7" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="638.7" x2="80" y2="638.7" stroke="#000" stroke-width="1"/>
+<text x="72" y="643.7" text-anchor="end" font-size="14">200</text>
+<line x1="80" y1="591.5" x2="717" y2="591.5" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="591.5" x2="80" y2="591.5" stroke="#000" stroke-width="1"/>
+<text x="72" y="596.5" text-anchor="end" font-size="14">300</text>
+<line x1="80" y1="544.3" x2="717" y2="544.3" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="544.3" x2="80" y2="544.3" stroke="#000" stroke-width="1"/>
+<text x="72" y="549.3" text-anchor="end" font-size="14">400</text>
+<line x1="80" y1="497.2" x2="717" y2="497.2" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="497.2" x2="80" y2="497.2" stroke="#000" stroke-width="1"/>
+<text x="72" y="502.2" text-anchor="end" font-size="14">500</text>
+<line x1="80" y1="450.0" x2="717" y2="450.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="450.0" x2="80" y2="450.0" stroke="#000" stroke-width="1"/>
+<text x="72" y="455.0" text-anchor="end" font-size="14">600</text>
+<rect x="80" y="450" width="637" height="283" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="398" y="777" text-anchor="middle" font-size="16" font-weight="bold">Send Rate (TPS)</text>
+<text x="20" y="592" text-anchor="middle" font-size="16" font-weight="bold" transform="rotate(-90 20 592)">Fabric CPU (% of one core)</text>
+<path d="M81.2,729.1 L110.6,720.4 L141.2,709.8 L202.5,687.3 L325.0,645.2 L692.5,593.0" fill="none" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="81.2" cy="729.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="110.6" cy="720.4" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="141.2" cy="709.8" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="202.5" cy="687.3" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="325.0" cy="645.2" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="692.5" cy="593.0" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,728.8 L110.6,720.0 L141.2,710.5 L202.5,687.1 L325.0,590.5 L692.5,539.4" fill="none" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="75.7" y="723.3" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="105.1" y="714.5" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="135.8" y="705.0" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="197.0" y="681.6" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="319.5" y="585.0" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="687.0" y="533.9" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,728.2 L110.6,718.3 L141.2,706.5 L202.5,678.7 L325.0,617.4 L692.5,618.1" fill="none" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="81.2,721.6 75.2,732.6 87.3,732.6" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="110.6,711.7 104.6,722.7 116.7,722.7" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="141.2,699.9 135.2,710.9 147.3,710.9" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="202.5,672.1 196.4,683.1 208.6,683.1" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="325.0,610.8 318.9,621.8 331.1,621.8" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="692.5,611.5 686.5,622.5 698.5,622.5" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,729.0 L110.6,727.2 L141.2,725.5 L202.5,719.2 L325.0,713.6 L692.5,690.8" fill="none" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="81.2,721.9 86.7,729.0 81.2,736.2 75.7,729.0" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="110.6,720.0 116.1,727.2 110.6,734.3 105.1,727.2" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="141.2,718.4 146.8,725.5 141.2,732.7 135.8,725.5" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="202.5,712.1 208.0,719.2 202.5,726.4 197.0,719.2" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="325.0,706.5 330.5,713.6 325.0,720.8 319.5,713.6" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="692.5,683.7 698.0,690.8 692.5,698.0 687.0,690.8" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,730.5 L110.6,728.2 L141.2,725.8 L202.5,720.6 L325.0,710.8 L692.5,684.6" fill="none" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="81.2,737.1 75.2,726.1 87.3,726.1" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="110.6,734.8 104.6,723.8 116.7,723.8" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="141.2,732.4 135.2,721.4 147.3,721.4" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="202.5,727.2 196.4,716.2 208.6,716.2" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="325.0,717.4 318.9,706.4 331.1,706.4" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="692.5,691.2 686.5,680.2 698.5,680.2" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<path d="M81.2,730.8 L110.6,728.3 L141.2,726.2 L202.5,723.2 L325.0,716.1 L692.5,693.8" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="87.5,730.8 84.4,736.3 78.1,736.3 74.9,730.8 78.1,725.4 84.4,725.4" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="117.0,728.3 113.8,733.8 107.5,733.8 104.3,728.3 107.5,722.8 113.8,722.8" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="147.6,726.2 144.4,731.7 138.1,731.7 134.9,726.2 138.1,720.7 144.4,720.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="208.8,723.2 205.7,728.7 199.3,728.7 196.2,723.2 199.3,717.7 205.7,717.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="331.3,716.1 328.2,721.6 321.8,721.6 318.7,716.1 321.8,710.6 328.2,710.6" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="698.8,693.8 695.7,699.3 689.3,699.3 686.2,693.8 689.3,688.3 695.7,688.3" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<rect x="92" y="462" width="410" height="73" rx="3" fill="#d9d9d9"/>
+<rect x="90" y="460" width="410" height="73" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>
+<line x1="99" y1="475" x2="127" y2="475" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="113.0" cy="475.0" r="4.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<text x="135" y="479.5" font-size="12.5" font-weight="bold">HumanAgentUploading</text>
+<line x1="99" y1="496" x2="127" y2="496" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="108.5" y="491.5" width="9.0" height="9.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<text x="135" y="500.5" font-size="12.5" font-weight="bold">AIAgentUploading</text>
+<line x1="99" y1="517" x2="127" y2="517" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="113.0,511.6 108.0,520.6 118.0,520.6" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<text x="135" y="521.5" font-size="12.5" font-weight="bold">IoTDeviceUploading</text>
+<line x1="304" y1="475" x2="332" y2="475" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="318.0,469.1 322.5,475.0 318.0,480.9 313.5,475.0" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<text x="340" y="479.5" font-size="12.5" font-weight="bold">HumanAgentQuerying</text>
+<line x1="304" y1="496" x2="332" y2="496" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="318.0,501.4 313.1,492.4 322.9,492.4" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<text x="340" y="500.5" font-size="12.5" font-weight="bold">AIAgentQuerying</text>
+<line x1="304" y1="517" x2="332" y2="517" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="323.2,517.0 320.6,521.5 315.4,521.5 312.8,517.0 315.4,512.5 320.6,512.5" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<text x="340" y="521.5" font-size="12.5" font-weight="bold">IoTDeviceQuerying</text>
+<text x="1164" y="436" text-anchor="middle" font-size="20" font-weight="bold">(d) Memory Usage</text>
+<rect x="845" y="450" width="637" height="283" fill="white" stroke="none"/>
+
+<line x1="845.0" y1="733" x2="845.0" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="845.0" y1="733" x2="845.0" y2="738" stroke="#000" stroke-width="1"/>
+<text x="845.0" y="754" text-anchor="middle" font-size="14">0</text>
+<line x1="967.5" y1="733" x2="967.5" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="967.5" y1="733" x2="967.5" y2="738" stroke="#000" stroke-width="1"/>
+<text x="967.5" y="754" text-anchor="middle" font-size="14">100</text>
+<line x1="1090.0" y1="733" x2="1090.0" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1090.0" y1="733" x2="1090.0" y2="738" stroke="#000" stroke-width="1"/>
+<text x="1090.0" y="754" text-anchor="middle" font-size="14">200</text>
+<line x1="1212.5" y1="733" x2="1212.5" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1212.5" y1="733" x2="1212.5" y2="738" stroke="#000" stroke-width="1"/>
+<text x="1212.5" y="754" text-anchor="middle" font-size="14">300</text>
+<line x1="1335.0" y1="733" x2="1335.0" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1335.0" y1="733" x2="1335.0" y2="738" stroke="#000" stroke-width="1"/>
+<text x="1335.0" y="754" text-anchor="middle" font-size="14">400</text>
+<line x1="1457.5" y1="733" x2="1457.5" y2="450" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1457.5" y1="733" x2="1457.5" y2="738" stroke="#000" stroke-width="1"/>
+<text x="1457.5" y="754" text-anchor="middle" font-size="14">500</text>
+<line x1="845" y1="733.0" x2="1482" y2="733.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="733.0" x2="845" y2="733.0" stroke="#000" stroke-width="1"/>
+<text x="837" y="738.0" text-anchor="end" font-size="14">0</text>
+<line x1="845" y1="701.6" x2="1482" y2="701.6" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="701.6" x2="845" y2="701.6" stroke="#000" stroke-width="1"/>
+<text x="837" y="706.6" text-anchor="end" font-size="14">250</text>
+<line x1="845" y1="670.1" x2="1482" y2="670.1" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="670.1" x2="845" y2="670.1" stroke="#000" stroke-width="1"/>
+<text x="837" y="675.1" text-anchor="end" font-size="14">500</text>
+<line x1="845" y1="638.7" x2="1482" y2="638.7" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="638.7" x2="845" y2="638.7" stroke="#000" stroke-width="1"/>
+<text x="837" y="643.7" text-anchor="end" font-size="14">750</text>
+<line x1="845" y1="607.2" x2="1482" y2="607.2" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="607.2" x2="845" y2="607.2" stroke="#000" stroke-width="1"/>
+<text x="837" y="612.2" text-anchor="end" font-size="14">1000</text>
+<line x1="845" y1="575.8" x2="1482" y2="575.8" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="575.8" x2="845" y2="575.8" stroke="#000" stroke-width="1"/>
+<text x="837" y="580.8" text-anchor="end" font-size="14">1250</text>
+<line x1="845" y1="544.3" x2="1482" y2="544.3" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="544.3" x2="845" y2="544.3" stroke="#000" stroke-width="1"/>
+<text x="837" y="549.3" text-anchor="end" font-size="14">1500</text>
+<line x1="845" y1="512.9" x2="1482" y2="512.9" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="512.9" x2="845" y2="512.9" stroke="#000" stroke-width="1"/>
+<text x="837" y="517.9" text-anchor="end" font-size="14">1750</text>
+<line x1="845" y1="481.4" x2="1482" y2="481.4" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="481.4" x2="845" y2="481.4" stroke="#000" stroke-width="1"/>
+<text x="837" y="486.4" text-anchor="end" font-size="14">2000</text>
+<line x1="845" y1="450.0" x2="1482" y2="450.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="840" y1="450.0" x2="845" y2="450.0" stroke="#000" stroke-width="1"/>
+<text x="837" y="455.0" text-anchor="end" font-size="14">2250</text>
+<rect x="845" y="450" width="637" height="283" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="1164" y="777" text-anchor="middle" font-size="16" font-weight="bold">Send Rate (TPS)</text>
+<text x="785" y="592" text-anchor="middle" font-size="16" font-weight="bold" transform="rotate(-90 785 592)">Fabric Memory Peak (MB)</text>
+<path d="M846.2,662.1 L875.6,664.1 L906.2,662.1 L967.5,656.1 L1090.0,652.6 L1457.5,605.0" fill="none" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="846.2" cy="662.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="875.6" cy="664.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="906.2" cy="662.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="967.5" cy="656.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="1090.0" cy="652.6" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="1457.5" cy="605.0" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,639.9 L875.6,642.8 L906.2,635.1 L967.5,619.8 L1090.0,578.4 L1457.5,509.1" fill="none" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="840.7" y="634.4" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="870.1" y="637.3" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="900.8" y="629.6" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="962.0" y="614.3" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="1084.5" y="572.9" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="1452.0" y="503.6" width="11.0" height="11.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,612.4 L875.6,609.9 L906.2,615.1 L967.5,609.7 L1090.0,581.7 L1457.5,553.1" fill="none" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="846.2,605.8 840.2,616.8 852.3,616.8" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="875.6,603.3 869.6,614.3 881.7,614.3" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="906.2,608.5 900.2,619.5 912.3,619.5" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="967.5,603.1 961.5,614.1 973.5,614.1" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="1090.0,575.1 1084.0,586.1 1096.0,586.1" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<polygon points="1457.5,546.5 1451.5,557.5 1463.5,557.5" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,602.1 L875.6,606.1 L906.2,626.8 L967.5,626.8 L1090.0,631.4 L1457.5,631.4" fill="none" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="846.2,594.9 851.7,602.1 846.2,609.2 840.7,602.1" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="875.6,598.9 881.1,606.1 875.6,613.2 870.1,606.1" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="906.2,619.7 911.8,626.8 906.2,634.0 900.8,626.8" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="967.5,619.7 973.0,626.8 967.5,634.0 962.0,626.8" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="1090.0,624.2 1095.5,631.4 1090.0,638.5 1084.5,631.4" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<polygon points="1457.5,624.2 1463.0,631.4 1457.5,638.5 1452.0,631.4" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,631.4 L875.6,631.2 L906.2,631.4 L967.5,631.4 L1090.0,631.5 L1457.5,631.2" fill="none" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="846.2,638.0 840.2,627.0 852.3,627.0" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="875.6,637.8 869.6,626.8 881.7,626.8" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="906.2,638.0 900.2,627.0 912.3,627.0" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="967.5,638.0 961.5,627.0 973.5,627.0" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="1090.0,638.1 1084.0,627.1 1096.0,627.1" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<polygon points="1457.5,637.8 1451.5,626.8 1463.5,626.8" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<path d="M846.2,633.3 L875.6,633.1 L906.2,633.1 L967.5,633.3 L1090.0,633.1 L1457.5,633.1" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="852.6,633.3 849.4,638.7 843.1,638.7 839.9,633.3 843.1,627.8 849.4,627.8" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="882.0,633.1 878.8,638.6 872.5,638.6 869.3,633.1 872.5,627.7 878.8,627.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="912.6,633.1 909.4,638.6 903.1,638.6 899.9,633.1 903.1,627.7 909.4,627.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="973.8,633.3 970.7,638.7 964.3,638.7 961.2,633.3 964.3,627.8 970.7,627.8" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="1096.3,633.1 1093.2,638.6 1086.8,638.6 1083.7,633.1 1086.8,627.7 1093.2,627.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<polygon points="1463.8,633.1 1460.7,638.6 1454.3,638.6 1451.2,633.1 1454.3,627.7 1460.7,627.7" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<rect x="857" y="462" width="410" height="73" rx="3" fill="#d9d9d9"/>
+<rect x="855" y="460" width="410" height="73" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>
+<line x1="864" y1="475" x2="892" y2="475" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="878.0" cy="475.0" r="4.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<text x="900" y="479.5" font-size="12.5" font-weight="bold">HumanAgentUploading</text>
+<line x1="864" y1="496" x2="892" y2="496" stroke="#9966FF" stroke-width="1.8"/>
+<rect x="873.5" y="491.5" width="9.0" height="9.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<text x="900" y="500.5" font-size="12.5" font-weight="bold">AIAgentUploading</text>
+<line x1="864" y1="517" x2="892" y2="517" stroke="#FF9F40" stroke-width="1.8"/>
+<polygon points="878.0,511.6 873.0,520.6 883.0,520.6" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<text x="900" y="521.5" font-size="12.5" font-weight="bold">IoTDeviceUploading</text>
+<line x1="1069" y1="475" x2="1097" y2="475" stroke="#4BC0C0" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="1083.0,469.1 1087.5,475.0 1083.0,480.9 1078.5,475.0" fill="#4BC0C0" stroke="white" stroke-width="0.8"/>
+<text x="1105" y="479.5" font-size="12.5" font-weight="bold">HumanAgentQuerying</text>
+<line x1="1069" y1="496" x2="1097" y2="496" stroke="#FF6384" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="1083.0,501.4 1078.0,492.4 1088.0,492.4" fill="#FF6384" stroke="white" stroke-width="0.8"/>
+<text x="1105" y="500.5" font-size="12.5" font-weight="bold">AIAgentQuerying</text>
+<line x1="1069" y1="517" x2="1097" y2="517" stroke="#FFD700" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="1088.2,517.0 1085.6,521.5 1080.4,521.5 1077.8,517.0 1080.4,512.5 1085.6,512.5" fill="#FFD700" stroke="white" stroke-width="0.8"/>
+<text x="1105" y="521.5" font-size="12.5" font-weight="bold">IoTDeviceQuerying</text>
+</svg>

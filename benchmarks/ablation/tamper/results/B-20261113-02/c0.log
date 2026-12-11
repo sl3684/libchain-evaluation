@@ -1,0 +1,24 @@
+== T1: edit the state-of-health value of an existing record (actor: database account 'admin')
+   database reply : {"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}
+   seen before    : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:19:33.430Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after     : {"status":"RECYCLED","soh":95,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:19:33.430Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   change made    : YES
+   history entries: 1 (the registry keeps only the current document)
+== T2: delete a recycling record (actor: database account 'admin')
+   database reply : {"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}
+   seen before    : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:19:33.895Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after     : {"status":"ASSESSED_FOR_RECYCLING","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:19:33.895Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":0}
+   change made    : YES
+   history entries: 1 (the registry keeps only the current document)
+== T3: backdate the timestamp of a maintenance record (actor: database account 'admin')
+   database reply : {"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}
+   seen before    : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:19:34.353Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after     : {"status":"RECYCLED","soh":71.5,"maintDate":"2023-01-01","maintTs":"2023-01-01T00:00:00.000Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   change made    : YES
+   history entries: 1 (the registry keeps only the current document)
+== T4: overwrite a record created by another organization (actor: database account 'recycler')
+   database reply : {"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}
+   seen before    : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:19:34.795Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after     : {"status":"RECYCLED","soh":40,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:19:34.795Z","maintNotes":"severe degradation","maintBy":"maintainer","claims":1}
+   change made    : YES
+   history entries: 1 (the registry keeps only the current document)

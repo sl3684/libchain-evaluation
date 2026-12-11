@@ -1,0 +1,84 @@
+# Optional overlay: CouchDB as the state database of every peer (network.sh up with STATE_DB=couchdb).
+# Used for the tampering scenarios that edit one peer's state database directly; the performance
+# runs use the default LevelDB. Each CouchDB is published on localhost only.
+
+services:
+  couchdb.peer0.regulator:
+    container_name: couchdb.peer0.regulator
+    image: couchdb:${COUCHDB_IMAGE_TAG}
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "127.0.0.1:5984:5984"
+    networks:
+      - libchain
+
+  peer0.regulator.libchain.com:
+    environment:
+      CORE_LEDGER_STATE_STATEDATABASE: CouchDB
+      CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS: couchdb.peer0.regulator:5984
+      CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME: admin
+      CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD: adminpw
+    depends_on:
+      - couchdb.peer0.regulator
+
+  couchdb.peer1.regulator:
+    container_name: couchdb.peer1.regulator
+    image: couchdb:${COUCHDB_IMAGE_TAG}
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "127.0.0.1:6984:5984"
+    networks:
+      - libchain
+
+  peer1.regulator.libchain.com:
+    environment:
+      CORE_LEDGER_STATE_STATEDATABASE: CouchDB
+      CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS: couchdb.peer1.regulator:5984
+      CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME: admin
+      CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD: adminpw
+    depends_on:
+      - couchdb.peer1.regulator
+
+  couchdb.peer0.libchaindev:
+    container_name: couchdb.peer0.libchaindev
+    image: couchdb:${COUCHDB_IMAGE_TAG}
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "127.0.0.1:7984:5984"
+    networks:
+      - libchain
+
+  peer0.libchaindev.libchain.com:
+    environment:
+      CORE_LEDGER_STATE_STATEDATABASE: CouchDB
+      CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS: couchdb.peer0.libchaindev:5984
+      CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME: admin
+      CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD: adminpw
+    depends_on:
+      - couchdb.peer0.libchaindev
+
+  couchdb.peer1.libchaindev:
+    container_name: couchdb.peer1.libchaindev
+    image: couchdb:${COUCHDB_IMAGE_TAG}
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "127.0.0.1:8984:5984"
+    networks:
+      - libchain
+
+  peer1.libchaindev.libchain.com:
+    environment:
+      CORE_LEDGER_STATE_STATEDATABASE: CouchDB
+      CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS: couchdb.peer1.libchaindev:5984
+      CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME: admin
+      CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD: adminpw
+    depends_on:
+      - couchdb.peer1.libchaindev

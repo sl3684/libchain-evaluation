@@ -1,0 +1,330 @@
+test:
+  name: section-6.3.2
+  description: Six operations (human operator, assessment service, IoT device; upload and query) at 1, 25, 50, 100, 200, 500 TPS, 60 s each.
+  workers:
+    number: 2
+  rounds:
+    - label: human-upload-1
+      description: 'Human operator upload: ManufactureBattery at 1 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 1
+      workload:
+        module: section632/workloads/humanUpload.js
+    - label: human-upload-25
+      description: 'Human operator upload: ManufactureBattery at 25 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: section632/workloads/humanUpload.js
+    - label: human-upload-50
+      description: 'Human operator upload: ManufactureBattery at 50 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: section632/workloads/humanUpload.js
+    - label: human-upload-100
+      description: 'Human operator upload: ManufactureBattery at 100 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: section632/workloads/humanUpload.js
+    - label: human-upload-200
+      description: 'Human operator upload: ManufactureBattery at 200 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: section632/workloads/humanUpload.js
+    - label: human-upload-500
+      description: 'Human operator upload: ManufactureBattery at 500 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 500
+      workload:
+        module: section632/workloads/humanUpload.js
+    - label: assessment-upload-1
+      description: 'Assessment service upload: AddSohAssessment at 1 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 1
+      workload:
+        module: section632/workloads/assessmentUpload.js
+    - label: assessment-upload-25
+      description: 'Assessment service upload: AddSohAssessment at 25 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: section632/workloads/assessmentUpload.js
+    - label: assessment-upload-50
+      description: 'Assessment service upload: AddSohAssessment at 50 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: section632/workloads/assessmentUpload.js
+    - label: assessment-upload-100
+      description: 'Assessment service upload: AddSohAssessment at 100 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: section632/workloads/assessmentUpload.js
+    - label: assessment-upload-200
+      description: 'Assessment service upload: AddSohAssessment at 200 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: section632/workloads/assessmentUpload.js
+    - label: assessment-upload-500
+      description: 'Assessment service upload: AddSohAssessment at 500 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 500
+      workload:
+        module: section632/workloads/assessmentUpload.js
+    - label: iot-upload-1
+      description: 'IoT device upload: AddSwapEvent at 1 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 1
+      workload:
+        module: section632/workloads/iotUpload.js
+    - label: iot-upload-25
+      description: 'IoT device upload: AddSwapEvent at 25 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: section632/workloads/iotUpload.js
+    - label: iot-upload-50
+      description: 'IoT device upload: AddSwapEvent at 50 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: section632/workloads/iotUpload.js
+    - label: iot-upload-100
+      description: 'IoT device upload: AddSwapEvent at 100 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: section632/workloads/iotUpload.js
+    - label: iot-upload-200
+      description: 'IoT device upload: AddSwapEvent at 200 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: section632/workloads/iotUpload.js
+    - label: iot-upload-500
+      description: 'IoT device upload: AddSwapEvent at 500 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 500
+      workload:
+        module: section632/workloads/iotUpload.js
+    - label: human-query-1
+      description: 'Human operator query: QueryBattery at 1 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 1
+      workload:
+        module: section632/workloads/humanQuery.js
+    - label: human-query-25
+      description: 'Human operator query: QueryBattery at 25 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: section632/workloads/humanQuery.js
+    - label: human-query-50
+      description: 'Human operator query: QueryBattery at 50 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: section632/workloads/humanQuery.js
+    - label: human-query-100
+      description: 'Human operator query: QueryBattery at 100 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: section632/workloads/humanQuery.js
+    - label: human-query-200
+      description: 'Human operator query: QueryBattery at 200 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: section632/workloads/humanQuery.js
+    - label: human-query-500
+      description: 'Human operator query: QueryBattery at 500 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 500
+      workload:
+        module: section632/workloads/humanQuery.js
+    - label: assessment-query-1
+      description: 'Assessment service query: QueryMaintenanceEventsByBattery at 1 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 1
+      workload:
+        module: section632/workloads/assessmentQuery.js
+    - label: assessment-query-25
+      description: 'Assessment service query: QueryMaintenanceEventsByBattery at 25 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: section632/workloads/assessmentQuery.js
+    - label: assessment-query-50
+      description: 'Assessment service query: QueryMaintenanceEventsByBattery at 50 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: section632/workloads/assessmentQuery.js
+    - label: assessment-query-100
+      description: 'Assessment service query: QueryMaintenanceEventsByBattery at 100 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: section632/workloads/assessmentQuery.js
+    - label: assessment-query-200
+      description: 'Assessment service query: QueryMaintenanceEventsByBattery at 200 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: section632/workloads/assessmentQuery.js
+    - label: assessment-query-500
+      description: 'Assessment service query: QueryMaintenanceEventsByBattery at 500 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 500
+      workload:
+        module: section632/workloads/assessmentQuery.js
+    - label: iot-query-1
+      description: 'IoT device query: QuerySwapEventsByBattery at 1 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 1
+      workload:
+        module: section632/workloads/iotQuery.js
+    - label: iot-query-25
+      description: 'IoT device query: QuerySwapEventsByBattery at 25 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: section632/workloads/iotQuery.js
+    - label: iot-query-50
+      description: 'IoT device query: QuerySwapEventsByBattery at 50 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: section632/workloads/iotQuery.js
+    - label: iot-query-100
+      description: 'IoT device query: QuerySwapEventsByBattery at 100 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: section632/workloads/iotQuery.js
+    - label: iot-query-200
+      description: 'IoT device query: QuerySwapEventsByBattery at 200 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: section632/workloads/iotQuery.js
+    - label: iot-query-500
+      description: 'IoT device query: QuerySwapEventsByBattery at 500 TPS'
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 500
+      workload:
+        module: section632/workloads/iotQuery.js

@@ -1,0 +1,27 @@
+== preparing: modified chaincode with an AdminOverwrite function, installed on LibchainDevMSP peers only
+   original package: libchain-c1_1.0:6fe22e9e2e75fffd7ef3ad46...
+   tampered package: libchain-c1-tampered_1.0:d21a4e227443e30...
+   LibchainDevMSP switches its own peers to the tampered package: status (VALID)
+== T1: edit the state-of-health value of an existing record
+   own organization's endorsement only : status (ENDORSEMENT_POLICY_FAILURE)
+   asking the other organization too   : Function AdminOverwrite not found in contract SmartContract
+   seen before : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:12.114Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after  : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:12.114Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   change made : NO   history entries before/after: 5/5
+   RESULT: all four peers return the same document.
+== T2: delete a recycling record
+   own organization's endorsement only : status (ENDORSEMENT_POLICY_FAILURE)
+   asking the other organization too   : Function AdminOverwrite not found in contract SmartContract
+   seen before : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:24.92Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after  : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:24.92Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   change made : NO   history entries before/after: 5/5
+   RESULT: all four peers return the same document.
+== T3: backdate the timestamp of a maintenance record
+   own organization's endorsement only : status (ENDORSEMENT_POLICY_FAILURE)
+   asking the other organization too   : Function AdminOverwrite not found in contract SmartContract - proposal response: version:1 response:<status:200 > payload:
+   seen before : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:37.692Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   seen after  : {"status":"RECYCLED","soh":71.5,"maintDate":"2025-06-01","maintTs":"2026-11-13T18:20:37.692Z","maintNotes":"routine inspection","maintBy":"maintainer","claims":1}
+   change made : NO   history entries before/after: 5/5
+   RESULT: all four peers return the same document.
+== restoring the original package for LibchainDevMSP
+   status (VALID)

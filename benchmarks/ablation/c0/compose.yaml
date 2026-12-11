@@ -1,0 +1,31 @@
+# Configuration C0 of the ablation study: a standalone MongoDB registry.
+# Single-node replica set (required for write concern "majority"), authentication and
+# role-based access control enabled. Started by scripts/ablation/c0.sh.
+networks:
+  c0:
+    name: libchain_c0
+
+volumes:
+  c0-mongo-data:
+
+services:
+  mongo:
+    image: mongo:${MONGO_IMAGE_TAG}
+    container_name: c0-mongo
+    # A replica set with authentication needs a shared key file, even with one member.
+    entrypoint:
+      - bash
+      - -c
+      - |
+        if [ ! -f /data/db/keyfile ]; then openssl rand -base64 756 > /data/db/keyfile; fi
+        chmod 400 /data/db/keyfile && chown mongodb:mongodb /data/db/keyfile
+        exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /data/db/keyfile --bind_ip_all
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${C0_ADMIN_USER}
+      - MONGO_INITDB_ROOT_PASSWORD=${C0_ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - c0-mongo-data:/data/db
+    networks:
+      - c0

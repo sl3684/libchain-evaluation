@@ -1,0 +1,190 @@
+Linux 7.0.0-43-generic (Ubuntu) 	2026-11-16 	_x86_64_	(4 CPU)
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:36     1000   2104541    0.00    0.00    0.00    0.00    0.00     0      0.00      0.00 12382056  641712   3.92  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:37     1000   2104541    0.00    0.00    0.00    0.00    0.00     0      0.00      0.00 12382056  641712   3.92  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:38     1000   2104541   76.00    9.00    0.00    8.00   85.00     3   7841.00      0.00 12387944  672736   4.11  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:39     1000   2104541   78.00   11.00    0.00    7.00   89.00     2    432.00      0.00 12389992  674036   4.12  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:40     1000   2104541   71.00   11.00    0.00    7.00   82.00     3   1471.00      0.00 12392040  677044   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:41     1000   2104541   71.00   13.00    0.00    6.00   84.00     0    126.00      0.00 12390248  675636   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:42     1000   2104541   69.00    8.00    0.00    6.00   77.00     2     87.00      0.00 12390504  675496   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:43     1000   2104541   71.00    7.00    0.00    9.00   78.00     2    175.00      0.00 12391528  676136   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:44     1000   2104541   71.00    7.00    0.00    7.00   78.00     2   1725.00      0.00 12398952  682920   4.17  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:45     1000   2104541   65.00    7.00    0.00    4.00   72.00     1    407.00      0.00 12400744  684456   4.18  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:46     1000   2104541   76.00    7.00    0.00    7.00   83.00     1    586.00      0.00 12393832  679356   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:47     1000   2104541   71.00    6.00    0.00    9.00   77.00     1      0.00      0.00 12391528  677052   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:48     1000   2104541   69.00    9.00    0.00    9.00   78.00     0    514.00      0.00 12395368  678972   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:49     1000   2104541   69.00    8.00    0.00    8.00   77.00     1     21.00      0.00 12388968  672756   4.11  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:50     1000   2104541   69.00    8.00    0.00    6.00   77.00     2    766.00      0.00 12394600  675700   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:51     1000   2104541   67.00    9.00    0.00    9.00   76.00     3   3015.00      0.00 12403304  687604   4.20  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:52     1000   2104541   67.00   11.00    0.00    7.00   78.00     0    856.00      0.00 12401256  686536   4.19  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:53     1000   2104541   70.00    7.00    0.00    9.00   77.00     2      0.00      0.00 12393832  679200   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:54     1000   2104541   72.00    9.00    0.00    5.00   81.00     0     16.00      0.00 12394344  679328   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:55     1000   2104541   69.00    8.00    0.00    8.00   77.00     0    594.00      0.00 12398952  681632   4.16  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:56     1000   2104541   67.00    9.00    0.00    8.00   76.00     1    755.00      0.00 12398184  682404   4.17  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:57     1000   2104541   69.00    9.00    0.00    8.00   78.00     3    301.00      0.00 12393320  678728   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:58     1000   2104541   68.00   10.00    0.00    7.00   78.00     1      0.00      0.00 12393064  678472   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:01:59     1000   2104541   72.00    7.00    0.00    6.00   79.00     0    512.00      0.00 12388200  673564   4.11  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:00     1000   2104541   68.00    7.00    0.00    7.00   75.00     2   1778.00      0.00 12395880  680476   4.16  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:01     1000   2104541   68.00   10.00    0.00    9.00   78.00     1    972.00      0.00 12397416  682716   4.17  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:02     1000   2104541   66.00    8.00    0.00    8.00   74.00     0   2343.00      0.00 12407656  692060   4.23  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:03     1000   2104541   68.00    8.00    0.00    6.00   76.00     0   3489.00      0.00 12421224  706012   4.31  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:04     1000   2104541   69.00    8.00    0.00    6.00   77.00     0    428.00      0.00 12409448  694860   4.24  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:05     1000   2104541   70.00    9.00    0.00    6.00   79.00     3     24.00      0.00 12396648  682096   4.17  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:06     1000   2104541   68.00    9.00    0.00    9.00   77.00     2      0.00      0.00 12395880  681328   4.16  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:07     1000   2104541   71.00    7.00    0.00    7.00   78.00     3      0.00      0.00 12393832  679280   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:08     1000   2104541   67.00   10.00    0.00    6.00   77.00     3      0.00      0.00 12389992  675440   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:09     1000   2104541   68.00    8.00    0.00    6.00   76.00     0    751.00      0.00 12395112  678256   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:11     1000   2104541   69.31    8.91    0.00    7.92   78.22     3   1898.02      0.00 12398184  682456   4.17  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:12     1000   2104541   64.00   10.00    0.00    6.00   74.00     3    893.00      0.00 12402280  685912   4.19  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:13     1000   2104541   68.00   11.00    0.00    7.00   79.00     3   1992.00      0.00 12402792  687304   4.20  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:14     1000   2104541   67.00    9.00    0.00    5.00   76.00     3    207.00      0.00 12399208  684636   4.18  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:15     1000   2104541   72.00    9.00    0.00    5.00   81.00     2      0.00      0.00 12394344  679868   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:16     1000   2104541   69.00    8.00    0.00    7.00   77.00     2    298.00      0.00 12395880  680764   4.16  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:17     1000   2104541   68.00   11.00    0.00    6.00   79.00     3   1076.00      0.00 12396392  681068   4.16  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:18     1000   2104541   70.00    8.00    0.00    5.00   78.00     0    594.00      0.00 12396392  680992   4.16  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:19     1000   2104541   67.00    9.00    0.00    5.00   76.00     3    208.00      0.00 12390504  676012   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:20     1000   2104541   70.00    8.00    0.00    9.00   78.00     1    558.00      0.00 12393064  678060   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:21     1000   2104541   69.00    9.00    0.00    8.00   78.00     3     82.00      0.00 12390504  675844   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:22     1000   2104541   68.00    9.00    0.00    7.00   77.00     0    255.00      0.00 12393320  676740   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:23     1000   2104541   69.00   10.00    0.00    6.00   79.00     3    777.00      0.00 12393320  677732   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:24     1000   2104541   68.00    8.00    0.00    5.00   76.00     3    557.00      0.00 12394344  679400   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:25     1000   2104541   67.00   10.00    0.00    9.00   77.00     3     53.00      0.00 12390248  675600   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:26     1000   2104541   71.00   10.00    0.00    6.00   81.00     2     36.00      0.00 12390248  672916   4.11  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:27     1000   2104541   71.00   11.00    0.00    9.00   82.00     3    892.00      0.00 12389736  674968   4.12  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:28     1000   2104541   75.00   10.00    0.00    4.00   85.00     3    879.00      0.00 12394088  678296   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:29     1000   2104541   77.00   10.00    0.00    7.00   87.00     0    457.00      0.00 12393064  678432   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:30     1000   2104541   75.00   10.00    0.00   10.00   85.00     3    108.00      0.00 12391272  676136   4.13  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:31     1000   2104541   74.00   10.00    0.00    6.00   84.00     2    344.00      0.00 12392040  677416   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:32     1000   2104541   74.00   10.00    0.00    8.00   84.00     2   2164.00      0.00 12401000  685864   4.19  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:33     1000   2104541   73.00    7.00    0.00    4.00   80.00     2    328.00      0.00 12399464  684880   4.18  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:34     1000   2104541   68.00    9.00    0.00    8.00   77.00     3      4.00      0.00 12397928  683344   4.17  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:35     1000   2104541   68.00   10.00    0.00    8.00   78.00     0    192.00      0.00 12398696  684112   4.18  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:36     1000   2104541   72.00    6.00    0.00    7.00   78.00     3    647.00      0.00 12397928  682844   4.17  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:37     1000   2104541   67.00   10.00    0.00    6.00   77.00     2     99.00      0.00 12391784  677264   4.14  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:38     1000   2104541   67.00    9.00    0.00    6.00   76.00     2    925.00      0.00 12393832  678664   4.15  node
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+15:02:39     1000   2104541   11.88    1.98    0.00    0.99   13.86     2     19.80      0.00 12393832  678664   4.15  node

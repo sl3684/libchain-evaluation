@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="520" viewBox="0 0 1500 520" font-family="'DejaVu Sans', 'Liberation Sans', Arial, sans-serif">
+<rect width="1500" height="520" fill="white"/>
+
+<text x="283" y="31" text-anchor="middle" font-size="20" font-weight="bold">(a) Write Latency</text>
+<rect x="391.6" y="45" width="94.4" height="414" fill="#ececec"/>
+<text x="438.8" y="293.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#444">C1, C2</text>
+<text x="438.8" y="309.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#444">overloaded</text>
+<text x="438.8" y="325.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#444">(85% success)</text>
+<line x1="80" y1="459.0" x2="486" y2="459.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="459.0" x2="80" y2="459.0" stroke="#000" stroke-width="1"/>
+<text x="72" y="463.5" text-anchor="end" font-size="14">1</text>
+<line x1="80" y1="355.5" x2="486" y2="355.5" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="355.5" x2="80" y2="355.5" stroke="#000" stroke-width="1"/>
+<text x="72" y="360.0" text-anchor="end" font-size="14">10</text>
+<line x1="80" y1="252.0" x2="486" y2="252.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="252.0" x2="80" y2="252.0" stroke="#000" stroke-width="1"/>
+<text x="72" y="256.5" text-anchor="end" font-size="14">100</text>
+<line x1="80" y1="148.5" x2="486" y2="148.5" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="148.5" x2="80" y2="148.5" stroke="#000" stroke-width="1"/>
+<text x="72" y="153.0" text-anchor="end" font-size="14">1000</text>
+<line x1="80" y1="45.0" x2="486" y2="45.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="75" y1="45.0" x2="80" y2="45.0" stroke="#000" stroke-width="1"/>
+<text x="72" y="49.5" text-anchor="end" font-size="14">10000</text>
+<line x1="122.4" y1="459" x2="122.4" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="122.4" y1="459" x2="122.4" y2="464" stroke="#000" stroke-width="1"/>
+<text x="122.4" y="480" text-anchor="middle" font-size="14">10</text>
+<line x1="313.5" y1="459" x2="313.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="313.5" y1="459" x2="313.5" y2="464" stroke="#000" stroke-width="1"/>
+<text x="313.5" y="480" text-anchor="middle" font-size="14">100</text>
+<line x1="447.0" y1="459" x2="447.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="447.0" y1="459" x2="447.0" y2="464" stroke="#000" stroke-width="1"/>
+<text x="447.0" y="480" text-anchor="middle" font-size="14">500</text>
+<rect x="80" y="45" width="406" height="414" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="283" y="504" text-anchor="middle" font-size="16" font-weight="bold">Send Rate (TPS, log scale)</text>
+<text x="22" y="252" text-anchor="middle" font-size="16" font-weight="bold" transform="rotate(-90 22 252)">Average Latency (ms, log scale)</text>
+<path d="M115.4,386.9 L306.5,424.8 L440.0,433.4" fill="none" stroke="#FF9F40" stroke-width="1.8"/>
+<line x1="115.4" y1="390.6" x2="115.4" y2="383.5" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="111.4" y1="390.6" x2="119.4" y2="390.6" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="111.4" y1="383.5" x2="119.4" y2="383.5" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="306.5" y1="425.7" x2="306.5" y2="423.9" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="302.5" y1="425.7" x2="310.5" y2="425.7" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="302.5" y1="423.9" x2="310.5" y2="423.9" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="440.0" y1="434.6" x2="440.0" y2="432.3" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="436.0" y1="434.6" x2="444.0" y2="434.6" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="436.0" y1="432.3" x2="444.0" y2="432.3" stroke="#FF9F40" stroke-width="1.2"/>
+<rect x="109.9" y="381.4" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<rect x="301.0" y="419.3" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<rect x="434.5" y="427.9" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<path d="M122.4,181.1 L313.5,266.1 L447.0,70.1" fill="none" stroke="#4A9DED" stroke-width="1.8"/>
+<line x1="313.5" y1="266.7" x2="313.5" y2="265.5" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="309.5" y1="266.7" x2="317.5" y2="266.7" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="309.5" y1="265.5" x2="317.5" y2="265.5" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="447.0" y1="71.4" x2="447.0" y2="68.8" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="443.0" y1="71.4" x2="451.0" y2="71.4" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="443.0" y1="68.8" x2="451.0" y2="68.8" stroke="#4A9DED" stroke-width="1.2"/>
+<circle cx="122.4" cy="181.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="313.5" cy="266.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="447.0" cy="70.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<path d="M129.4,181.2 L320.5,265.9 L454.0,70.5" fill="none" stroke="#9966FF" stroke-width="1.8" stroke-dasharray="7 4"/>
+<line x1="454.0" y1="72.2" x2="454.0" y2="68.8" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="450.0" y1="72.2" x2="458.0" y2="72.2" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="450.0" y1="68.8" x2="458.0" y2="68.8" stroke="#9966FF" stroke-width="1.2"/>
+<polygon points="129.4,173.8 135.4,181.2 129.4,188.6 123.3,181.2" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<polygon points="320.5,258.5 326.5,265.9 320.5,273.3 314.4,265.9" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<polygon points="454.0,63.0 460.0,70.5 454.0,77.9 447.9,70.5" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="92" y="57" width="222" height="73" rx="3" fill="#d9d9d9"/>
+<rect x="90" y="55" width="222" height="73" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>
+<line x1="99" y1="70" x2="127" y2="70" stroke="#FF9F40" stroke-width="1.8"/>
+<rect x="108.5" y="65.5" width="9.0" height="9.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<text x="135" y="74.5" font-size="12.5" font-weight="bold">C0 Centralized registry</text>
+<line x1="99" y1="91" x2="127" y2="91" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="113.0" cy="91.0" r="4.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<text x="135" y="95.5" font-size="12.5" font-weight="bold">C1 Blockchain only</text>
+<line x1="99" y1="112" x2="127" y2="112" stroke="#9966FF" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="113.0,105.9 118.0,112.0 113.0,118.1 108.0,112.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<text x="135" y="116.5" font-size="12.5" font-weight="bold">C2 Blockchain + REA</text>
+<text x="323.5" y="288.1" font-size="13" fill="#4A9DED">73 ms</text>
+<text x="323.5" y="445.8" font-size="13">2.1 ms</text>
+<text x="783" y="31" text-anchor="middle" font-size="20" font-weight="bold">(b) Read Latency</text>
+<line x1="580" y1="459.0" x2="986" y2="459.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="575" y1="459.0" x2="580" y2="459.0" stroke="#000" stroke-width="1"/>
+<text x="572" y="463.5" text-anchor="end" font-size="14">0.5</text>
+<line x1="580" y1="381.2" x2="986" y2="381.2" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="575" y1="381.2" x2="580" y2="381.2" stroke="#000" stroke-width="1"/>
+<text x="572" y="385.7" text-anchor="end" font-size="14">1</text>
+<line x1="580" y1="303.4" x2="986" y2="303.4" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="575" y1="303.4" x2="580" y2="303.4" stroke="#000" stroke-width="1"/>
+<text x="572" y="307.9" text-anchor="end" font-size="14">2</text>
+<line x1="580" y1="200.6" x2="986" y2="200.6" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="575" y1="200.6" x2="580" y2="200.6" stroke="#000" stroke-width="1"/>
+<text x="572" y="205.1" text-anchor="end" font-size="14">5</text>
+<line x1="580" y1="122.8" x2="986" y2="122.8" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="575" y1="122.8" x2="580" y2="122.8" stroke="#000" stroke-width="1"/>
+<text x="572" y="127.3" text-anchor="end" font-size="14">10</text>
+<line x1="580" y1="45.0" x2="986" y2="45.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="575" y1="45.0" x2="580" y2="45.0" stroke="#000" stroke-width="1"/>
+<text x="572" y="49.5" text-anchor="end" font-size="14">20</text>
+<line x1="622.4" y1="459" x2="622.4" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="622.4" y1="459" x2="622.4" y2="464" stroke="#000" stroke-width="1"/>
+<text x="622.4" y="480" text-anchor="middle" font-size="14">10</text>
+<line x1="813.5" y1="459" x2="813.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="813.5" y1="459" x2="813.5" y2="464" stroke="#000" stroke-width="1"/>
+<text x="813.5" y="480" text-anchor="middle" font-size="14">100</text>
+<line x1="947.0" y1="459" x2="947.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="947.0" y1="459" x2="947.0" y2="464" stroke="#000" stroke-width="1"/>
+<text x="947.0" y="480" text-anchor="middle" font-size="14">500</text>
+<rect x="580" y="45" width="406" height="414" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="783" y="504" text-anchor="middle" font-size="16" font-weight="bold">Send Rate (TPS, log scale)</text>
+<text x="522" y="252" text-anchor="middle" font-size="16" font-weight="bold" transform="rotate(-90 522 252)">Average Latency (ms, log scale)</text>
+<path d="M615.4,274.8 L806.5,351.6 L940.0,402.6" fill="none" stroke="#FF9F40" stroke-width="1.8"/>
+<line x1="615.4" y1="288.1" x2="615.4" y2="263.0" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="611.4" y1="288.1" x2="619.4" y2="288.1" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="611.4" y1="263.0" x2="619.4" y2="263.0" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="806.5" y1="355.8" x2="806.5" y2="347.5" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="802.5" y1="355.8" x2="810.5" y2="355.8" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="802.5" y1="347.5" x2="810.5" y2="347.5" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="940.0" y1="411.9" x2="940.0" y2="394.0" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="936.0" y1="411.9" x2="944.0" y2="411.9" stroke="#FF9F40" stroke-width="1.2"/>
+<line x1="936.0" y1="394.0" x2="944.0" y2="394.0" stroke="#FF9F40" stroke-width="1.2"/>
+<rect x="609.9" y="269.3" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<rect x="801.0" y="346.1" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<rect x="934.5" y="397.1" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<path d="M622.4,191.3 L813.5,245.0 L947.0,200.7" fill="none" stroke="#4A9DED" stroke-width="1.8"/>
+<line x1="622.4" y1="198.0" x2="622.4" y2="185.0" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="618.4" y1="198.0" x2="626.4" y2="198.0" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="618.4" y1="185.0" x2="626.4" y2="185.0" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="813.5" y1="248.8" x2="813.5" y2="241.2" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="809.5" y1="248.8" x2="817.5" y2="248.8" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="809.5" y1="241.2" x2="817.5" y2="241.2" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="947.0" y1="216.9" x2="947.0" y2="186.6" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="943.0" y1="216.9" x2="951.0" y2="216.9" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="943.0" y1="186.6" x2="951.0" y2="186.6" stroke="#4A9DED" stroke-width="1.2"/>
+<circle cx="622.4" cy="191.3" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="813.5" cy="245.0" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="947.0" cy="200.7" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<path d="M629.4,191.3 L820.5,246.5 L954.0,200.5" fill="none" stroke="#9966FF" stroke-width="1.8" stroke-dasharray="7 4"/>
+<line x1="629.4" y1="198.8" x2="629.4" y2="184.1" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="625.4" y1="198.8" x2="633.4" y2="198.8" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="625.4" y1="184.1" x2="633.4" y2="184.1" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="820.5" y1="248.0" x2="820.5" y2="244.9" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="816.5" y1="248.0" x2="824.5" y2="248.0" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="816.5" y1="244.9" x2="824.5" y2="244.9" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="954.0" y1="210.2" x2="954.0" y2="191.6" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="950.0" y1="210.2" x2="958.0" y2="210.2" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="950.0" y1="191.6" x2="958.0" y2="191.6" stroke="#9966FF" stroke-width="1.2"/>
+<polygon points="629.4,183.8 635.4,191.3 629.4,198.7 623.3,191.3" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<polygon points="820.5,239.0 826.5,246.5 820.5,253.9 814.4,246.5" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<polygon points="954.0,193.1 960.0,200.5 954.0,207.9 947.9,200.5" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="756" y="57" width="222" height="73" rx="3" fill="#d9d9d9"/>
+<rect x="754" y="55" width="222" height="73" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>
+<line x1="763" y1="70" x2="791" y2="70" stroke="#FF9F40" stroke-width="1.8"/>
+<rect x="772.5" y="65.5" width="9.0" height="9.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<text x="799" y="74.5" font-size="12.5" font-weight="bold">C0 Centralized registry</text>
+<line x1="763" y1="91" x2="791" y2="91" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="777.0" cy="91.0" r="4.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<text x="799" y="95.5" font-size="12.5" font-weight="bold">C1 Blockchain only</text>
+<line x1="763" y1="112" x2="791" y2="112" stroke="#9966FF" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="777.0,105.9 782.0,112.0 777.0,118.1 772.0,112.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<text x="799" y="116.5" font-size="12.5" font-weight="bold">C2 Blockchain + REA</text>
+<text x="1283" y="31" text-anchor="middle" font-size="20" font-weight="bold">(c) Write Throughput</text>
+<rect x="1391.6" y="45" width="94.4" height="414" fill="#ececec"/>
+<text x="1438.8" y="346.1" text-anchor="middle" font-size="12.5" font-style="italic" fill="#444">C1, C2</text>
+<text x="1438.8" y="362.1" text-anchor="middle" font-size="12.5" font-style="italic" fill="#444">overloaded</text>
+<text x="1438.8" y="378.1" text-anchor="middle" font-size="12.5" font-style="italic" fill="#444">(85% success)</text>
+<line x1="1080" y1="459.0" x2="1486" y2="459.0" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1075" y1="459.0" x2="1080" y2="459.0" stroke="#000" stroke-width="1"/>
+<text x="1072" y="463.5" text-anchor="end" font-size="14">0</text>
+<line x1="1080" y1="383.7" x2="1486" y2="383.7" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1075" y1="383.7" x2="1080" y2="383.7" stroke="#000" stroke-width="1"/>
+<text x="1072" y="388.2" text-anchor="end" font-size="14">100</text>
+<line x1="1080" y1="308.5" x2="1486" y2="308.5" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1075" y1="308.5" x2="1080" y2="308.5" stroke="#000" stroke-width="1"/>
+<text x="1072" y="313.0" text-anchor="end" font-size="14">200</text>
+<line x1="1080" y1="233.2" x2="1486" y2="233.2" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1075" y1="233.2" x2="1080" y2="233.2" stroke="#000" stroke-width="1"/>
+<text x="1072" y="237.7" text-anchor="end" font-size="14">300</text>
+<line x1="1080" y1="157.9" x2="1486" y2="157.9" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1075" y1="157.9" x2="1080" y2="157.9" stroke="#000" stroke-width="1"/>
+<text x="1072" y="162.4" text-anchor="end" font-size="14">400</text>
+<line x1="1080" y1="82.6" x2="1486" y2="82.6" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1075" y1="82.6" x2="1080" y2="82.6" stroke="#000" stroke-width="1"/>
+<text x="1072" y="87.1" text-anchor="end" font-size="14">500</text>
+<line x1="1122.4" y1="459" x2="1122.4" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1122.4" y1="459" x2="1122.4" y2="464" stroke="#000" stroke-width="1"/>
+<text x="1122.4" y="480" text-anchor="middle" font-size="14">10</text>
+<line x1="1313.5" y1="459" x2="1313.5" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1313.5" y1="459" x2="1313.5" y2="464" stroke="#000" stroke-width="1"/>
+<text x="1313.5" y="480" text-anchor="middle" font-size="14">100</text>
+<line x1="1447.0" y1="459" x2="1447.0" y2="45" stroke="#c8c8c8" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="1447.0" y1="459" x2="1447.0" y2="464" stroke="#000" stroke-width="1"/>
+<text x="1447.0" y="480" text-anchor="middle" font-size="14">500</text>
+<rect x="1080" y="45" width="406" height="414" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="1283" y="504" text-anchor="middle" font-size="16" font-weight="bold">Send Rate (TPS, log scale)</text>
+<text x="1022" y="252" text-anchor="middle" font-size="16" font-weight="bold" transform="rotate(-90 1022 252)">Successful Writes per Second</text>
+<polyline points="1122.4,451.5 1313.5,383.7 1447.0,82.6" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M1122.4,451.5 L1313.5,383.7 L1447.0,82.6" fill="none" stroke="#FF9F40" stroke-width="1.8"/>
+<rect x="1116.9" y="446.0" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<rect x="1308.0" y="378.2" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<rect x="1441.5" y="77.1" width="11.0" height="11.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<path d="M1122.4,451.5 L1313.5,383.7 L1447.0,266.1" fill="none" stroke="#4A9DED" stroke-width="1.8"/>
+<line x1="1447.0" y1="271.8" x2="1447.0" y2="260.4" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="1443.0" y1="271.8" x2="1451.0" y2="271.8" stroke="#4A9DED" stroke-width="1.2"/>
+<line x1="1443.0" y1="260.4" x2="1451.0" y2="260.4" stroke="#4A9DED" stroke-width="1.2"/>
+<circle cx="1122.4" cy="451.5" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="1313.5" cy="383.7" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<circle cx="1447.0" cy="266.1" r="5.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<path d="M1122.4,451.5 L1313.5,383.7 L1447.0,263.6" fill="none" stroke="#9966FF" stroke-width="1.8" stroke-dasharray="7 4"/>
+<line x1="1447.0" y1="266.6" x2="1447.0" y2="260.6" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="1443.0" y1="266.6" x2="1451.0" y2="266.6" stroke="#9966FF" stroke-width="1.2"/>
+<line x1="1443.0" y1="260.6" x2="1451.0" y2="260.6" stroke="#9966FF" stroke-width="1.2"/>
+<polygon points="1122.4,444.0 1128.4,451.5 1122.4,458.9 1116.3,451.5" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<polygon points="1313.5,376.3 1319.5,383.7 1313.5,391.1 1307.4,383.7" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<polygon points="1447.0,256.2 1453.0,263.6 1447.0,271.0 1440.9,263.6" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<rect x="1092" y="57" width="222" height="73" rx="3" fill="#d9d9d9"/>
+<rect x="1090" y="55" width="222" height="73" rx="3" fill="white" stroke="#bdbdbd" stroke-width="0.8"/>
+<line x1="1099" y1="70" x2="1127" y2="70" stroke="#FF9F40" stroke-width="1.8"/>
+<rect x="1108.5" y="65.5" width="9.0" height="9.0" fill="#FF9F40" stroke="white" stroke-width="0.8"/>
+<text x="1135" y="74.5" font-size="12.5" font-weight="bold">C0 Centralized registry</text>
+<line x1="1099" y1="91" x2="1127" y2="91" stroke="#4A9DED" stroke-width="1.8"/>
+<circle cx="1113.0" cy="91.0" r="4.5" fill="#4A9DED" stroke="white" stroke-width="0.8"/>
+<text x="1135" y="95.5" font-size="12.5" font-weight="bold">C1 Blockchain only</text>
+<line x1="1099" y1="112" x2="1127" y2="112" stroke="#9966FF" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polygon points="1113.0,105.9 1118.0,112.0 1113.0,118.1 1108.0,112.0" fill="#9966FF" stroke="white" stroke-width="0.8"/>
+<text x="1135" y="116.5" font-size="12.5" font-weight="bold">C2 Blockchain + REA</text>
+<text x="1447.0" y="296.1" text-anchor="middle" font-size="13">256–260/s</text>
+<text x="1435.0" y="86.6" text-anchor="end" font-size="13">C0 = target rate</text>
+</svg>

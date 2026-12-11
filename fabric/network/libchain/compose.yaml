@@ -1,0 +1,201 @@
+# LiBchain ablation network (manuscript Section 5.2):
+#   RegulatorMSP and LibchainDevMSP, two peers each, one Raft orderer, one Fabric CA per organization.
+# Image tags are pinned through FABRIC_IMAGE_TAG / FABRIC_CA_IMAGE_TAG (see network.sh).
+
+networks:
+  libchain:
+    name: libchain_net
+
+volumes:
+  orderer.libchain.com:
+  peer0.regulator.libchain.com:
+  peer1.regulator.libchain.com:
+  peer0.libchaindev.libchain.com:
+  peer1.libchaindev.libchain.com:
+
+x-ca: &ca
+  image: hyperledger/fabric-ca:${FABRIC_CA_IMAGE_TAG}
+  user: "${HOST_UID}:${HOST_GID}"
+  command: sh -c 'fabric-ca-server start -b admin:adminpw'
+  networks:
+    - libchain
+
+x-peer: &peer
+  image: hyperledger/fabric-peer:${FABRIC_IMAGE_TAG}
+  working_dir: /root
+  command: peer node start
+  networks:
+    - libchain
+
+x-peer-env: &peer-env
+  FABRIC_CFG_PATH: /etc/hyperledger/peercfg
+  FABRIC_LOGGING_SPEC: INFO
+  CORE_PEER_TLS_ENABLED: "true"
+  CORE_PEER_PROFILE_ENABLED: "false"
+  CORE_PEER_TLS_CERT_FILE: /etc/hyperledger/fabric/tls/server.crt
+  CORE_PEER_TLS_KEY_FILE: /etc/hyperledger/fabric/tls/server.key
+  CORE_PEER_TLS_ROOTCERT_FILE: /etc/hyperledger/fabric/tls/ca.crt
+  CORE_PEER_MSPCONFIGPATH: /etc/hyperledger/fabric/msp
+  CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+  CORE_CHAINCODE_EXECUTETIMEOUT: 300s
+  CORE_VM_ENDPOINT: unix:///host/var/run/docker.sock
+  CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE: libchain_net
+
+services:
+  ca.regulator.libchain.com:
+    <<: *ca
+    container_name: ca.regulator.libchain.com
+    environment:
+      - FABRIC_CA_HOME=/etc/hyperledger/fabric-ca-server
+      - FABRIC_CA_SERVER_CA_NAME=ca-regulator
+      - FABRIC_CA_SERVER_TLS_ENABLED=true
+      - FABRIC_CA_SERVER_PORT=7054
+      - FABRIC_CA_SERVER_CSR_HOSTS=localhost,ca.regulator.libchain.com
+    ports:
+      - "7054:7054"
+    volumes:
+      - ./organizations/fabric-ca/regulator:/etc/hyperledger/fabric-ca-server
+
+  ca.libchaindev.libchain.com:
+    <<: *ca
+    container_name: ca.libchaindev.libchain.com
+    environment:
+      - FABRIC_CA_HOME=/etc/hyperledger/fabric-ca-server
+      - FABRIC_CA_SERVER_CA_NAME=ca-libchaindev
+      - FABRIC_CA_SERVER_TLS_ENABLED=true
+      - FABRIC_CA_SERVER_PORT=8054
+      - FABRIC_CA_SERVER_CSR_HOSTS=localhost,ca.libchaindev.libchain.com
+    ports:
+      - "8054:8054"
+    volumes:
+      - ./organizations/fabric-ca/libchaindev:/etc/hyperledger/fabric-ca-server
+
+  ca.orderer.libchain.com:
+    <<: *ca
+    container_name: ca.orderer.libchain.com
+    environment:
+      - FABRIC_CA_HOME=/etc/hyperledger/fabric-ca-server
+      - FABRIC_CA_SERVER_CA_NAME=ca-orderer
+      - FABRIC_CA_SERVER_TLS_ENABLED=true
+      - FABRIC_CA_SERVER_PORT=9054
+      - FABRIC_CA_SERVER_CSR_HOSTS=localhost,ca.orderer.libchain.com
+    ports:
+      - "9054:9054"
+    volumes:
+      - ./organizations/fabric-ca/orderer:/etc/hyperledger/fabric-ca-server
+
+  orderer.libchain.com:
+    container_name: orderer.libchain.com
+    image: hyperledger/fabric-orderer:${FABRIC_IMAGE_TAG}
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=7050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053
+    working_dir: /root
+    command: orderer
+    volumes:
+      - ./organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/msp:/var/hyperledger/orderer/msp
+      - ./organizations/ordererOrganizations/libchain.com/orderers/orderer.libchain.com/tls:/var/hyperledger/orderer/tls
+      - orderer.libchain.com:/var/hyperledger/production/orderer
+    ports:
+      - "7050:7050"
+      - "7053:7053"
+    networks:
+      - libchain
+
+  peer0.regulator.libchain.com:
+    <<: *peer
+    container_name: peer0.regulator.libchain.com
+    environment:
+      <<: *peer-env
+      CORE_PEER_ID: peer0.regulator.libchain.com
+      CORE_PEER_LOCALMSPID: RegulatorMSP
+      CORE_PEER_ADDRESS: peer0.regulator.libchain.com:7051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:7051
+      CORE_PEER_CHAINCODEADDRESS: peer0.regulator.libchain.com:7052
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer1.regulator.libchain.com:8051
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer0.regulator.libchain.com:7051
+    volumes:
+      - ./organizations/peerOrganizations/regulator.libchain.com/peers/peer0.regulator.libchain.com:/etc/hyperledger/fabric
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ${DOCKER_SOCK}:/host/var/run/docker.sock
+      - peer0.regulator.libchain.com:/var/hyperledger/production
+    ports:
+      - "7051:7051"
+
+  peer1.regulator.libchain.com:
+    <<: *peer
+    container_name: peer1.regulator.libchain.com
+    environment:
+      <<: *peer-env
+      CORE_PEER_ID: peer1.regulator.libchain.com
+      CORE_PEER_LOCALMSPID: RegulatorMSP
+      CORE_PEER_ADDRESS: peer1.regulator.libchain.com:8051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:8051
+      CORE_PEER_CHAINCODEADDRESS: peer1.regulator.libchain.com:7052
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer0.regulator.libchain.com:7051
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer1.regulator.libchain.com:8051
+    volumes:
+      - ./organizations/peerOrganizations/regulator.libchain.com/peers/peer1.regulator.libchain.com:/etc/hyperledger/fabric
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ${DOCKER_SOCK}:/host/var/run/docker.sock
+      - peer1.regulator.libchain.com:/var/hyperledger/production
+    ports:
+      - "8051:8051"
+
+  peer0.libchaindev.libchain.com:
+    <<: *peer
+    container_name: peer0.libchaindev.libchain.com
+    environment:
+      <<: *peer-env
+      CORE_PEER_ID: peer0.libchaindev.libchain.com
+      CORE_PEER_LOCALMSPID: LibchainDevMSP
+      CORE_PEER_ADDRESS: peer0.libchaindev.libchain.com:9051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:9051
+      CORE_PEER_CHAINCODEADDRESS: peer0.libchaindev.libchain.com:7052
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer1.libchaindev.libchain.com:10051
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer0.libchaindev.libchain.com:9051
+    volumes:
+      - ./organizations/peerOrganizations/libchaindev.libchain.com/peers/peer0.libchaindev.libchain.com:/etc/hyperledger/fabric
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ${DOCKER_SOCK}:/host/var/run/docker.sock
+      - peer0.libchaindev.libchain.com:/var/hyperledger/production
+    ports:
+      - "9051:9051"
+
+  peer1.libchaindev.libchain.com:
+    <<: *peer
+    container_name: peer1.libchaindev.libchain.com
+    environment:
+      <<: *peer-env
+      CORE_PEER_ID: peer1.libchaindev.libchain.com
+      CORE_PEER_LOCALMSPID: LibchainDevMSP
+      CORE_PEER_ADDRESS: peer1.libchaindev.libchain.com:10051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:10051
+      CORE_PEER_CHAINCODEADDRESS: peer1.libchaindev.libchain.com:7052
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer0.libchaindev.libchain.com:9051
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer1.libchaindev.libchain.com:10051
+    volumes:
+      - ./organizations/peerOrganizations/libchaindev.libchain.com/peers/peer1.libchaindev.libchain.com:/etc/hyperledger/fabric
+      - ./peercfg:/etc/hyperledger/peercfg
+      - ${DOCKER_SOCK}:/host/var/run/docker.sock
+      - peer1.libchaindev.libchain.com:/var/hyperledger/production
+    ports:
+      - "10051:10051"

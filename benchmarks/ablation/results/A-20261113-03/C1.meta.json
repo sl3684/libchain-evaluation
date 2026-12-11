@@ -1,0 +1,26 @@
+{
+  "runId": "A-20261113-03",
+  "config": "C1",
+  "url": "http://localhost:3101",
+  "gateway": {
+    "config": "C1",
+    "store": "fabric:libchain-c1",
+    "settings": {
+      "reaEnabled": false,
+      "initialisedAt": "2026-11-13T17:46:39.200729941Z",
+      "initialisedBy": "orgadmin",
+      "commitScope": "network"
+    }
+  },
+  "seed": 20261113,
+  "records": 2460,
+  "concurrency": 20,
+  "startedAt": "2026-11-13T17:46:52.037Z",
+  "durationSec": 23.4,
+  "counts": {
+    "accepted": 2460,
+    "rea_rejected": 0,
+    "basic_rejected": 0,
+    "failed": 0
+  }
+}

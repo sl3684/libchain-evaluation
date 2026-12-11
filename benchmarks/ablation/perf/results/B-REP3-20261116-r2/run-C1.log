@@ -1,0 +1,66 @@
+seed batteries missing on C1 (GET perf-seed-0001 -> 404); seeding
+C1: 100/1000 (created 100, already present 0)C1: 200/1000 (created 200, already present 0)C1: 300/1000 (created 300, already present 0)C1: 400/1000 (created 400, already present 0)C1: 500/1000 (created 500, already present 0)C1: 600/1000 (created 600, already present 0)C1: 700/1000 (created 700, already present 0)C1: 800/1000 (created 800, already present 0)C1: 900/1000 (created 900, already present 0)C1: 1000/1000 (created 1000, already present 0)
+{"config":"C1","count":1000,"created":1000,"exists":0,"outFile":"<repo>/benchmarks/ablation/perf/seed-ids.json"}
+run B-REP3-20261116-r2 config=C1 duration=60s git=c660953
+healthz: {"config":"C1","store":"fabric:libchain-c1","settings":{"reaEnabled":false,"initialisedAt":"2026-11-16T17:54:20.51026438Z","initialisedBy":"orgadmin","commitScope":"org"}}
+== C1 write 10/s  (1/6)
+warmup 15s at 5/s
+measured 60s at 10/s
+issued(iterations)=601 dropped=0 http_reqs=601 success=601 failure=0
+latency_ms avg=486.0 p95=934.8 max=2029.1
+codes {"OK":601}
+
+running (1m02.0s), 00/40 VUs, 601 complete and 0 interrupted iterations
+load ✓ [ 100% ] 00/40 VUs  1m0s  10.00 iters/s
+cooldown 30s
+== C1 write 100/s  (2/6)
+warmup 15s at 5/s
+measured 60s at 100/s
+issued(iterations)=6001 dropped=0 http_reqs=6001 success=6001 failure=0
+latency_ms avg=72.0 p95=115.5 max=2022.7
+codes {"OK":6001}
+
+running (1m02.0s), 000/200 VUs, 6001 complete and 0 interrupted iterations
+load ✓ [ 100% ] 000/200 VUs  1m0s  100.00 iters/s
+cooldown 30s
+== C1 write 500/s  (3/6)
+warmup 15s at 5/s
+measured 60s at 500/s
+issued(iterations)=18493 dropped=11508 http_reqs=18493 success=15772 failure=2721
+latency_ms avg=5614.3 p95=28977.9 max=30036.6
+codes {"TIMEOUT":1962,"NETWORK":759,"OK":15772}
+
+running (1m29.8s), 0000/2500 VUs, 18493 complete and 0 interrupted iterations
+load ✓ [ 100% ] 0000/2500 VUs  1m0s  500.00 iters/s
+cooldown 30s
+== C1 read 10/s  (4/6)
+warmup 15s at 5/s
+measured 60s at 10/s
+issued(iterations)=601 dropped=0 http_reqs=601 success=601 failure=0
+latency_ms avg=5.8 p95=7.8 max=9.3
+codes {"OK":601}
+
+running (1m00.0s), 00/20 VUs, 601 complete and 0 interrupted iterations
+load ✓ [ 100% ] 00/20 VUs  1m0s  10.00 iters/s
+cooldown 30s
+== C1 read 100/s  (5/6)
+warmup 15s at 5/s
+measured 60s at 100/s
+issued(iterations)=6001 dropped=0 http_reqs=6001 success=6001 failure=0
+latency_ms avg=3.3 p95=4.8 max=16.1
+codes {"OK":6001}
+
+running (1m00.0s), 000/100 VUs, 6001 complete and 0 interrupted iterations
+load ✓ [ 100% ] 000/100 VUs  1m0s  100.00 iters/s
+cooldown 30s
+== C1 read 500/s  (6/6)
+warmup 15s at 5/s
+measured 60s at 500/s
+issued(iterations)=30000 dropped=0 http_reqs=30000 success=30000 failure=0
+latency_ms avg=4.6 p95=11.4 max=55.9
+codes {"OK":30000}
+
+running (1m00.0s), 0000/0300 VUs, 30000 complete and 0 interrupted iterations
+load ✓ [ 100% ] 0000/0300 VUs  1m0s  500.00 iters/s
+done B-REP3-20261116-r2 C1
+results in <repo>/benchmarks/ablation/perf/results/B-REP3-20261116-r2

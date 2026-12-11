@@ -1,0 +1,171 @@
+{
+  "runId": "A-20261113-03",
+  "configs": {
+    "C1": {
+      "records": 2460,
+      "groups": {
+        "E1": {
+          "n": 100,
+          "accepted": 100,
+          "reaRejected": 0,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.03699349876899627
+          ]
+        },
+        "E2": {
+          "n": 100,
+          "accepted": 100,
+          "reaRejected": 0,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.03699349876899627
+          ]
+        },
+        "E3": {
+          "n": 100,
+          "accepted": 100,
+          "reaRejected": 0,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.03699349876899627
+          ]
+        },
+        "allInjected": {
+          "n": 300,
+          "accepted": 300,
+          "reaRejected": 0,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 0,
+          "ci95": [
+            8.673617379884035e-19,
+            0.012642971421476655
+          ]
+        },
+        "E1andE2": {
+          "n": 200,
+          "accepted": 200,
+          "reaRejected": 0,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.018845326668962936
+          ]
+        },
+        "valid": {
+          "n": 2160,
+          "accepted": 2160,
+          "reaRejected": 0,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.0017752959051270008
+          ]
+        }
+      },
+      "codeMatches": 0,
+      "codeMismatches": [],
+      "validSequencesFullyAccepted": 100,
+      "validSequences": 100,
+      "notClassified": [],
+      "latencyMsMean": 140
+    },
+    "C2": {
+      "records": 2460,
+      "groups": {
+        "E1": {
+          "n": 100,
+          "accepted": 0,
+          "reaRejected": 100,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 1,
+          "ci95": [
+            0.9630065012310038,
+            1
+          ]
+        },
+        "E2": {
+          "n": 100,
+          "accepted": 0,
+          "reaRejected": 100,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 1,
+          "ci95": [
+            0.9630065012310038,
+            1
+          ]
+        },
+        "E3": {
+          "n": 100,
+          "accepted": 0,
+          "reaRejected": 100,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 1,
+          "ci95": [
+            0.9630065012310038,
+            1
+          ]
+        },
+        "allInjected": {
+          "n": 300,
+          "accepted": 0,
+          "reaRejected": 300,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 1,
+          "ci95": [
+            0.9873570285785234,
+            1
+          ]
+        },
+        "E1andE2": {
+          "n": 200,
+          "accepted": 0,
+          "reaRejected": 200,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 1,
+          "ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ]
+        },
+        "valid": {
+          "n": 2160,
+          "accepted": 2160,
+          "reaRejected": 0,
+          "basicRejected": 0,
+          "failed": 0,
+          "rate": 0,
+          "ci95": [
+            0,
+            0.0017752959051270008
+          ]
+        }
+      },
+      "codeMatches": 300,
+      "codeMismatches": [],
+      "validSequencesFullyAccepted": 100,
+      "validSequences": 100,
+      "notClassified": [],
+      "latencyMsMean": 134
+    }
+  }
+}

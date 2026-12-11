@@ -1,0 +1,4 @@
+repetition=5 seed=20261115 order=C0 C2 C1
+git=c660953
+started=2026-11-16T20:02:39Z
+finished=2026-11-16T20:50:31Z

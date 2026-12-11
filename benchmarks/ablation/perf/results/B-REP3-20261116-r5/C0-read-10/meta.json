@@ -1,0 +1,35 @@
+{
+  "runId": "B-REP3-20261116-r5",
+  "config": "C0",
+  "operation": "read",
+  "targetRate": 10,
+  "durationSec": 60,
+  "warmupSec": 15,
+  "warmupRate": 5,
+  "cooldownSec": 30,
+  "url": "http://localhost:3100",
+  "git": "c660953",
+  "startedAt": "2026-11-16T20:10:42Z",
+  "endedAt": "2026-11-16T20:11:45Z",
+  "healthz": {
+    "config": "C0",
+    "store": "mongodb:libchain",
+    "settings": {
+      "reaEnabled": false,
+      "mongodbVersion": "7.0.48",
+      "writeConcern": {
+        "w": "majority",
+        "journal": true
+      },
+      "history": false
+    }
+  },
+  "k6": {
+    "timeout": "30s",
+    "gracefulStop": "30s",
+    "preAllocatedVUs": 20,
+    "maxVUs": 40,
+    "exitCode": 0
+  },
+  "kind": "run"
+}
